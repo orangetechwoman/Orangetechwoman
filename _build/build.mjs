@@ -94,7 +94,7 @@ function home() {
 <div class="hero-grid">
 <div>
 <h1 class="display hero-title" id="heroTitle">${site.heroFacts.map((f, i) => `<span class="fact${i === 0 ? ' on' : ''}"${i === 0 ? '' : ' aria-hidden="true"'}>${esc(f[0])}<span class="squig">${esc(f[1])}</span>${esc(f[2])}</span>`).join('')}</h1>
-<div class="hero-intro"><p class="serif hero-hi">I’m Adedoyin</p><p>I’m a very cool and collected designer navigating the streets of Lagos, a vector illustrator.</p>
+<div class="hero-intro"><p class="serif hero-hi">I’m Adedoyin</p><p>A very cool and collected global talent stuck in the streets of Sango Ota. A vector illustrator, retro sucker in love with colors. People call me Orange.</p>
 <div class="row"><a class="btn btn-lemon" href="work.html">View my stuff</a><a class="btn btn-sand" href="${site.cv}">My CV</a></div></div>
 </div>
 <div class="hero-poster">${stamp(root, 'naija-nostalgia/cover', 'Naija Nostalgia / Cover', '3/4', 'tilt', 'Naija Nostalgia poster')}<span class="sticker">Call me Orange</span></div>
