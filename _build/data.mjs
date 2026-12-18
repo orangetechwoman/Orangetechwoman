@@ -4,7 +4,7 @@ export const site = {
   handle: 'Orange',
   brand: 'theorange techwoman',
   email: 'orangetechwoman@gmail.com',
-  location: 'Sango, Nigeria',
+  location: 'Lagos, Nigeria',
   cv: 'assets/cv.pdf', // drop your CV here
   behance: 'https://www.behance.net/adedoyinzainab1',
   socials: [
@@ -17,7 +17,7 @@ export const site = {
   heroFacts: [
     ['I have fun ', 'designing', ' retro posters'],
     ['I draw Nigerian nostalgia in bold ', 'vector', ''],
-    ['Orange is ', 'not', ' my best colour'],
+    ['Just so you know, orange is ', 'not', ' my best colour'],
     ['I also design brands, ', 'packaging', ' and apps'],
   ],
   strengths: ['Vector illustration', 'Brand identity & systems', 'Social & campaign assets', 'Short-form video & motion'],
