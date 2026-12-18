@@ -13,6 +13,13 @@ export const site = {
     ['Instagram', 'https://www.instagram.com/orangetechwoman'],
     ['TikTok', 'https://www.tiktok.com/@orangetechwoman'],
   ],
+  // Rotating headline on the Home page: [before, highlighted word (gets the squiggle), after]. Edit freely; keep each one short.
+  heroFacts: [
+    ['I have fun ', 'designing', ' retro posters'],
+    ['I draw Nigerian nostalgia in bold ', 'vector', ''],
+    ['I call ', 'Sango', ', Nigeria home'],
+    ['I also design brands, ', 'packaging', ' and apps'],
+  ],
   strengths: ['Vector illustration', 'Brand identity & systems', 'Social & campaign assets', 'Short-form video & motion'],
   marquee: ['Retro posters', 'Vector illustration', 'Brand identity', 'Social campaigns', 'Packaging', 'Product design'],
   deck: [

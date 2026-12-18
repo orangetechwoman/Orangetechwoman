@@ -98,6 +98,10 @@ h1, h2, h3, p, blockquote, figure { margin: 0; }
 .narrow { max-width: 300px; justify-self: center; }
 
 /* hero */
+.hero-title { display: grid; }
+.hero-title .fact { grid-area: 1 / 1; opacity: 0; transform: translateY(.18em); filter: blur(10px); visibility: hidden; transition: opacity .9s cubic-bezier(.4,0,.2,1), transform .9s cubic-bezier(.4,0,.2,1), filter .9s cubic-bezier(.4,0,.2,1), visibility 0s linear .9s; }
+.hero-title .fact.on { opacity: 1; transform: none; filter: none; visibility: visible; transition-delay: 0s; }
+.hero-title .fact.out { transform: translateY(-.18em); }
 .hero { padding-block: 24px 80px; }
 .hero-top { display: flex; justify-content: space-between; gap: 16px; padding-block: 16px 36px; flex-wrap: wrap; }
 .hero-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, .8fr); gap: 56px; align-items: center; }

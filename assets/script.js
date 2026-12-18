@@ -96,6 +96,23 @@
     if (d.fonts && d.fonts.ready) d.fonts.ready.then(layout);
   }
 
+  // hero headline: cycle through a few facts, smooth cross-fade
+  var title = d.getElementById('heroTitle');
+  if (title) {
+    var facts = title.querySelectorAll('.fact'), cur = 0, timer = null;
+    var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var next = function () {
+      var a = facts[cur]; cur = (cur + 1) % facts.length; var b = facts[cur];
+      a.classList.remove('on'); a.classList.add('out'); a.setAttribute('aria-hidden', 'true');
+      b.classList.remove('out'); b.classList.add('on'); b.removeAttribute('aria-hidden');
+      setTimeout(function () { a.classList.remove('out'); }, 950);
+    };
+    var start = function () { if (!timer && facts.length > 1 && !calm) timer = setInterval(next, 3900); };
+    var stop = function () { clearInterval(timer); timer = null; };
+    start();
+    d.addEventListener('visibilitychange', function () { d.hidden ? stop() : start(); });
+  }
+
   // contact form -> mailto (static site, no backend)
   var form = d.getElementById('form');
   if (form) form.addEventListener('submit', function (e) {

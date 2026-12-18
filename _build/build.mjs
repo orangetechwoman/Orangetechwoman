@@ -93,7 +93,7 @@ function home() {
 <div class="hero-top"><span class="eyebrow">Portfolio / ${site.location.replace(', ', ', ')}</span><span class="eyebrow">Vector illustration · Poster design</span></div>
 <div class="hero-grid">
 <div>
-<h1 class="display hero-title">I have fun <span class="squig">designing</span> retro posters</h1>
+<h1 class="display hero-title" id="heroTitle">${site.heroFacts.map((f, i) => `<span class="fact${i === 0 ? ' on' : ''}"${i === 0 ? '' : ' aria-hidden="true"'}>${esc(f[0])}<span class="squig">${esc(f[1])}</span>${esc(f[2])}</span>`).join('')}</h1>
 <div class="hero-intro"><p class="serif hero-hi">I’m Adedoyin</p><p>I’m a very cool and collected designer navigating the streets of Sango, a vector illustrator.</p>
 <div class="row"><a class="btn btn-lemon" href="work.html">View my stuff</a><a class="btn btn-sand" href="${site.cv}">My CV</a></div></div>
 </div>
