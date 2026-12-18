@@ -17,19 +17,20 @@ export const site = {
   heroFacts: [
     ['I have fun ', 'designing', ' retro posters'],
     ['I draw Nigerian nostalgia in bold ', 'vector', ''],
-    ['I call ', 'Sango', ', Nigeria home'],
+    ['Orange is ', 'not', ' my best colour'],
     ['I also design brands, ', 'packaging', ' and apps'],
   ],
   strengths: ['Vector illustration', 'Brand identity & systems', 'Social & campaign assets', 'Short-form video & motion'],
   marquee: ['Retro posters', 'Vector illustration', 'Brand identity', 'Social campaigns', 'Packaging', 'Product design'],
   deck: [
-    ['01', 'Vector', 'Vector illustration', 'Retro, bold, drawn point by point.'],
-    ['02', 'Brand', 'Brand identity & systems', 'Marks, type and rules that hold up.'],
-    ['03', 'Social', 'Social & campaign assets', 'Loud posts built to stop the scroll.'],
-    ['04', 'Motion', 'Short-form video & motion', 'Type and shapes that move on beat.'],
+    // [number, pill, title, line, Work-page filter the arrow opens]
+    ['01', 'Vector', 'Vector illustration', 'Retro, bold, drawn point by point.', 'Illustration'],
+    ['02', 'Brand', 'Brand identity & systems', 'Marks, type and rules that hold up.', 'Branding'],
+    ['03', 'Social', 'Social & campaign assets', 'Loud posts built to stop the scroll.', 'Social'],
+    ['04', 'Motion', 'Short-form video & motion', 'Type and shapes that move on beat.', 'All'],
   ],
   quote: ['Good design should feel effortless and look undeniable.', 'Orange'],
-  filters: ['All', 'Posters', 'Illustration', 'Branding', 'Packaging', 'UI & Web'],
+  filters: ['All', 'Posters', 'Illustration', 'Branding', 'Packaging', 'UI & Web', 'Social'],
 };
 
 const profile = site.behance;
@@ -183,7 +184,7 @@ export const projects = [
   },
   {
     slug: 'fresh-cookie-lab-ads', n: '09', name: 'Fresh Cookie Lab Ads', type: 'Ads & social media',
-    filters: ['Posters'], tags: ['Social', 'Posters'],
+    filters: ['Posters', 'Social'], tags: ['Social', 'Posters'],
     blurb: 'Recent ad and social media designs made for Fresh Cookie Lab.',
     title: 'ADS THAT FEEL FRESH.', accent: 'FRESH.',
     intro: 'Recent ad designs and social media designs made for Fresh Cookie Lab.',

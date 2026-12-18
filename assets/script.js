@@ -66,6 +66,16 @@
         if (empty) empty.hidden = n > 0;
       });
     });
+    // arriving from a Home card: work.html#filter=Branding
+    var fromHash = function (scroll) {
+      var m = /^#filter=(.+)$/.exec(location.hash); if (!m) return;
+      var want = decodeURIComponent(m[1]);
+      chips.forEach(function (c) { if (c.getAttribute('data-filter') === want) c.click(); });
+      var bar = d.querySelector('.filters');
+      if (scroll && bar) setTimeout(function () { bar.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 120);
+    };
+    fromHash(true);
+    window.addEventListener('hashchange', function () { fromHash(true); });
   }
 
   // card deck: fan on desktop, stack on mobile; click a card to bring it to the front
@@ -85,11 +95,14 @@
       deck.style.height = (mobile ? (cards.length - 1) * 84 + h + 30 : h + 110) + 'px';
     }
     cards.forEach(function (c) {
-      c.addEventListener('click', function () {
+      var shuffle = function () {
         var top = order[order.length - 1];
         if (c === top) { order.unshift(order.pop()); } else { order.splice(order.indexOf(c), 1); order.push(c); }
         layout();
-      });
+      };
+      // the arrow is a real link to the matching Work filter, so it must not shuffle the deck
+      c.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.go')) return; shuffle(); });
+      c.addEventListener('keydown', function (e) { if (e.target === c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); shuffle(); } });
     });
     layout();
     window.addEventListener('resize', layout);

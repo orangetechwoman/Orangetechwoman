@@ -137,7 +137,10 @@ h1, h2, h3, p, blockquote, figure { margin: 0; }
 .dcard .bot { display: grid; gap: 8px; max-width: 14em; }
 .dcard .bot b { font-size: 1.7rem; }
 .dcard .bot span { font-size: .95rem; line-height: 1.4; opacity: .85; }
-.dcard .go { position: absolute; right: 28px; top: 100px; width: 54px; height: 54px; border-radius: 50%; background: currentColor; display: grid; place-items: center; }
+.dcard:focus-visible { outline: 3px solid var(--lemon); outline-offset: 4px; }
+.dcard .go { transition: transform .25s ease; z-index: 2; position: absolute; right: 28px; top: 100px; width: 54px; height: 54px; border-radius: 50%; background: currentColor; display: grid; place-items: center; }
+.dcard .go:hover, .dcard .go:focus-visible { transform: scale(1.12) rotate(-8deg); }
+.dcard .go:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
 .dcard .go .ico { color: var(--c-inv, #fff); width: 24px; height: 24px; }
 .dcard.c1 .go .ico { color: var(--burg); } .dcard:not(.c1) .go .ico { color: var(--sand); }
 .dcard .rings { position: absolute; right: -60px; top: 120px; width: 240px; height: 240px; border: 1px solid currentColor; opacity: .25; border-radius: 50%; outline: 1px solid currentColor; outline-offset: 56px; pointer-events: none; }

@@ -107,7 +107,7 @@ function home() {
 <section class="deck-sec glow"><div class="wrap">
 <p class="eyebrow">(What I do)</p><h2 class="serif big">Four ways I make noise.</h2>
 <div class="deck" id="deck" aria-label="What I do. Click a card to bring it to the front">
-${site.deck.map((d, i) => `<button class="dcard c${i + 1}" type="button" aria-label="${esc(d[2])}"><span class="top"><span class="n serif">${d[0]}</span><span class="pill">${esc(d[1])}</span></span><span class="rings" aria-hidden="true"></span><span class="bot"><b class="display">${esc(d[2])}</b><span>${esc(d[3])}</span></span><span class="go" aria-hidden="true">${ARROW}</span></button>`).join('')}
+${site.deck.map((d, i) => `<div class="dcard c${i + 1}" role="group" tabindex="0" aria-label="${esc(d[2])}. Click or press Enter to bring this card to the front"><span class="top"><span class="n serif">${d[0]}</span><span class="pill">${esc(d[1])}</span></span><span class="rings" aria-hidden="true"></span><span class="bot"><b class="display">${esc(d[2])}</b><span>${esc(d[3])}</span></span><a class="go" href="work.html${d[4] && d[4] !== 'All' ? '#filter=' + encodeURIComponent(d[4]) : ''}" aria-label="See ${esc(d[2])} work">${ARROW}</a></div>`).join('')}
 </div>
 </div></section>
 
