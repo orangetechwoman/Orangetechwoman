@@ -120,7 +120,7 @@
       b.classList.remove('out'); b.classList.add('on'); b.removeAttribute('aria-hidden');
       setTimeout(function () { a.classList.remove('out'); }, 950);
     };
-    var start = function () { if (!timer && facts.length > 1 && !calm) timer = setInterval(next, 3900); };
+    var start = function () { if (!timer && facts.length > 1 && !calm) timer = setInterval(next, 2600); };
     var stop = function () { clearInterval(timer); timer = null; };
     start();
     d.addEventListener('visibilitychange', function () { d.hidden ? stop() : start(); });
