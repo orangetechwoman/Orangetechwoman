@@ -239,9 +239,11 @@ export const about = {
   ],
   toolbox: ['Figma', 'Photoshop', 'Illustrator', 'Affinity', 'After Effects', 'Canva', 'CorelDRAW'],
   collabs: [
-    ['PAKO', 'Brand & product designer, in a small team', 'pako'],
+    ['The Platter', 'Graphic designer, December sales posters', 'the-platter'],
     ['EDEN', 'Product designer, with The X Effect as creative director', 'eden'],
     ['Fresh Cookie Lab', 'Packaging, ads and social, with MILLZ', 'fresh-cookie-lab-packaging'],
+    // No case study yet: with null the row shows without a link. Add a project slug here when it exists.
+    ['Zheynar', 'Social media manager & designer, makeup and body brand in Dublin', null],
   ],
   availability: 'Available for freelance and full-time work.',
 };

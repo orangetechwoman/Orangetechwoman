@@ -162,7 +162,7 @@ h1, h2, h3, p, blockquote, figure { margin: 0; }
 .proj-media .main { flex: 0 0 56%; } .proj-media .alt { flex: 1; }
 .more { padding-top: 72px; }
 .index li { border-bottom: 1px solid var(--line); }
-.index a { display: flex; align-items: center; gap: 28px; padding: 26px 0; transition: padding .25s, color .25s; }
+.index a, .index .static { display: flex; align-items: center; gap: 28px; padding: 26px 0; transition: padding .25s, color .25s; }
 .index a:hover { padding-left: 14px; color: var(--acc); }
 .index .name { flex: 1; font-size: clamp(1.5rem, 3.4vw, 3.2rem); }
 .index .num { font-size: 2.2rem; min-width: 2.4ch; }
@@ -282,7 +282,7 @@ h1, h2, h3, p, blockquote, figure { margin: 0; }
   .dcard { width: min(300px, 80vw); height: 350px; border-radius: 32px; padding: 22px; }
   .dcard .n { font-size: 4rem; } .dcard .bot b { font-size: 1.5rem; } .dcard .go { width: 44px; height: 44px; right: 22px; top: 96px; }
   .proj-media { gap: 14px; } .proj-media .main { flex-basis: 62%; }
-  .index a { gap: 14px; padding: 18px 0; } .index .eyebrow { display: none; } .index .name { font-size: 1.5rem; }
+  .index a, .index .static { gap: 14px; padding: 18px 0; } .index .eyebrow { display: none; } .index .name { font-size: 1.5rem; }
   .cards { grid-template-columns: 1fr; } .mcard { min-height: 0; border-radius: 24px; padding: 22px; }
   .principles li { gap: 18px; }
   .socials { margin: 0; }

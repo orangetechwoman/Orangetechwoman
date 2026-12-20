@@ -158,7 +158,7 @@ ${stamp(root, 'about/portrait', 'Portrait', '4/5', 'tilt', 'Portrait of Adedoyin
 <div><h2 class="eyebrow">What I do</h2><ol class="strengths solo">${site.strengths.map((s, i) => `<li><span class="serif">${esc(s)}</span><span class="idx">${pad(i + 1)}</span></li>`).join('')}</ol>
 <h2 class="eyebrow" style="margin-top:48px">Toolbox</h2><ul class="tags big">${about.toolbox.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div></section>
 <section class="wrap reveal collabs">${sectionHead('Worked with', `(${pad(about.collabs.length)})`)}
-<ul class="index">${about.collabs.map(([n, r, s]) => `<li><a href="work/${s}.html"><span class="display name">${esc(n)}</span><span class="eyebrow">${esc(r)}</span>${ARROW}</a></li>`).join('')}</ul></section>
+<ul class="index">${about.collabs.map(([n, r, s]) => s ? `<li><a href="work/${s}.html"><span class="display name">${esc(n)}</span><span class="eyebrow">${esc(r)}</span>${ARROW}</a></li>` : `<li><div class="static"><span class="display name">${esc(n)}</span><span class="eyebrow">${esc(r)}</span></div></li>`).join('')}</ul></section>
 </main>` + cta(root) + foot(root);
 }
 
