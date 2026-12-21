@@ -37,7 +37,26 @@ const profile = site.behance;
 
 export const projects = [
   {
-    slug: 'naija-nostalgia', n: '01', name: 'Naija Nostalgia', type: 'Poster series',
+    slug: '100-days-of-illustration', n: '01', name: '100 Days of Illustration', type: 'Self-initiated challenge',
+    filters: ['Illustration', 'Posters'], tags: ['Illustration', 'Challenge'],
+    blurb: 'One hundred days of learning vector illustration in Figma, from shaky first shapes to finished posters.',
+    title: '100 DAYS OF ILLUSTRATION.', accent: '100 DAYS',
+    intro: 'A daily challenge to learn vector illustration from scratch. Instead of waiting until I felt ready, I committed to 100 consecutive days of learning, experimenting and creating with vector tools.',
+    meta: [['My role', 'Illustrator & graphic designer'], ['Duration', '100 days'], ['Tools', 'Figma, Adobe Illustrator'], ['Outcome', '80+ vector illustrations']],
+    brief: ['Why 100 days?', 'I was already comfortable with graphic design, but illustration was a skill I had barely explored. I wanted to become more confident creating illustrations from scratch while building the discipline to practise consistently.'],
+    answer: ['What I did', 'One piece a day. I started with shapes, cubes, spheres and the Pen Tool, then moved on to people, type-led posters and everyday objects, sharing the sketch beside the final piece.'],
+    quote: 'It was not about being ready. It was about showing up every day.',
+    decisions: [
+      ['Shapes before posters', 'Cubes, spheres and Boolean operations came first. Understanding how forms are built made everything after them easier.'],
+      ['Befriending the Pen Tool', 'Anchor points and curves felt unnecessarily difficult at first. Repetition made them intuitive, and then I started thinking about what I wanted to achieve with them.'],
+      ['Sketch, outline, colour', 'Every piece followed the same path: a rough sketch, a clean outline, then the colour that makes it pop.'],
+    ],
+    galleryTitle: 'A few favourites', gallery: 12, galleryFrom: 4, shape: 'port',
+    reflections: [['Commit to long-term learning', 'Showing up daily mattered more than feeling ready.'], ['Trust gradual progress', 'Small improvements stack up quietly into real skill.'], ['Embrace the beginner stage', 'The uncomfortable part is where the growth happens.']],
+    url: null,
+  },
+  {
+    slug: 'naija-nostalgia', n: '02', name: 'Naija Nostalgia', type: 'Poster series',
     filters: ['Posters', 'Illustration'], tags: ['Illustration', 'Poster series'],
     blurb: 'A tongue-in-cheek poster series about the small-generator era, when “I better pass my nebo” was a status symbol.',
     title: 'NAIJA NOSTALGIA, PLUGGED IN.', accent: 'PLUGGED IN.',
@@ -56,7 +75,7 @@ export const projects = [
     url: null,
   },
   {
-    slug: 'sound-of-afrika', n: '02', name: 'Sound of Afrika', type: 'Poster studies',
+    slug: 'sound-of-afrika', n: '03', name: 'Sound of Afrika', type: 'Poster studies',
     filters: ['Posters', 'Illustration'], tags: ['Typography', 'Editorial'],
     blurb: 'Poster studies on West African drums, with oversized type and warm light on a black stage.',
     title: 'THE SOUND OF AFRIKA', accent: 'AFRIKA',
@@ -75,7 +94,7 @@ export const projects = [
     url: 'https://www.behance.net/gallery/258483805/Afrika',
   },
   {
-    slug: 'when-the-ancestors-walk', n: '03', name: 'When the Ancestors Walk', type: 'Afrika Vol. 2',
+    slug: 'when-the-ancestors-walk', n: '04', name: 'When the Ancestors Walk', type: 'Afrika Vol. 2',
     filters: ['Posters', 'Illustration'], tags: ['Editorial', 'Poster series'],
     blurb: 'Five editorial posters on the Eyo masquerade of Lagos Island, built around towering letters and white cloth.',
     title: 'WHEN THE ANCESTORS WALK', accent: 'WALK',
@@ -94,7 +113,7 @@ export const projects = [
     url: 'https://www.behance.net/gallery/258483805/Afrika',
   },
   {
-    slug: 'koma-wa-ooo', n: '04', name: 'Koma Wa Ooo', type: 'Brand identity',
+    slug: 'koma-wa-ooo', n: '05', name: 'Koma Wa Ooo', type: 'Brand identity',
     filters: ['Posters', 'Branding'], tags: ['Food & beverage', 'Brand'],
     blurb: 'Hot ofada rice, local but modern. Price-tag posters, stamp borders and a sheet of collectible stickers.',
     title: 'KOMA WA OOO', accent: 'OOO',
@@ -113,7 +132,7 @@ export const projects = [
     url: 'https://www.behance.net/gallery/249435861/Koma-Branding',
   },
   {
-    slug: 'the-platter', n: '05', name: 'The Platter', type: 'December sales',
+    slug: 'the-platter', n: '06', name: 'The Platter', type: 'December sales',
     filters: ['Posters'], tags: ['Promotional', 'Poster'],
     blurb: 'December sales posters for a bistro and grills: red, loud and impossible to scroll past.',
     title: 'DECEMBER, SERVED HOT.', accent: 'SERVED HOT.',
@@ -132,7 +151,7 @@ export const projects = [
     url: null,
   },
   {
-    slug: 'pako', n: '06', name: 'PAKO', type: 'Brand identity & app',
+    slug: 'pako', n: '07', name: 'PAKO', type: 'Brand identity & app',
     filters: ['Branding', 'UI & Web'], tags: ['Branding', 'UI & Web'],
     blurb: 'A Nigerian furniture restoration brand named after the thing it fixes, not the thing it builds.',
     title: 'PAKO, FURNITURE RENEWED.', accent: 'RENEWED.',
@@ -151,7 +170,7 @@ export const projects = [
     url: 'https://www.behance.net/gallery/253422925/PAKO-Brand-identity-Case-study',
   },
   {
-    slug: 'eden', n: '07', name: 'EDEN', type: 'Branding & packaging',
+    slug: 'eden', n: '08', name: 'EDEN', type: 'Branding & packaging',
     filters: ['Branding', 'Packaging'], tags: ['Branding', 'Packaging'],
     blurb: 'A premium cannabis brand where paradise is not a place, it is a feeling.',
     title: 'EDEN: PARADISE IS A FEELING.', accent: 'A FEELING.',
@@ -170,7 +189,7 @@ export const projects = [
     url: 'https://www.behance.net/gallery/247921701/EDEN-Cannabis-Branding-and-Packaging-Design',
   },
   {
-    slug: 'fresh-cookie-lab-packaging', n: '08', name: 'Fresh Cookie Lab Packaging', type: 'Packaging',
+    slug: 'fresh-cookie-lab-packaging', n: '09', name: 'Fresh Cookie Lab Packaging', type: 'Packaging',
     filters: ['Packaging', 'Branding'], tags: ['Packaging', 'Branding'],
     blurb: 'A modern feminine care brand with a clean, soft and confident identity.',
     title: 'FRESH COOKIE LAB, PACKAGED.', accent: 'PACKAGED.',
@@ -183,7 +202,7 @@ export const projects = [
     url: 'https://www.behance.net/gallery/252609241/FRESH-COOKIE-LAB-PRODUCTS-PACKAGING',
   },
   {
-    slug: 'fresh-cookie-lab-ads', n: '09', name: 'Fresh Cookie Lab Ads', type: 'Ads & social media',
+    slug: 'fresh-cookie-lab-ads', n: '10', name: 'Fresh Cookie Lab Ads', type: 'Ads & social media',
     filters: ['Posters', 'Social'], tags: ['Social', 'Posters'],
     blurb: 'Recent ad and social media designs made for Fresh Cookie Lab.',
     title: 'ADS THAT FEEL FRESH.', accent: 'FRESH.',
@@ -194,7 +213,7 @@ export const projects = [
     url: 'https://www.behance.net/gallery/251012787/Fresh-Cookie-lab-Ads-and-social-media-designs',
   },
   {
-    slug: 'gurly', n: '10', name: 'Gurly', type: 'Brand & app design',
+    slug: 'gurly', n: '11', name: 'Gurly', type: 'Brand & app design',
     filters: ['Branding', 'UI & Web'], tags: ['Branding', 'UI & Web'],
     blurb: 'A soft-tech brand that kills the clinical period tracker.',
     title: 'GURLY, NOT A CLINICAL TRACKER.', accent: 'NOT A CLINICAL TRACKER.',
@@ -212,7 +231,7 @@ export const projects = [
     url: 'https://www.behance.net/gallery/243151157/Gurly-Redefining-the-ritual-of-cycle-tracking',
   },
   {
-    slug: 'exploring-neobrutalism', n: '11', name: 'Exploring Neobrutalism', type: 'Design exploration',
+    slug: 'exploring-neobrutalism', n: '12', name: 'Exploring Neobrutalism', type: 'Design exploration',
     filters: ['UI & Web'], tags: ['UI & Web', 'Art direction'],
     blurb: 'Thick strokes, hard shadows and oversized type, explored in Figma.',
     title: 'EXPLORING NEOBRUTALISM.', accent: 'NEOBRUTALISM.',

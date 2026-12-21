@@ -5,6 +5,7 @@ Drop JPG, WebP or PNG files into the folders below using exactly these names (th
 Each project folder needs `cover` plus the numbered gallery images. Images `01` to `03` are also used in the Key decisions rows, and `02` also appears next to the cover on the Home page.
 
 - `images/about/portrait`
+- **100 Days of Illustration**: `images/100-days-of-illustration/` → `cover`, `01` to `12`
 - **Naija Nostalgia**: `images/naija-nostalgia/` → `cover`, `01` to `04` (cover is also the Home hero poster)
 - **Sound of Afrika**: `images/sound-of-afrika/` → `cover`, `01` to `02`
 - **When the Ancestors Walk**: `images/when-the-ancestors-walk/` → `cover`, `01` to `05`
