@@ -107,6 +107,18 @@ h1, h2, h3, p, blockquote, figure { margin: 0; }
 .hero-intro { margin-top: 40px; display: grid; gap: 14px; max-width: 30em; }
 .hero-hi { font-size: clamp(2.2rem, 4vw, 3.6rem); }
 .hero-poster { position: relative; max-width: 380px; justify-self: end; width: 100%; }
+/* overlapping cards: the top card flies off, the rest shuffle forward */
+.hero-stack { aspect-ratio: 3 / 4; margin: 28px 36px 44px 0; }
+.scard { position: absolute; inset: 0; transform-origin: 50% 92%; transition: transform .75s cubic-bezier(.2,.8,.2,1), opacity .5s ease; will-change: transform; cursor: pointer; }
+.scard .stamp { height: 100%; display: flex; box-shadow: 0 26px 50px -22px rgba(0,0,0,.8); }
+.scard .slot { flex: 1; aspect-ratio: auto; }
+.scard[data-pos='0'] { z-index: 4; transform: rotate(3deg); }
+.scard[data-pos='1'] { z-index: 3; transform: translate(-9%, 3%) rotate(-5deg) scale(.96); }
+.scard[data-pos='2'] { z-index: 2; transform: translate(8%, 6%) rotate(7deg) scale(.92); }
+.scard[data-pos='3'] { z-index: 1; transform: translate(-4%, 9%) rotate(-10deg) scale(.88); }
+.scard.out { z-index: 5; transform: translate(78%, -8%) rotate(20deg); opacity: 0; }
+.scard.snap { transition: none; }
+.hero-stack .sticker { z-index: 10; }
 .sticker { position: absolute; left: -14px; bottom: 28px; background: var(--red); color: var(--lemon); font: 700 .8rem/1 var(--f-sans); padding: 8px 12px; transform: rotate(-6deg); text-transform: none; }
 .strengths { margin-top: 56px; max-width: 520px; margin-left: auto; border-top: 1px solid var(--line); }
 .strengths li { display: flex; justify-content: space-between; align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 1.5rem; }
@@ -258,6 +270,7 @@ h1, h2, h3, p, blockquote, figure { margin: 0; }
 @media (max-width: 1000px) {
   .hero-grid, .case-hero .hero-grid, .about-hero, .about-body, .contact, .teaser .wrap, .brief, .decision, .proj-row { grid-template-columns: 1fr; gap: 40px; }
   .hero-poster { justify-self: start; max-width: 320px; margin-left: 10px; }
+  .hero-stack { margin-right: 28px; }
   .proj-row.flip .proj-text, .decision.flip .dmedia { order: 0; }
   .strengths { margin-left: 0; max-width: none; }
   .cards { grid-template-columns: repeat(2, 1fr); }

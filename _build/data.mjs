@@ -20,6 +20,13 @@ export const site = {
     ['Just so you know, orange is ', 'not', ' my best colour'],
     ['I also design brands, ', 'packaging', ' and apps'],
   ],
+  // Cards in the Home hero stack (top card first). Each is an image path under images/. Swap in any project images you like.
+  heroStack: [
+    ['100-days-of-illustration/cover', '100 Days / Day 100'],
+    ['100-days-of-illustration/07', '100 Days / Day 48'],
+    ['100-days-of-illustration/02', '100 Days / Day 67'],
+    ['100-days-of-illustration/03', '100 Days / Day 62'],
+  ],
   strengths: ['Vector illustration', 'Brand identity & systems', 'Social & campaign assets', 'Short-form video & motion'],
   marquee: ['Retro posters', 'Vector illustration', 'Brand identity', 'Social campaigns', 'Packaging', 'Product design'],
   deck: [

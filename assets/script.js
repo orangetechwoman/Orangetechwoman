@@ -46,6 +46,32 @@
     rev.forEach(function (el) { ro.observe(el); });
   } else rev.forEach(function (el) { el.classList.add('in'); });
 
+
+  // hero: overlapping cards animation
+  (function () {
+    var stack = d.querySelector('.hero-stack');
+    if (!stack) return;
+    var order = [].slice.call(stack.querySelectorAll('.scard')), n = order.length, timer = null, busy = false;
+    var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var step = function () {
+      if (busy || n < 2) return; busy = true;
+      var top = order[0];
+      top.classList.add('out');
+      order.slice(1).forEach(function (c, i) { c.dataset.pos = i; });
+      setTimeout(function () {
+        top.classList.add('snap'); top.classList.remove('out'); top.dataset.pos = n - 1;
+        void top.offsetWidth; top.classList.remove('snap');
+        order.push(order.shift()); busy = false;
+      }, 700);
+    };
+    var play = function () { if (!still && !timer) timer = setInterval(step, 3400); };
+    var pause = function () { clearInterval(timer); timer = null; };
+    stack.addEventListener('mouseenter', pause); stack.addEventListener('mouseleave', play);
+    stack.addEventListener('click', step);
+    d.addEventListener('visibilitychange', function () { d.hidden ? pause() : play(); });
+    play();
+  })();
+
   // work filters
   var grid = d.getElementById('grid');
   if (grid) {
