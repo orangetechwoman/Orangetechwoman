@@ -150,10 +150,10 @@
   var deck = d.getElementById('deck');
   if (deck) {
     var cards = Array.prototype.slice.call(deck.children), order = cards.slice();
-    var tilt = [-6, -2, 2, 6], tiltM = [-3, 2, -2, 3], offY = [30, 12, 18, 6];
+    var tilt = [-6, -2, 2, -3, 5], tiltM = [-3, 2, -2, 3, -2], offY = [30, 12, 20, 8, 22];
     function layout() {
       var mobile = window.innerWidth <= 760, w = cards[0].offsetWidth, h = cards[0].offsetHeight, W = deck.clientWidth;
-      var step = mobile ? 0 : Math.max(60, Math.min(w * .88, (W - w) / (cards.length - 1)));
+      var step = mobile ? 0 : Math.max(60, Math.min(w * .94, (W - w) / (cards.length - 1)));
       order.forEach(function (c, i) {
         c.style.zIndex = i + 1;
         c.style.left = (mobile ? Math.max(0, (W - w) / 2) + (i % 2 ? 8 : -8) : i * step) + 'px';

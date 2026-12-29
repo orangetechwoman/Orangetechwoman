@@ -38,10 +38,11 @@ export const site = {
   marquee: ['Retro posters', 'Vector illustration', 'Brand identity', 'Social campaigns', 'Packaging', 'Product design'],
   deck: [
     // [number, pill, title, line, Work-page filter the arrow opens]
-    ['01', 'Vector', 'Vector illustration', 'Retro, bold, drawn point by point.', 'Illustration'],
-    ['02', 'Brand', 'Brand identity & systems', 'Marks, type and rules that hold up.', 'Branding'],
-    ['03', 'Social', 'Social & campaign assets', 'Loud posts built to stop the scroll.', 'Social'],
-    ['04', 'Motion', 'Short-form video & motion', 'Type and shapes that move on beat.', 'All'],
+    ['01', 'Posters', 'Retro/Y2K posters', 'Old-school type, loud colour, zero chill.', 'Posters'],
+    ['02', 'Vector', 'Vector illustration', 'Retro, bold, drawn point by point.', 'Illustration'],
+    ['03', 'Brand', 'Brand identity & systems', 'Marks, type and rules that hold up.', 'Branding'],
+    ['04', 'Social', 'Social & campaign assets', 'Loud posts built to stop the scroll.', 'Social'],
+    ['05', 'Packaging', 'Packaging designs', 'Boxes and labels you want to keep.', 'Packaging'],
   ],
   quote: ['Good design should feel effortless and look undeniable.', 'Orange'],
   filters: ['All', 'Posters', 'Illustration', 'Branding', 'Packaging', 'UI & Web', 'Social'],
