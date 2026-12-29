@@ -69,6 +69,7 @@
       slab.style.transform = 'rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg)';
       var th = n180(ry), front = Math.abs(th) < 90;
       if (N && front !== (vis === 0)) { vis = front ? 0 : 1; var hid = vis ^ 1; fi[hid] = (fi[vis] + 1) % N; paint(hid); }
+      slab.style.setProperty('--th', th.toFixed(1) + 'deg');
       slab.style.setProperty('--e', Math.abs(Math.sin(th * D)).toFixed(3));
       slab.style.setProperty('--shf', (50 + th * .5).toFixed(1) + '%');
       slab.style.setProperty('--shb', (50 + n180(ry - 180) * .5).toFixed(1) + '%');

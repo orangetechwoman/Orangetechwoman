@@ -36,7 +36,7 @@ export const site = {
   ],
   // Stand-in pictures for Work-page cards whose own images/<slug>/cover.* does not exist yet. A real cover replaces its stand-in automatically.
   standIns: {
-    'naija-nostalgia': '08', 'sound-of-afrika': '05', 'when-the-ancestors-walk': '09', 'koma-wa-ooo': '07',
+    'sound-of-afrika': '05', 'when-the-ancestors-walk': '09', 'koma-wa-ooo': '07',
     'the-platter': '10', 'pako': '02', 'eden': '04', 'fresh-cookie-lab-packaging': '12',
     'fresh-cookie-lab-ads': '03', 'gurly': '01', 'exploring-neobrutalism': '11',
   },
@@ -77,7 +77,7 @@ export const projects = [
     url: null,
   },
   {
-    slug: 'naija-nostalgia', n: '02', name: 'Naija Nostalgia', type: 'Poster series',
+    slug: 'naija-nostalgia', disc: true /* Work page shows a spinning DVD */, n: '02', name: 'Naija Nostalgia', type: 'Poster series',
     filters: ['Posters', 'Illustration'], tags: ['Illustration', 'Poster series'],
     blurb: 'A tongue-in-cheek poster series about the small-generator era, when “I better pass my nebo” was a status symbol.',
     title: 'NAIJA NOSTALGIA, PLUGGED IN.', accent: 'PLUGGED IN.',

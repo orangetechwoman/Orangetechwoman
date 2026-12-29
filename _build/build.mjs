@@ -145,8 +145,15 @@ function work() {
     const src = alt ? `images/100-days-of-illustration/${alt}.jpg` : `${own}.jpg`;
     return `<div class="dk-wrap"><div class="dk-floor"></div><div class="dk-stage"><div class="dk-slab"><div class="dk-face dk-front">${label(p)}<div class="dk-card"><div class="slot"><img class="loaded" src="${src}"${alt ? ` data-img="${own}"` : ''} alt="" decoding="async" loading="lazy" draggable="false"></div></div><span class="dk-sheen"></span></div><div class="dk-face dk-back">${label(p)}<div class="dk-card"><div class="dk-plate"><i></i><b class="serif">${p.n}</b><span class="display">${esc(p.name)}</span></div></div><span class="dk-sheen"></span></div><i class="dk-side dk-sl"></i><i class="dk-side dk-sr"></i><i class="dk-side dk-st"></i><i class="dk-side dk-sb"></i></div></div></div>`;
   };
+  // a real 3D DVD: shiny side, printed side, and a rim built from strips so it has true thickness
+  const workDisc = (p) => {
+    const pal = [[249, 36, 36], [255, 138, 43], [247, 233, 74], [255, 243, 176], [209, 192, 165], [91, 18, 38]];
+    const tone = (t) => { const x = t * pal.length, i = Math.floor(x) % pal.length, f = x % 1, a = pal[i], b = pal[(i + 1) % pal.length]; return `rgb(${a.map((v, k) => Math.round(v + (b[k] - v) * f)).join(',')})`; };
+    const rim = (n, cls) => Array.from({ length: n }, (_, i) => `<i class="${cls}" style="--a:${(360 / n * i).toFixed(2)}deg;background:${tone((i / n * 2) % 1)}"></i>`).join('');
+    return `<div class="dk-wrap cd-wrap"><div class="dk-floor"></div><div class="dk-stage"><div class="cd-tilt"><div class="dk-slab cd"><div class="cd-face cd-shine"><span class="cd-hub"></span></div><div class="cd-face cd-print"><b class="display">${esc(p.name)}</b><span class="cd-no serif">${p.n}</span><span class="cd-by">theorange techwoman</span><span class="cd-hub"></span></div>${rim(48, 'cd-o')}${rim(20, 'cd-i')}</div></div></div></div>`;
+  };
   const card = (p) => `<article class="card reveal" data-filters="${esc(p.filters.join('|'))}">
-<a class="card-media dk-root" href="work/${p.slug}.html" draggable="false" aria-label="${esc(p.name)}, view case study">${workSlab(p)}</a>
+<a class="card-media dk-root" href="work/${p.slug}.html" draggable="false" aria-label="${esc(p.name)}, view case study">${p.disc ? workDisc(p) : workSlab(p)}</a>
 <div class="card-text"><span class="num">${p.n}</span><div><h2 class="display">${esc(p.name)}</h2><p class="eyebrow">${esc(p.type)}</p><p>${esc(p.blurb)}</p>${tags(p.tags)}<a class="link" href="work/${p.slug}.html">View case study ${ARROW}</a></div></div></article>`;
   return head({ title: `Work — ${site.name}`, desc: 'All work: retro posters, editorial series, brand identity, packaging and product design by Adedoyin Akinsanya.', root, page: 'work' }) + nav(root, 'work') + `
 <main id="main">
@@ -156,7 +163,7 @@ function work() {
 <p class="lede">Retro posters, editorial series and brand work, drawn in vector and finished with a little grain.</p>
 <div class="filters" role="group" aria-label="Filter projects">${site.filters.map((f, i) => `<button type="button" class="chip" data-filter="${esc(f)}" aria-pressed="${i === 0}">${esc(f)}</button>`).join('')}</div>
 </div></section>
-<section class="wrap"><div class="grid" id="grid">${projects.map(card).join('')}</div><p class="empty" id="empty" hidden>Nothing here yet.</p></section>
+<section class="wrap work-wrap"><div class="grid" id="grid">${projects.map(card).join('')}</div><p class="empty" id="empty" hidden>Nothing here yet.</p></section>
 </main>` + cta(root) + foot(root);
 }
 
