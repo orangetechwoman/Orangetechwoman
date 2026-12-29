@@ -287,6 +287,38 @@ h1, h2, h3, p, blockquote, figure { margin: 0; }
 .card:nth-child(4n) .dk-plate { background: var(--sand); color: var(--burg); } .card:nth-child(4n) .dk-plate i { background: var(--lemon); }
 
 .work-wrap { overflow-x: clip; }
+/* Koma Wa Ooo: danfo driving right to left. One loop = 5.2s: roll in, cruise so the posters can be read, voom out, lettering chases it */
+.bus { position: relative; margin-bottom: 22px; container-type: inline-size; }
+.bus-scene { display: block; position: relative; height: 66cqw; overflow: hidden; -webkit-mask: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); mask: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
+.bus-road { position: absolute; left: 0; right: 0; bottom: 9cqw; height: 13cqw; background: linear-gradient(#1f1a19, #131010); border-top: .5cqw solid #3a3231; }
+.bus-road::after { content: ''; position: absolute; left: -24cqw; right: 0; bottom: 2.6cqw; height: .9cqw; background: repeating-linear-gradient(90deg, var(--sand) 0 8cqw, transparent 8cqw 16cqw); opacity: .55; }
+.bus-run { position: absolute; left: 1cqw; width: 98cqw; bottom: 13cqw; display: block; }
+.bus-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.bus-wheel { transform-box: fill-box; transform-origin: center; }
+.bus-voom { position: absolute; left: 0; right: 0; bottom: 31cqw; text-align: center; white-space: nowrap; font: 700 15.2cqw/1 var(--f-sans); letter-spacing: -.03em; color: var(--lemon); opacity: 0; transform: translateX(110%); }
+.bus-voom i { display: inline-block; font-style: normal; opacity: calc(1 - max(0, var(--i) - 3) * .22); }
+.bus-smoke { position: absolute; right: -4cqw; bottom: 5cqw; } .bus-smoke i { position: absolute; width: 8cqw; height: 8cqw; border-radius: 50%; background: var(--sand); opacity: 0; }
+.bus-lines i { position: absolute; left: 101%; height: .8cqw; border-radius: 9px; background: linear-gradient(90deg, var(--lemon), transparent); width: 60cqw; opacity: 0; transform-origin: 0 50%; }
+.bus-lines i:nth-child(1) { top: 24%; } .bus-lines i:nth-child(2) { top: 48%; width: 80cqw; } .bus-lines i:nth-child(3) { top: 70%; width: 50cqw; }
+.bus.go .bus-run { animation: busrun 5.2s infinite both; }
+.bus.go .bus-road::after { animation: busroad .5s linear infinite; }
+.bus.go .bus-body { animation: busjig .22s ease-in-out infinite alternate; }
+.bus.go .bus-wheel { animation: buswheel .55s linear infinite; }
+.bus.go .bus-voom { animation: busvoom 5.2s infinite both; }
+.bus.go .bus-voom i { animation: busshake .09s linear calc(var(--i) * -.03s) infinite alternate; }
+.bus.go .bus-smoke i { animation: bussmoke .9s ease-out infinite; } .bus.go .bus-smoke i:nth-child(2) { animation-delay: -.3s; } .bus.go .bus-smoke i:nth-child(3) { animation-delay: -.6s; }
+.bus.go .bus-lines i { animation: buslines 5.2s infinite both; }
+@keyframes busrun { 0% { transform: translateX(118%); animation-timing-function: cubic-bezier(.12,.75,.3,1); } 22% { transform: translateX(7%); animation-timing-function: linear; } 58% { transform: translateX(-3%); animation-timing-function: ease-in-out; } 63% { transform: translateX(1%) skewX(3deg); animation-timing-function: cubic-bezier(.6,0,.9,.5); } 76%, 100% { transform: translateX(-185%) skewX(-7deg); } }
+@keyframes busroad { from { transform: translateX(0); } to { transform: translateX(16cqw); } }
+@keyframes busjig { from { transform: translateY(-1.6px); } to { transform: translateY(1.6px); } }
+@keyframes buswheel { to { transform: rotate(-360deg); } }
+@keyframes busvoom { 0%, 67% { transform: translateX(110%) skewX(-16deg); opacity: 0; } 68% { opacity: 1; } 76% { transform: translateX(0) skewX(-10deg); } 90% { transform: translateX(-4%) skewX(-10deg); opacity: 1; animation-timing-function: cubic-bezier(.6,0,.9,.5); } 98%, 100% { transform: translateX(-120%) skewX(-24deg) scaleX(1.5); opacity: 0; } }
+@keyframes busshake { from { transform: translateY(-1.5%); } to { transform: translateY(1.5%); } }
+@keyframes bussmoke { 0% { opacity: .5; transform: scale(.25); } 100% { opacity: 0; transform: translate(12cqw, -7cqw) scale(1.5); } }
+@keyframes buslines { 0%, 63% { opacity: 0; transform: scaleX(0); } 67%, 74% { opacity: .9; transform: scaleX(1); } 76%, 100% { opacity: 0; } }
+.bus-sound { position: absolute; right: 0; bottom: 0; z-index: 2; display: inline-flex; align-items: center; gap: .5em; padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); color: var(--fg); font: 500 .78rem/1 var(--f-sans); cursor: pointer; }
+.bus-sound .ico { width: 1.3em; height: 1.3em; } .bus-sound .on, .bus-sound[aria-pressed='true'] .offx { display: none; } .bus-sound[aria-pressed='true'] .on { display: inline; }
+.bus-sound[aria-pressed='true'] { background: var(--lemon); color: var(--ink); border-color: transparent; }
 /* Sound of Afrika: 3D talking drum (assets/drum.js) */
 .drum-host { position: absolute; left: -14%; right: -14%; top: -4%; bottom: -4%; pointer-events: none; }
 .drum-host canvas, .drum-host img { position: absolute; inset: 0; width: 100% !important; height: 100% !important; object-fit: contain; }

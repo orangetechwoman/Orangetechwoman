@@ -36,7 +36,7 @@ export const site = {
   ],
   // Stand-in pictures for Work-page cards whose own images/<slug>/cover.* does not exist yet. A real cover replaces its stand-in automatically.
   standIns: {
-    'when-the-ancestors-walk': '09', 'koma-wa-ooo': '07',
+    'when-the-ancestors-walk': '09',
     'the-platter': '10', 'pako': '02', 'eden': '04', 'fresh-cookie-lab-packaging': '12',
     'fresh-cookie-lab-ads': '03', 'gurly': '01', 'exploring-neobrutalism': '11',
   },
@@ -134,7 +134,7 @@ export const projects = [
     url: 'https://www.behance.net/gallery/258483805/Afrika',
   },
   {
-    slug: 'koma-wa-ooo', n: '05', name: 'Koma Wa Ooo', type: 'Brand identity',
+    slug: 'koma-wa-ooo', bus: true /* Work page shows the danfo driving past */, n: '05', name: 'Koma Wa Ooo', type: 'Brand identity',
     filters: ['Posters', 'Branding'], tags: ['Food & beverage', 'Brand'],
     blurb: 'Hot ofada rice, local but modern. Price-tag posters, stamp borders and a sheet of collectible stickers.',
     title: 'KOMA WA OOO', accent: 'OOO',
