@@ -104,7 +104,7 @@ export const projects = [
       ['Platter Times Daily', 'For back to school, the promo became a campus newspaper: funny headlines, a letter to Platter and a “most wanted” pasta.'],
     ],
     galleryTitle: 'More from the menu', gallery: 14, galleryFrom: 4, shape: 'port',
-    ars: { cover: '4/5', 7: '4/5', 8: '4/5', 9: '4/5', 10: '4/5', 11: '4/5', 12: '4/5', 13: '4/5', 14: '4/5' }, // these posters are 4:5, the rest 3:4
+    ars: { cover: '4/5' }, galAr: '4/5', pos: { 4: '50% 85%', 5: '50% 70%' }, // gallery frames are 4:5; pos = which part of a taller poster stays in view
     reflections: [['Say one thing', 'One message per poster keeps it easy to read.'], ['Crop close', 'Tight food photography feels hotter.'], ['Build a kit', 'A few repeated parts keep fifteen designs in one family.']],
     url: null,
   },

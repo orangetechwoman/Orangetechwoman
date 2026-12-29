@@ -1,6 +1,6 @@
 // Static site generator: node _build/build.mjs  (writes HTML next to this folder)
 import { busSvg } from './bus.mjs';
-import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { site, projects, about } from './data.mjs';
@@ -26,10 +26,11 @@ const FAV = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBo
 
 // An image slot. If images/<path>.* exists the picture goes straight into the HTML (light -800.webp first, full size for big sharp screens),
 // so it never waits for script.js. If not, a labelled placeholder shows and script.js looks for the file.
+const BLUR = JSON.parse(readFileSync(new URL('./blur.json', import.meta.url)));
 const EXT = ['.jpg', '.webp', '.png', '.jpeg'];
 const slot = (root, path, label, ar = '3/4', alt = '', first = false) => {
   const ext = EXT.find((e) => existsSync(join(OUT, 'images', path + e))), u = `${root}images/${path}`, lite = existsSync(join(OUT, 'images', `${path}-800.webp`));
-  if (ext) return `<div class="slot" style="--ar:${ar}"><img class="loaded" src="${u}${lite ? '-800.webp' : ext}"${lite ? ` srcset="${u}-800.webp 800w, ${u}${ext} 1280w" sizes="(max-width: 1000px) 46vw, 420px"` : ''} alt="${esc(alt || label)}" ${first ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></div>`;
+  if (ext) return `<div class="slot" style="--ar:${ar}"><img class="loaded" src="${u}${lite ? '-800.webp' : ext}"${BLUR[path] ? ` style="background:url(data:image/webp;base64,${BLUR[path]}) center / cover"` : ''}${lite ? ` srcset="${u}-480.webp 480w, ${u}-800.webp 800w, ${u}${ext} 1280w" sizes="(max-width: 1000px) 46vw, 380px"` : ''} alt="${esc(alt || label)}" ${first ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></div>`;
   return `<div class="slot" style="--ar:${ar}"><img data-img="${u}" alt="${esc(alt || label)}" loading="lazy"><span class="ph"><b>${esc(label)}</b><i>images/${path}.jpg</i></span></div>`;
 };
 const stamp = (root, path, label, ar, cls = '', alt = '', first = false) => `<figure class="stamp ${cls}">${slot(root, path, label, ar, alt, first)}</figure>`;
@@ -243,12 +244,12 @@ function caseStudy(p, i) {
   const start = p.decisions ? 4 : 1; // decisions already use the first images
   const from = p.galleryFrom || 1;
   const galleryItems = Array.from({ length: p.gallery - from + 1 }, (_, k) => k + from);
-  const gallery = `<section class="wrap gallery">${sectionHead(p.galleryTitle, `(${pad(galleryItems.length)})`)}<div class="gal ${p.shape}">${galleryItems.map((k) => `<figure class="reveal">${stamp(root, g(k), `${p.name} / ${pad(k)}`, p.ars?.[k] || ar)}<figcaption class="eyebrow">Fig. ${pad(k)}</figcaption></figure>`).join('')}</div></section>`;
+  const gallery = `<section class="wrap gallery">${sectionHead(p.galleryTitle, `(${pad(galleryItems.length)})`)}<div class="gal ${p.shape}">${galleryItems.map((k) => `<figure class="reveal"${p.pos?.[k] ? ` style="--pos:${p.pos[k]}"` : ''}>${stamp(root, g(k), `${p.name} / ${pad(k)}`, p.galAr || ar)}</figure>`).join('')}</div></section>`;
   const refl = p.reflections ? `<section class="wrap refl reveal">${sectionHead('What I took from it', '')}<div class="three">${p.reflections.map((r, k) => `<div><span class="num">${pad(k + 1)}</span><h3 class="serif">${esc(r[0])}</h3><p>${esc(r[1])}</p></div>`).join('')}</div></section>` : '';
   const team = p.team ? `<section class="wrap team reveal">${sectionHead('The team', `(${pad(p.team.length)})`)}<ul>${p.team.map(([n, r]) => `<li><span class="serif">${esc(n)}</span><span class="eyebrow">${esc(r)}</span></li>`).join('')}</ul></section>` : '';
   const band = `<section class="wrap reveal"><div class="band"><div><p class="eyebrow">Full project</p><p class="serif">${esc(p.urlLabel)}</p></div><a class="btn btn-lemon" href="${p.url}" target="_blank" rel="noopener">Open on Behance ${I.ext}</a></div></section>`;
   return head({ title: `${p.name} — ${site.name}`, desc: p.intro, root, page: 'case' }) + nav(root, 'work') + `
-<main id="main">
+<main id="main" class="case">
 <section class="page-head glow case-hero"><div class="wrap hero-grid">
 <div><a class="back" href="../work.html">← Back to work</a><p class="eyebrow acc">Case study ${p.n} / ${pad(projects.length)}</p>
 <h1 class="display case-title">${title}</h1><p class="lede">${esc(p.intro)}</p>
