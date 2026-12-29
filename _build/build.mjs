@@ -17,6 +17,7 @@ const I = {
   dl: ico('<path d="M12 3.5v11M7.5 10.5 12 15l4.5-4.5M4.5 19.5h15"/>'),
   ext: ico('<path d="M7 17 17 7M8.5 7H17v8.5"/>'),
   arrow: ico('<path d="M4.5 12h15M13.5 6l6 6-6 6"/>'),
+  duo: ico('<circle cx="9" cy="8.4" r="3.3"/><path d="M2.8 19.4c.5-3.3 3.1-5.1 6.2-5.1s5.700 1.800 6.200 5.100M15.600 5.400a3.300 3.300 0 0 1 0 6M17.700 14.700c2 .7 3.200 2.300 3.500 4.700"/>'),
   user: ico('<circle cx="12" cy="8.2" r="3.6"/><path d="M4.8 20c.6-3.6 3.6-5.6 7.2-5.6s6.6 2 7.2 5.6"/>'),
 };
 const ARROW = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -83,7 +84,7 @@ ${logo(root)}
 </body></html>`;
 }
 
-const tags = (arr) => `<ul class="tags">${arr.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>`;
+const tags = (arr, p) => `<ul class="tags">${arr.map((t) => `<li>${esc(t)}</li>`).join('')}${p && p.team && p.team.length > 1 ? `<li class="collab">${I.duo}Collaboration</li>` : ''}</ul>`; // projects with a team get the Collaboration tag automatically
 const sectionHead = (title, count, tag = 'h2') => `<div class="sec-head"><${tag} class="serif">${esc(title)}</${tag}>${count ? `<span class="count">${count}</span>` : ''}</div>`;
 
 // ---------- Home ----------
@@ -92,7 +93,7 @@ function home() {
   const featured = projects.slice(0, 5);
   const more = projects.slice(5);
   const row = (p, i) => `<article class="proj-row reveal${i % 2 ? ' flip' : ''}">
-<div class="proj-text"><span class="num">${p.n}</span><h3 class="display">${esc(p.name)}</h3><p class="eyebrow">${esc(p.type)}</p><p>${esc(p.blurb)}</p>${tags(p.tags)}<a class="link" href="work/${p.slug}.html">View case study ${ARROW}</a></div>
+<div class="proj-text"><span class="num">${p.n}</span><h3 class="display">${esc(p.name)}</h3><p class="eyebrow">${esc(p.type)}</p><p>${esc(p.blurb)}</p>${tags(p.tags, p)}<a class="link" href="work/${p.slug}.html">View case study ${ARROW}</a></div>
 <a class="proj-media" href="work/${p.slug}.html" aria-label="${esc(p.name)}">${stamp(root, `${p.slug}/cover`, `${p.name} / Cover`, '3/4', 'main')}${stamp(root, `${p.slug}/02`, `${p.name} / 02`, '3/4', 'alt')}</a>
 </article>`;
   return head({ title: `${site.name} — Visual designer & vector illustrator`, desc: 'Portfolio of Adedoyin Akinsanya (Orange): retro posters, vector illustration, brand identity, packaging and product design from Nigeria.', root, page: 'home' }) + nav(root, 'home') + `
@@ -147,6 +148,7 @@ function work() {
     return `<div class="dk-wrap"><div class="dk-floor"></div><div class="dk-stage"><div class="dk-slab"><div class="dk-face dk-front">${label(p)}<div class="dk-card"><div class="slot"><img class="loaded" src="${src}"${alt ? ` data-img="${own}"` : ''} alt="" decoding="async" loading="lazy" draggable="false"></div></div><span class="dk-sheen"></span></div><div class="dk-face dk-back">${label(p)}<div class="dk-card"><div class="dk-plate"><i></i><b class="serif">${p.n}</b><span class="display">${esc(p.name)}</span></div></div><span class="dk-sheen"></span></div><i class="dk-side dk-sl"></i><i class="dk-side dk-sr"></i><i class="dk-side dk-st"></i><i class="dk-side dk-sb"></i></div></div></div>`;
   };
   const SPK = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5Z"/><path class="on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="offx" d="m16 9.5 5 5m0-5-5 5"/></svg>';
+  const workBox = (p) => `<a class="box3d" href="work/${p.slug}.html" draggable="false" aria-label="${esc(p.name)}, view case study"><span class="dk-floor"></span><span class="box-host"></span></a>`;
   const workWood = (p) => `<a class="wood" href="work/${p.slug}.html" draggable="false" aria-label="${esc(p.name)}, view case study"><span class="wood-host"></span></a>`;
   const workTv = (p) => `<a class="tv" data-tv="${esc(JSON.stringify(p.tv))}" href="work/${p.slug}.html" draggable="false" aria-label="${esc(p.name)}, view case study"><span class="tv-glow"></span><span class="tv-floor"></span><img class="tv-set" src="assets/tv.webp" alt="" width="1100" height="1418" decoding="async" draggable="false"><span class="tv-light"></span><span class="tv-screen"></span></a>`;
   const workBus = (p) => `<div class="bus"><a class="bus-scene" href="work/${p.slug}.html" draggable="false" aria-label="${esc(p.name)}, view case study"><span class="bus-voom" aria-hidden="true">${[...'KOMA WA OOO'].map((c, i) => `<i style="--i:${i}">${c === ' ' ? '&nbsp;' : c}</i>`).join('')}</span><span class="bus-road"></span><span class="bus-run">${busSvg}<span class="bus-smoke"><i></i><i></i><i></i></span><span class="bus-lines"><i></i><i></i><i></i></span></span></a><button class="bus-sound" type="button" aria-pressed="false" aria-label="Bus sound">${SPK}<span>Sound off</span></button></div>`;
@@ -160,8 +162,8 @@ function work() {
     return `<div class="dk-wrap cd-wrap"><div class="dk-floor"></div><div class="dk-stage"><div class="cd-tilt"><div class="dk-slab cd"><div class="cd-face cd-shine"><span class="cd-hub"></span></div><div class="cd-face cd-print"><b class="display">${esc(p.name)}</b><span class="cd-no serif">${p.n}</span><span class="cd-by">theorange techwoman</span><span class="cd-hub"></span></div>${rim(48, 'cd-o')}${rim(20, 'cd-i')}</div></div></div></div>`;
   };
   const card = (p) => `<article class="card reveal" data-filters="${esc(p.filters.join('|'))}">
-${p.bus ? workBus(p) : p.tv ? workTv(p) : p.saw ? workWood(p) : `<a class="card-media dk-root"${p.drum ? ' data-ry="-32"' : ''} href="work/${p.slug}.html" draggable="false" aria-label="${esc(p.name)}, view case study">${p.disc ? workDisc(p) : p.drum ? workDrum() : workSlab(p)}</a>`}
-<div class="card-text"><span class="num">${p.n}</span><div><h2 class="display">${esc(p.name)}</h2><p class="eyebrow">${esc(p.type)}</p><p>${esc(p.blurb)}</p>${tags(p.tags)}<a class="link" href="work/${p.slug}.html">View case study ${ARROW}</a></div></div></article>`;
+${p.bus ? workBus(p) : p.tv ? workTv(p) : p.saw ? workWood(p) : p.box ? workBox(p) : `<a class="card-media dk-root"${p.drum ? ' data-ry="-32"' : ''} href="work/${p.slug}.html" draggable="false" aria-label="${esc(p.name)}, view case study">${p.disc ? workDisc(p) : p.drum ? workDrum() : workSlab(p)}</a>`}
+<div class="card-text"><span class="num">${p.n}</span><div><h2 class="display">${esc(p.name)}</h2><p class="eyebrow">${esc(p.type)}</p><p>${esc(p.blurb)}</p>${tags(p.tags, p)}<a class="link" href="work/${p.slug}.html">View case study ${ARROW}</a></div></div></article>`;
   return head({ title: `Work — ${site.name}`, desc: 'All work: retro posters, editorial series, brand identity, packaging and product design by Adedoyin Akinsanya.', root, page: 'work' }) + nav(root, 'work') + `
 <main id="main">
 <section class="page-head glow"><div class="wrap">

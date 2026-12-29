@@ -1,4 +1,4 @@
-// AFRIKA: a 3D talking drum. Bundled to assets/drum.js with: npx esbuild _build/drum.src.mjs --bundle --minify --format=esm --outfile=assets/drum.js
+// AFRIKA: a 3D talking drum. Bundled to assets/drum.js by _build/bundle.sh
 import {
   WebGLRenderer, Scene, PerspectiveCamera, Group, Mesh, InstancedMesh, Object3D, Color, Vector2, Vector3, Quaternion, CanvasTexture, SRGBColorSpace, RepeatWrapping,
   MeshStandardMaterial, MeshBasicMaterial, LatheGeometry, CircleGeometry, TorusGeometry, SphereGeometry, TubeGeometry, CylinderGeometry, RingGeometry, BufferGeometry, Float32BufferAttribute,

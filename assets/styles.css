@@ -61,6 +61,8 @@ h1, h2, h3, p, blockquote, figure { margin: 0; }
 .link:hover { text-decoration: underline; text-underline-offset: 4px; }
 .tags { display: flex; flex-wrap: wrap; gap: 8px; }
 .tags li { padding: 6px 14px; border: 1px solid var(--line); border-radius: 100px; font-size: .78rem; }
+.tags .collab { display: inline-flex; align-items: center; gap: .45em; border-color: var(--acc); color: var(--acc); }
+.tags .collab .ico { width: 1.25em; height: 1.25em; }
 .tags.big li { font-size: .95rem; padding: 10px 20px; }
 .chip { font: 500 .85rem/1 var(--f-sans); padding: 10px 18px; border-radius: 100px; background: transparent; color: var(--fg); border: 1px solid var(--line); cursor: pointer; transition: .2s; }
 .chip:hover { border-color: var(--fg); }
@@ -287,6 +289,12 @@ h1, h2, h3, p, blockquote, figure { margin: 0; }
 .card:nth-child(4n) .dk-plate { background: var(--sand); color: var(--burg); } .card:nth-child(4n) .dk-plate i { background: var(--lemon); }
 
 .work-wrap { overflow-x: clip; }
+/* Fresh Cookie Lab: 3D box that opens (assets/box.js) */
+.box3d { position: relative; display: block; width: 100%; aspect-ratio: 100 / 84; margin-bottom: 4px; container-type: inline-size; }
+.box-host { position: absolute; inset: 0; pointer-events: none; }
+.box-host canvas { display: block; width: 100% !important; height: 100% !important; }
+.box3d .dk-floor { bottom: 3cqw; }
+.box3d + .card-text { position: relative; z-index: 1; }
 /* PAKO: saw trimming a ragged board (assets/wood.js) */
 /* the canvas is bigger than its box so the saw is never clipped */
 .wood { position: relative; display: block; width: 100%; aspect-ratio: 100 / 63; margin-bottom: 4px; }

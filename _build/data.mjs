@@ -36,7 +36,7 @@ export const site = {
   ],
   // Stand-in pictures for Work-page cards whose own images/<slug>/cover.* does not exist yet. A real cover replaces its stand-in automatically.
   standIns: {
-    'fresh-cookie-lab-packaging': '12',
+   
     'fresh-cookie-lab-ads': '03', 
   },
   strengths: ['Vector illustration', 'Brand identity & systems', 'Social & campaign assets', 'Short-form video & motion'],
@@ -192,7 +192,7 @@ export const projects = [
     url: 'https://www.behance.net/gallery/253422925/PAKO-Brand-identity-Case-study',
   },
   {
-    slug: 'fresh-cookie-lab-packaging', n: '07', name: 'Fresh Cookie Lab Packaging', type: 'Packaging',
+    slug: 'fresh-cookie-lab-packaging', box: true /* Work page shows the kit box opening (assets/box.js) */, n: '07', name: 'Fresh Cookie Lab Packaging', type: 'Packaging',
     filters: ['Packaging', 'Branding'], tags: ['Packaging', 'Branding'],
     blurb: 'A modern feminine care brand with a clean, soft and confident identity.',
     title: 'FRESH COOKIE LAB, PACKAGED.', accent: 'PACKAGED.',
