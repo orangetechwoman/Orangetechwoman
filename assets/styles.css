@@ -112,7 +112,7 @@ h1, h2, h3, p, blockquote, figure { margin: 0; }
 .strengths li { display: flex; justify-content: space-between; align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 1.5rem; }
 .strengths .idx { font: 500 .72rem var(--f-sans); letter-spacing: .1em; color: var(--muted); }
 .strengths.solo { margin: 14px 0 0; max-width: none; }
-.marquee { overflow: hidden; background: var(--lemon); color: var(--ink); padding-block: 22px; white-space: nowrap; }
+.marquee { overflow: hidden; background: linear-gradient(90deg, var(--red), var(--lemon)); color: var(--ink); padding-block: 22px; white-space: nowrap; }
 .marquee .track { display: inline-flex; animation: scroll 28s linear infinite; font: 700 clamp(1.6rem, 3vw, 2.4rem)/1 var(--f-disp); text-transform: uppercase; }
 .marquee i { font-style: normal; margin-inline: .5em; }
 @keyframes scroll { to { transform: translateX(-50%); } }
@@ -123,10 +123,10 @@ h1, h2, h3, p, blockquote, figure { margin: 0; }
 .deck { position: relative; height: 580px; margin-top: 40px; }
 .dcard { position: absolute; top: 0; left: 0; width: 340px; height: 470px; border: 0; border-radius: 44px; padding: 30px; text-align: left; display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; overflow: hidden; font-family: var(--f-sans); box-shadow: 0 24px 60px -24px rgba(0,0,0,.6); transition: transform .55s cubic-bezier(.2,.8,.2,1), left .55s cubic-bezier(.2,.8,.2,1), top .55s cubic-bezier(.2,.8,.2,1); }
 .dcard:hover { filter: brightness(1.05); }
-.dcard.c1 { background: var(--red); color: var(--ink); }
-.dcard.c2 { background: var(--lemon); color: var(--ink); }
-.dcard.c3 { background: var(--sand); color: var(--ink); }
-.dcard.c4 { background: var(--burg2); color: var(--sand); }
+.dcard.c1 { background: linear-gradient(150deg, var(--burg2), var(--red)); color: var(--sand); }
+.dcard.c2 { background: linear-gradient(150deg, var(--red), var(--lemon)); color: var(--burg); }
+.dcard.c3 { background: linear-gradient(150deg, var(--lemon), var(--sand)); color: var(--burg); }
+.dcard.c4 { background: linear-gradient(150deg, var(--sand), var(--red)); color: var(--burg); }
 .dcard .top { display: flex; justify-content: space-between; align-items: flex-start; }
 .dcard .n { font-size: 6.4rem; line-height: .85; }
 .dcard .pill { border: 1px solid currentColor; border-radius: 100px; padding: 7px 14px; font: 500 .7rem/1 var(--f-sans); letter-spacing: .12em; text-transform: uppercase; opacity: .85; }
@@ -138,7 +138,7 @@ h1, h2, h3, p, blockquote, figure { margin: 0; }
 .dcard .go:hover, .dcard .go:focus-visible { transform: scale(1.12) rotate(-8deg); }
 .dcard .go:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
 .dcard .go .ico { color: var(--c-inv, #fff); width: 24px; height: 24px; }
-.dcard .go .ico { color: var(--sand); } .dcard.c4 .go .ico { color: var(--ink); }
+.dcard.c1 .go .ico { color: var(--burg); } .dcard:not(.c1) .go .ico { color: var(--sand); }
 .dcard .rings { position: absolute; right: -60px; top: 120px; width: 240px; height: 240px; border: 1px solid currentColor; opacity: .25; border-radius: 50%; outline: 1px solid currentColor; outline-offset: 56px; pointer-events: none; }
 
 /* selected work rows */
@@ -224,10 +224,10 @@ h1, h2, h3, p, blockquote, figure { margin: 0; }
 .mcard { display: grid; gap: 12px; padding: 28px; border-radius: 32px; min-height: 150px; align-content: space-between; }
 .mcard b { font: 500 1.15rem/1.3 var(--f-sans); }
 .mcard .eyebrow { color: inherit; opacity: .7; }
-.mcard:nth-child(4n+1) { background: var(--sand); color: var(--ink); }
-.mcard:nth-child(4n+2) { background: var(--red); color: var(--ink); }
-.mcard:nth-child(4n+3) { background: var(--lemon); color: var(--ink); }
-.mcard:nth-child(4n+4) { background: var(--burg2); color: var(--sand); }
+.mcard:nth-child(4n+1) { background: linear-gradient(135deg, var(--sand), var(--lemon)); color: var(--burg); }
+.mcard:nth-child(4n+2) { background: linear-gradient(135deg, var(--red), var(--burg2)); color: var(--sand); }
+.mcard:nth-child(4n+3) { background: linear-gradient(135deg, var(--lemon), var(--sand)); color: var(--burg); }
+.mcard:nth-child(4n+4) { background: linear-gradient(135deg, var(--burg2), var(--red)); color: var(--sand); }
 .brief { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; }
 .brief h2 { font-size: clamp(2.2rem, 4vw, 3.6rem); margin-bottom: 18px; } .brief .acc { color: var(--acc); }
 .brief p { font-size: clamp(1.02rem, 1.3vw, 1.25rem); line-height: 1.65; opacity: .9; max-width: 32em; }
