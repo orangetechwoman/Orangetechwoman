@@ -33,18 +33,21 @@ void main(){
 export default function tv(root) {
   const cfg = JSON.parse(root.getAttribute('data-tv')), host = root.querySelector('.tv-screen'), cv = document.createElement('canvas');
   const gl = cv.getContext('webgl', { antialias: false, alpha: false, preserveDrawingBuffer: true });
-  if (!gl) return null;
+  const c2 = gl ? null : cv.getContext('2d'); if (!gl && !c2) return null; // no WebGL: same pictures and timing, plain fades
+  const U = {};
+  if (gl) {
   const sh = (k, s) => { const o = gl.createShader(k); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; };
   const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr); gl.useProgram(pr);
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
   const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-  const U = {}; ['A', 'B', 'ra', 'rb', 't', 'p', 'boot', 'kind', 'px'].forEach((n) => { U[n] = gl.getUniformLocation(pr, n); });
+  ['A', 'B', 'ra', 'rb', 't', 'p', 'boot', 'kind', 'px'].forEach((n) => { U[n] = gl.getUniformLocation(pr, n); });
   gl.uniform1i(U.A, 0); gl.uniform1i(U.B, 1);
+  }
 
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const base = new URL('./' + cfg.dir + '/', import.meta.url).href, ease = (x) => x * x * x * (x * (x * 6 - 15) + 10);
   const small = document.createElement('canvas'); small.width = small.height = 8; const sg = small.getContext('2d', { willReadFrequently: true });
-  let shows = [], raf = 0, clock = 0, last = 0, on = false, W = 0, tick = 0;
+  let shows = [], shift = 0, raf = 0, clock = 0, last = 0, on = false, W = 0, tick = 0;
 
   const view = (s, x) => { // camera window in texture space
     const e = ease(Math.max(0, Math.min(1, (x - .24) / .5))), k = s.a.map((v, i) => (v + (s.b[i] - v) * e) / 100), w = k[2], h = w * s.iw / s.ih / ASPECT;
@@ -56,10 +59,12 @@ export default function tv(root) {
     const f = 1 / 64, m = Math.max(r, g, b) * f, up = Math.min(1.9, 210 / Math.max(40, m));
     root.style.setProperty('--tv', `rgb(${r * f * up | 0},${g * f * up | 0},${b * f * up | 0})`); root.style.setProperty('--lit', Math.min(1, m / 150).toFixed(3));
   };
+  const flat = (s, v, a) => { c2.globalAlpha = a; c2.drawImage(s.im, v[0] * s.iw, v[1] * s.ih, v[2] * s.iw, v[3] * s.ih, 0, 0, cv.width, cv.height); c2.globalAlpha = 1; };
   const draw = () => {
     const w = Math.round(host.clientWidth * Math.min(2, devicePixelRatio || 1)); if (!w || !shows.length) return;
-    if (w !== W) { W = w; cv.width = w; cv.height = Math.round(w / ASPECT); gl.viewport(0, 0, cv.width, cv.height); }
-    const BOOT = 1.1, T = Math.max(0, clock - BOOT), i = Math.floor(T / HOLD), x = T / HOLD - i, n = shows.length, A = shows[i % n], B = shows[(i + 1) % n], cut = 1 - CUT / HOLD;
+    if (w !== W) { W = w; cv.width = w; cv.height = Math.round(w / ASPECT); if (gl) gl.viewport(0, 0, cv.width, cv.height); }
+    const BOOT = 1.1, T = Math.max(0, clock - BOOT), i = Math.floor(T / HOLD), x = T / HOLD - i, n = shows.length, A = shows[(i + shift) % n], B = shows[(i + 1 + shift) % n], cut = 1 - CUT / HOLD;
+    if (c2) { flat(A, view(A, x), 1); const f = still ? 0 : Math.max(0, (x - cut) / (1 - cut)); if (f) flat(B, view(B, 0), f); if (!still && clock < BOOT) { c2.fillStyle = `rgba(9,8,9,${1 - clock / BOOT})`; c2.fillRect(0, 0, cv.width, cv.height); } if (!raf || tick++ % 4 === 0) light(); return; }
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, A.tex); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, B.tex);
     gl.uniform4fv(U.ra, view(A, x)); gl.uniform4fv(U.rb, view(B, 0)); gl.uniform1f(U.t, still ? 1 : clock % 1000);
     gl.uniform1f(U.p, still ? 0 : Math.max(0, (x - cut) / (1 - cut))); gl.uniform1f(U.boot, still ? 1 : clock / BOOT); gl.uniform1i(U.kind, i % 2); gl.uniform2f(U.px, host.clientWidth, host.clientHeight);
@@ -68,13 +73,26 @@ export default function tv(root) {
   const frame = (t) => { clock += Math.min(.05, (t - last) / 1000); last = t; draw(); raf = on && !document.hidden ? requestAnimationFrame(frame) : 0; };
   const go = () => { if (!raf && on && !document.hidden && shows.length) { last = performance.now(); if (still) draw(); else raf = requestAnimationFrame(frame); } };
 
-  Promise.all(cfg.shows.map(([f, a, b]) => new Promise((ok) => {
+  const fetchShow = ([f, a, b]) => new Promise((ok) => {
     const im = new Image(); im.onload = () => {
-      const tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, im);
-      [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]].forEach((q) => gl.texParameteri(gl.TEXTURE_2D, q[0], q[1]));
-      ok({ tex, a, b, iw: im.width, ih: im.height });
+      const s = { im, a, b, iw: im.width, ih: im.height };
+      if (gl) {
+        s.tex = gl.createTexture(); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, s.tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, im);
+        [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]].forEach((q) => gl.texParameteri(gl.TEXTURE_2D, q[0], q[1]));
+      }
+      ok(s);
     }; im.onerror = () => ok(null); im.src = base + f + '.jpg';
-  }))).then((r) => { shows = r.filter(Boolean); if (!shows.length) return; host.appendChild(cv); root.classList.add('on'); go(); });
+  });
+  // switch on as soon as two pictures are here, then slip the rest in without a jump
+  (async () => {
+    shows = (await Promise.all(cfg.shows.slice(0, 2).map(fetchShow))).filter(Boolean);
+    const start = () => { host.appendChild(cv); root.classList.add('on'); go(); };
+    if (shows.length) start();
+    const rest = (await Promise.all(cfg.shows.slice(2).map(fetchShow))).filter(Boolean); if (!rest.length) return;
+    const was = shows.length, i = Math.floor(Math.max(0, clock - 1.1) / HOLD), all = shows.concat(rest);
+    if (was) { const cur = i % was, n = all.length; if (cur === was - 1 && was > 1 && (Math.max(0, clock - 1.1) / HOLD) % 1 > 1 - CUT / HOLD) await new Promise((r) => setTimeout(r, CUT * 1000 + 60)); const k = Math.floor(Math.max(0, clock - 1.1) / HOLD); shift = (((k % was) - k) % n + n) % n; }
+    shows = all; if (!was) start(); else if (still) draw();
+  })();
 
   document.addEventListener('visibilitychange', go); addEventListener('resize', () => { if (still) draw(); });
   return { play(v) { on = v; go(); }, seek(s) { clock = s; draw(); }, stop() { on = false; cancelAnimationFrame(raf); raf = 0; } };
