@@ -295,8 +295,8 @@ h1, h2, h3, p, blockquote, figure { margin: 0; }
 .bus-run { position: absolute; left: 1cqw; width: 98cqw; bottom: 13cqw; display: block; }
 .bus-svg { display: block; width: 100%; height: auto; overflow: visible; }
 .bus-wheel { transform-box: fill-box; transform-origin: center; }
-.bus-voom { position: absolute; left: 0; right: 0; bottom: 31cqw; text-align: center; white-space: nowrap; font: 700 15.2cqw/1 var(--f-sans); letter-spacing: -.03em; color: var(--lemon); opacity: 0; transform: translateX(110%); }
-.bus-voom i { display: inline-block; font-style: normal; opacity: calc(1 - max(0, var(--i) - 3) * .22); }
+.bus-voom { position: absolute; left: 0; right: 0; bottom: 31cqw; text-align: center; white-space: nowrap; font: 700 12.6cqw/1 var(--f-disp); color: var(--lemon); opacity: 0; transform: translateX(110%); }
+.bus-voom i { display: inline-block; font-style: normal; opacity: calc(1 - max(0, var(--i) - 8) * .22); }
 .bus-smoke { position: absolute; right: -4cqw; bottom: 5cqw; } .bus-smoke i { position: absolute; width: 8cqw; height: 8cqw; border-radius: 50%; background: var(--sand); opacity: 0; }
 .bus-lines i { position: absolute; left: 101%; height: .8cqw; border-radius: 9px; background: linear-gradient(90deg, var(--lemon), transparent); width: 60cqw; opacity: 0; transform-origin: 0 50%; }
 .bus-lines i:nth-child(1) { top: 24%; } .bus-lines i:nth-child(2) { top: 48%; width: 80cqw; } .bus-lines i:nth-child(3) { top: 70%; width: 50cqw; }

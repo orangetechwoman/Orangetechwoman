@@ -14,5 +14,5 @@ All copy lives in `_build/data.mjs` (projects, About text, email, social links).
 ## Things to review
 - About and Contact copy is drafted from your Behance profile. Check it sounds like you.
 - Contact email is set to orangetechwoman@gmail.com (Behance also lists akindoyin800@gmail.com). Change `email` in `_build/data.mjs`.
-- Roles, tools and reflections for Naija Nostalgia, Sound of Afrika, When the Ancestors Walk, Koma Wa Ooo and The Platter are drafted wording.
+- Roles, tools and reflections for Naija Nostalgia, AFRIKA, Koma Wa Ooo and The Platter are drafted wording.
 - The contact form opens the visitor's email app (mailto); it does not send from the server.

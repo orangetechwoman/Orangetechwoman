@@ -1,3 +1,21 @@
 [build]
   command = "node _build/build.mjs"
   publish = "."
+
+# AFRIKA merged two older project pages
+[[redirects]]
+  from = "/work/sound-of-afrika"
+  to = "/work/afrika.html"
+  status = 301
+[[redirects]]
+  from = "/work/sound-of-afrika.html"
+  to = "/work/afrika.html"
+  status = 301
+[[redirects]]
+  from = "/work/when-the-ancestors-walk"
+  to = "/work/afrika.html"
+  status = 301
+[[redirects]]
+  from = "/work/when-the-ancestors-walk.html"
+  to = "/work/afrika.html"
+  status = 301

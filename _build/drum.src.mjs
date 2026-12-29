@@ -1,4 +1,4 @@
-// Sound of Afrika: a 3D talking drum. Bundled to assets/drum.js with: npx esbuild _build/drum.src.mjs --bundle --minify --format=esm --outfile=assets/drum.js
+// AFRIKA: a 3D talking drum. Bundled to assets/drum.js with: npx esbuild _build/drum.src.mjs --bundle --minify --format=esm --outfile=assets/drum.js
 import {
   WebGLRenderer, Scene, PerspectiveCamera, Group, Mesh, InstancedMesh, Object3D, Color, Vector2, Vector3, Quaternion, CanvasTexture, SRGBColorSpace, RepeatWrapping,
   MeshStandardMaterial, MeshBasicMaterial, LatheGeometry, CircleGeometry, TorusGeometry, SphereGeometry, TubeGeometry, CylinderGeometry, RingGeometry, BufferGeometry, Float32BufferAttribute,
@@ -11,7 +11,7 @@ const TAU = Math.PI * 2, HALF = 1.12, R = 1;
 const tex = (c) => { const t = new CanvasTexture(c); t.colorSpace = SRGBColorSpace; t.anisotropy = 8; return t; };
 const canvas = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return [c, c.getContext('2d')]; };
 
-// plain white skin with the title curved around it: SOUND OF over the top, AFRIKA along the bottom
+// plain white skin with the title curved around it: STUDY OF over the top, AFRIKA along the bottom
 function skin() {
   const S = 1024, [c, g] = canvas(S, S), t = tex(c);
   const arc = (str, size, rad, top) => {
@@ -23,18 +23,18 @@ function skin() {
   const paint = () => {
     g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#FFFFFF'; g.fillRect(0, 0, S, S); g.translate(S / 2, S / 2);
     g.fillStyle = C.burg; g.textAlign = 'center'; g.textBaseline = 'middle';
-    arc('SOUND OF', 168, 352, true); arc('AFRIKA', 168, 352, false);
+    arc('STUDY OF', 168, 352, true); arc('AFRIKA', 168, 352, false);
     t.needsUpdate = true;
   };
   paint();
-  if (document.fonts) document.fonts.load('700 100px Ojuju', 'SOUND').then(paint, () => {});
+  if (document.fonts) document.fonts.load('700 100px Ojuju', 'STUDY').then(paint, () => {});
   return t;
 }
 
-// plain leather with two rows of stitching
-function band(rep, base = C.burg) {
+// dark gradient strap/belt/rim (ink > burgundy > deep red > back) with two rows of stitching
+function band(rep) {
   const [c, g] = canvas(512, 256);
-  g.fillStyle = base; g.fillRect(0, 0, 512, 256); g.fillStyle = C.sand;
+  const lg = g.createLinearGradient(0, 0, 512, 0); [[0, '#14020A'], [.25, C.burg], [.5, '#C20F1E'], [.75, C.burg], [1, '#14020A']].forEach((v) => lg.addColorStop(v[0], v[1])); g.fillStyle = lg; g.fillRect(0, 0, 512, 256); g.fillStyle = C.sand;
   for (let x = 8; x < 512; x += 64) for (const y of [34, 212]) g.fillRect(x, y, 40, 10);
   const t = tex(c); t.wrapS = RepeatWrapping; t.wrapT = RepeatWrapping; t.repeat.set(rep, 1); return t;
 }
@@ -59,7 +59,7 @@ export default function drum(root, host) {
 
   // hourglass wooden body behind the cords
   const body = []; for (let i = 0; i <= 28; i++) { const z = -1 + i / 14; body.push([.44 + .44 * Math.pow(Math.abs(z), 1.7), z * HALF]); }
-  add(lathe(body), mat({ color: C.burg2, side: DoubleSide }));
+  add(lathe(body), mat({ color: C.burg, side: DoubleSide }));
 
   // tension cords, pulled in at the waist
   const cord = new TubeGeometry(new QuadraticBezierCurve3(new Vector3(0, .97, HALF - .1), new Vector3(0, .56, 0), new Vector3(0, .97, -HALF + .1)), 26, .032, 7);
@@ -69,14 +69,14 @@ export default function drum(root, host) {
 
   // patterned belt around the waist
   const belt = lathe([[.79, -.2], [.812, -.18], [.8, 0], [.812, .18], [.79, .2]], 96);
-  add(belt, mat({ map: (() => { const t = band(1); t.repeat.set(5, 1); return t; })(), side: DoubleSide }));
+  add(belt, mat({ map: (() => { const t = band(1); t.repeat.set(3, 1); return t; })(), side: DoubleSide }));
 
   // rims, beads, skins
   const bead = new SphereGeometry(.052, 14, 10), heads = [];
   for (const s of [1, -1]) {
-    add(lathe([[.9, s * (HALF - .2)], [1.03, s * (HALF - .19)], [1.055, s * (HALF - .08)], [1.03, s * HALF], [.93, s * (HALF + .03)]]), mat({ map: (() => { const t = band(1, C.burg2); t.repeat.set(7, 1); return t; })(), side: DoubleSide }));
+    add(lathe([[.9, s * (HALF - .2)], [1.03, s * (HALF - .19)], [1.055, s * (HALF - .08)], [1.03, s * HALF], [.93, s * (HALF + .03)]]), mat({ map: (() => { const t = band(1); t.repeat.set(3, 1); return t; })(), side: DoubleSide }));
     const h = add(new CircleGeometry(.955, 72), mat({ map: skin(), roughness: .55 })); h.position.z = s * (HALF + .025); if (s < 0) h.rotation.y = Math.PI; heads.push(h);
-    const t = add(new TorusGeometry(.965, .042, 12, 96), mat({ color: '#6E2A22' })); t.position.z = s * (HALF + .03);
+    const t = add(new TorusGeometry(.965, .042, 12, 96), mat({ color: '#5B0618' })); t.position.z = s * (HALF + .03);
     const M = 40, b = new InstancedMesh(bead, mat({ color: '#ffffff', roughness: .3 }), M), bp = [C.cream, C.sand, C.cream].map((x) => new Color(x));
     for (let i = 0; i < M; i++) { const a = i / M * TAU; o.rotation.set(0, 0, 0); o.position.set(Math.cos(a) * 1.05, Math.sin(a) * 1.05, s * (HALF - .01)); o.updateMatrix(); b.setMatrixAt(i, o.matrix); b.setColorAt(i, bp[i % 3]); }
     o.position.set(0, 0, 0); d.add(b);
@@ -97,7 +97,7 @@ export default function drum(root, host) {
     const crv = new CatmullRomCurve3([[.98, .98], [1.55, .78], [2.02, .3], [2.06, -.28], [1.6, -.76], [.98, -.98]].map(([y, z]) => new Vector3(0, y, z))), n = 60, w = .23, th = .028, pos = [], uv = [], idx = [];
     for (let i = 0; i <= n; i++) {
       const t = i / n, p = crv.getPoint(t), k = crv.getTangent(t), ny = -k.z, nz = k.y; // normal in the YZ plane
-      for (const [x, e, v] of [[-w, 1, 0], [w, 1, 1], [w, -1, 1], [-w, -1, 0]]) { pos.push(x, p.y - ny * th * e * -1, p.z - nz * th * e * -1); uv.push(t * 5, v); }
+      for (const [x, e, v] of [[-w, 1, 0], [w, 1, 1], [w, -1, 1], [-w, -1, 0]]) { pos.push(x, p.y - ny * th * e * -1, p.z - nz * th * e * -1); uv.push(t * 2, v); }
       if (i < n) for (let j = 0; j < 4; j++) { const A = i * 4 + j, B = i * 4 + (j + 1) % 4; idx.push(A, B, A + 4, B, B + 4, A + 4); }
     }
     const g = new BufferGeometry(); g.setAttribute('position', new Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
@@ -109,7 +109,7 @@ export default function drum(root, host) {
   const tip = new Vector3(.04, 0, HALF + .1), piv = new Vector3(1.42, .1, HALF + .62), v = tip.clone().sub(piv);
   const stick = new Group(); stick.position.copy(piv); d.add(stick);
   const sc = new CatmullRomCurve3([new Vector3(0, 0, 0), v.clone().multiplyScalar(.45).add(new Vector3(0, .05, .1)), v.clone().multiplyScalar(.82).add(new Vector3(0, .02, .16)), v.clone()]);
-  add(new TubeGeometry(sc, 30, .042, 10), mat({ color: '#B4552A' }), stick);
+  add(new TubeGeometry(sc, 30, .042, 10), mat({ color: '#A60F1C' }), stick);
   add(new SphereGeometry(.1, 20, 14), mat({ color: C.burg2 }), stick).position.copy(v); add(new SphereGeometry(.075, 16, 12), mat({ color: C.burg2 }), stick);
   for (const [t, c] of [[.14, C.sand], [.2, C.sand]]) { const m = add(new SphereGeometry(.058, 14, 10), mat({ color: c }), stick); m.position.copy(sc.getPoint(t)); m.scale.set(1, .8, 1); }
   const axis = new Vector3().crossVectors(v, new Vector3(0, 0, 1)).normalize();
