@@ -47,41 +47,62 @@
   } else rev.forEach(function (el) { el.classList.add('in'); });
 
 
-  // hero: a board of small cards. Nothing moves until touched: click/tap pops a card, drag moves it (kept inside the board)
+  // hero: one card at a time. Click / tap / swipe / arrows to flip to the next; tilt + holo shine follow the pointer
   (function () {
-    var board = d.querySelector('.hero-stack');
-    if (!board) return;
-    var cards = [].slice.call(board.querySelectorAll('.scard')), top = cards.length + 1;
-    var place = function (c, x, y) {
-      var W = board.clientWidth, H = board.clientHeight;
-      x = Math.max(0, Math.min(W - c.offsetWidth, x)); y = Math.max(0, Math.min(H - c.offsetHeight, y));
-      c.style.left = (x / W * 100) + '%'; c.style.top = (y / H * 100) + '%';
+    var root = d.querySelector('.hero-stack');
+    if (!root) return;
+    var stage = root.querySelector('.dk-stage'), tilt = root.querySelector('.dk-tilt'), flip = root.querySelector('.dk-flip'), glare = root.querySelector('.dk-glare');
+    var cards = [].slice.call(root.querySelectorAll('.scard')), cnt = root.querySelector('.dcount b');
+    var cur = 0, busy = false, sx = 0, sy = 0, down = false, moved = false;
+    var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+    var swap = function (to) {
+      cards[cur].classList.remove('on'); cards[cur].setAttribute('aria-hidden', 'true');
+      cur = to; cards[cur].classList.add('on'); cards[cur].removeAttribute('aria-hidden');
+      cnt.textContent = pad(cur + 1);
     };
-    var pop = function (c) { c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop'); };
-    cards.forEach(function (c) {
-      var sx = 0, sy = 0, ox = 0, oy = 0, moved = false, down = false;
-      c.addEventListener('pointerdown', function (e) {
-        if (e.button > 0) return;
-        down = true; moved = false; sx = e.clientX; sy = e.clientY; ox = c.offsetLeft; oy = c.offsetTop;
-        c.style.zIndex = ++top; c.classList.remove('pop');
-        try { c.setPointerCapture(e.pointerId); } catch (_) {}
-      });
-      c.addEventListener('pointermove', function (e) {
-        if (!down) return;
-        var dx = e.clientX - sx, dy = e.clientY - sy;
-        if (!moved) { if (Math.abs(dx) + Math.abs(dy) < 5) return; moved = true; c.classList.add('drag'); }
-        place(c, ox + dx, oy + dy);
-      });
-      var end = function () { if (!down) return; down = false; c.classList.remove('drag'); if (!moved) pop(c); };
-      c.addEventListener('pointerup', end);
-      c.addEventListener('pointercancel', function () { down = false; c.classList.remove('drag'); });
-      c.addEventListener('keydown', function (e) {
-        var k = e.key, s = 24;
-        if (k === 'Enter' || k === ' ') { e.preventDefault(); c.style.zIndex = ++top; pop(c); return; }
-        var m = { ArrowLeft: [-s, 0], ArrowRight: [s, 0], ArrowUp: [0, -s], ArrowDown: [0, s] }[k];
-        if (m) { e.preventDefault(); c.style.zIndex = ++top; place(c, c.offsetLeft + m[0], c.offsetTop + m[1]); }
-      });
+    var go = function (dir) {
+      if (busy) return;
+      var to = (cur + dir + cards.length) % cards.length;
+      if (still || !flip.animate) { swap(to); return; }
+      busy = true;
+      var a = flip.animate([{ transform: 'rotateY(0deg)' }, { transform: 'rotateY(' + (-90 * dir) + 'deg)' }], { duration: 230, easing: 'cubic-bezier(.5,0,.9,.6)', fill: 'forwards' });
+      a.finished.then(function () {
+        swap(to);
+        var b = flip.animate([{ transform: 'rotateY(' + (90 * dir) + 'deg)' }, { transform: 'rotateY(0deg)' }], { duration: 420, easing: 'cubic-bezier(.2,.8,.2,1)' });
+        a.cancel();
+        return b.finished;
+      }).then(function () { busy = false; }, function () { busy = false; });
+    };
+    var aim = function (e) {
+      var r = stage.getBoundingClientRect(), px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+      px = Math.max(0, Math.min(1, px)); py = Math.max(0, Math.min(1, py));
+      if (!still) tilt.style.transform = 'rotateY(' + ((px - .5) * 22) + 'deg) rotateX(' + ((.5 - py) * 18) + 'deg)';
+      glare.style.setProperty('--mx', (px * 100) + '%'); glare.style.setProperty('--my', (py * 100) + '%'); glare.style.setProperty('--hx', (px * 100) + '%');
+    };
+    var rest = function () { tilt.classList.remove('live'); tilt.style.transform = ''; };
+    stage.addEventListener('pointerenter', function () { tilt.classList.add('live'); });
+    stage.addEventListener('pointermove', aim);
+    stage.addEventListener('pointerleave', function () { if (!down) rest(); });
+    stage.addEventListener('pointerdown', function (e) {
+      if (e.button > 0) return;
+      down = true; moved = false; sx = e.clientX; sy = e.clientY; stage.classList.add('live');
+      try { stage.setPointerCapture(e.pointerId); } catch (_) {}
     });
+    stage.addEventListener('pointerup', function (e) {
+      if (!down) return; down = false; stage.classList.remove('live');
+      var dx = e.clientX - sx, dy = e.clientY - sy;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) go(dx < 0 ? 1 : -1);
+      else if (Math.abs(dx) < 8 && Math.abs(dy) < 8) go(1);
+      if (e.pointerType !== 'mouse') rest();
+    });
+    stage.addEventListener('pointercancel', function () { down = false; stage.classList.remove('live'); rest(); });
+    stage.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight' || e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(1); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
+    });
+    root.querySelector('.dnext').addEventListener('click', function () { go(1); });
+    root.querySelector('.dprev').addEventListener('click', function () { go(-1); });
   })();
 
   // work filters

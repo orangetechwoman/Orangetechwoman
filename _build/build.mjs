@@ -104,7 +104,10 @@ function home() {
 <div class="hero-intro"><p><span class="hero-hi">I’m Adedoyin,</span> a very cool and collected global talent stuck in the streets of Sango Ota. A vector illustrator, retro sucker in love with colors. People call me Orange.</p>
 <div class="row"><a class="btn btn-lemon" href="work.html">View my stuff ${I.arrow}</a><a class="btn btn-sand" href="${site.cv}">My CV ${I.dl}</a></div></div>
 </div>
-<div class="hero-poster hero-stack" aria-label="Selected illustrations. Drag the cards around."><span class="board-hint">Drag me around</span>${site.heroStack.map(([path, label, x, y, r], i) => `<div class="scard" tabindex="0" style="left:${x}%;top:${y}%;--r:${r}deg;z-index:${site.heroStack.length - i}">${stamp(root, path, label, '3/4', '', label)}</div>`).join('')}<span class="sticker">Call me Orange</span></div>
+<div class="hero-poster hero-stack" role="group" aria-roledescription="carousel" aria-label="Selected illustrations">
+<div class="dk-stage" tabindex="0" aria-live="polite"><div class="dk-tilt"><div class="dk-flip">${site.heroStack.map(([path, label], i) => `<div class="scard${i === 0 ? ' on' : ''}" ${i === 0 ? '' : 'aria-hidden="true"'}>${stamp(root, path, label, '3/4', '', label)}</div>`).join('')}<span class="dk-glare"></span></div></div><span class="sticker">Call me Orange</span></div>
+<div class="deck-ui"><button class="dbtn dprev" type="button" aria-label="Previous illustration">${I.arrow}</button><span class="dcount" aria-hidden="true"><b>01</b> / ${String(site.heroStack.length).padStart(2, '0')}</span><button class="dbtn dnext" type="button" aria-label="Next illustration">${I.arrow}</button></div>
+</div>
 </div>
 </div>
 </section>

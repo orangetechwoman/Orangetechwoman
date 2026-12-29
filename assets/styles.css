@@ -114,24 +114,31 @@ h1, h2, h3, p, blockquote, figure { margin: 0; }
 .hero-intro { margin-top: 40px; display: grid; gap: 14px; max-width: 30em; }
 .hero-hi { font: inherit; }
 .hero-poster { position: relative; max-width: 380px; justify-self: end; width: 100%; }
-/* card board: ~10 small stamp cards, still until touched; click to pop, drag to move (clamped to the board) */
-.hero-stack { max-width: 520px; aspect-ratio: 1 / 1; margin: 0 0 34px; }
-.scard { position: absolute; width: 27%; aspect-ratio: 3 / 4; transform: rotate(var(--r, 0deg)); transform-origin: 50% 60%; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; transition: transform .25s cubic-bezier(.2,.8,.2,1), filter .25s; outline-offset: 4px; }
+/* one card at a time: 3D flip between cards, tilt + holo shine follow the pointer */
+.hero-stack { max-width: 380px; margin: 0; aspect-ratio: auto; display: grid; gap: 22px; justify-items: center; }
+.dk-stage { position: relative; width: 100%; aspect-ratio: 3 / 4; perspective: 1100px; touch-action: pan-y; cursor: pointer; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; outline-offset: 10px; }
+.dk-tilt { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .5s cubic-bezier(.2,.8,.2,1); will-change: transform; }
+.dk-tilt.live { transition: transform .08s linear; }
+.dk-flip { position: absolute; inset: 0; transform-style: preserve-3d; box-shadow: 0 40px 60px -30px rgba(0,0,0,.9); }
+.scard { position: absolute; inset: 0; visibility: hidden; }
+.scard.on { visibility: visible; }
 .scard img { -webkit-user-drag: none; pointer-events: none; }
-.scard .stamp { height: 100%; display: flex; padding: 6px; box-shadow: 0 14px 28px -14px rgba(0,0,0,.85); transition: box-shadow .25s; }
+.scard .stamp { height: 100%; display: flex; padding: 10px; }
 .scard .slot { flex: 1; aspect-ratio: auto; }
-.scard .stamp::after { inset: -2px; border-width: 4px; }
-.scard:hover { transform: rotate(var(--r, 0deg)) scale(1.04); }
-.scard.drag { cursor: grabbing; transition: none; transform: rotate(var(--r, 0deg)) scale(1.1); }
-.scard.drag .stamp { box-shadow: 0 30px 46px -16px rgba(0,0,0,.9); }
-.scard.pop { animation: cardpop .6s cubic-bezier(.2,.8,.2,1); }
-@keyframes cardpop {
-  0% { transform: rotate(var(--r, 0deg)) scale(1); }
-  35% { transform: rotate(calc(var(--r, 0deg) + 9deg)) scale(1.18) translateY(-6%); }
-  70% { transform: rotate(calc(var(--r, 0deg) - 4deg)) scale(1.05); }
-  100% { transform: rotate(var(--r, 0deg)) scale(1); }
-}
-.hero-stack .sticker { z-index: 999; pointer-events: none; left: 2%; bottom: 2%; }
+.dk-glare { position: absolute; inset: 0; z-index: 3; pointer-events: none; opacity: 0; transition: opacity .35s;
+  background:
+    radial-gradient(circle at var(--mx, 50%) var(--my, 30%), rgba(255,255,255,.55), rgba(255,255,255,0) 42%),
+    linear-gradient(115deg, rgba(255,60,160,0) 20%, rgba(255,80,160,.38) 36%, rgba(80,220,255,.38) 50%, rgba(247,233,74,.4) 64%, rgba(255,255,255,0) 80%);
+  background-size: 100% 100%, 260% 100%; background-position: 0 0, var(--hx, 50%) 0; mix-blend-mode: soft-light; }
+.dk-stage:hover .dk-glare, .dk-stage:focus-visible .dk-glare, .dk-stage.live .dk-glare { opacity: 1; }
+.hero-stack .sticker { z-index: 5; pointer-events: none; left: -14px; bottom: 36px; }
+.deck-ui { display: flex; align-items: center; justify-content: center; gap: 18px; font: 600 .8rem/1 var(--f-sans); letter-spacing: .1em; color: var(--fg); }
+.dcount b { color: var(--hi); font-weight: 700; }
+.dbtn { width: 42px; height: 42px; border-radius: 999px; border: 1.5px solid color-mix(in srgb, var(--fg) 45%, transparent); background: transparent; color: var(--fg); display: grid; place-items: center; cursor: pointer; transition: background .2s, color .2s, transform .2s, border-color .2s; }
+.dbtn .ico { width: 18px; height: 18px; }
+.dprev .ico { transform: scaleX(-1); }
+.dbtn:hover { background: linear-gradient(100deg, var(--lemon), color-mix(in srgb, var(--red) 38%, var(--sand))); color: var(--ink); border-color: transparent; transform: translateY(-2px); }
+.sticker { z-index: 999; pointer-events: none; left: 2%; bottom: 2%; }
 .board-hint { position: absolute; right: 0; bottom: -30px; z-index: 999; pointer-events: none; font: 600 .72rem/1 var(--f-sans); letter-spacing: .08em; text-transform: uppercase; color: var(--fg); opacity: .6; }
 .sticker { z-index: 10; }
 .sticker { position: absolute; left: -14px; bottom: 28px; background: var(--red); color: var(--lemon); font: 700 .8rem/1 var(--f-sans); padding: 8px 12px; transform: rotate(-6deg); text-transform: none; }
@@ -284,7 +291,7 @@ h1, h2, h3, p, blockquote, figure { margin: 0; }
 /* responsive */
 @media (max-width: 1000px) {
   .hero-grid, .case-hero .hero-grid, .about-hero, .about-body, .contact, .teaser .wrap, .brief, .decision, .proj-row { grid-template-columns: 1fr; gap: 40px; }
-  .hero-poster { justify-self: start; max-width: 440px; }
+  .hero-poster { justify-self: start; max-width: 380px; }
   /* hero text centred on tablet and mobile */
   .hero-grid { text-align: center; justify-items: center; }
   .hero-title .fact { text-align: center; }
@@ -298,7 +305,7 @@ h1, h2, h3, p, blockquote, figure { margin: 0; }
   .three { grid-template-columns: 1fr; }
 }
 @media (max-width: 760px) {
-  .hero-stack { max-width: 360px; }
+  .hero-stack { max-width: 300px; }
   .hero-title { font-size: 10.4vw; }
   .menu { position: fixed; inset: 64px 0 auto 0; flex-direction: column; align-items: flex-start; gap: 22px; padding: 28px var(--pad) 36px; background: var(--bg2); transform: translateY(-130%); transition: transform .35s; z-index: 30; font-size: 1.4rem; }
   .menu.open { transform: none; }
