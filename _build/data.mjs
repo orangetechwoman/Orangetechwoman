@@ -36,7 +36,7 @@ export const site = {
   ],
   // Stand-in pictures for Work-page cards whose own images/<slug>/cover.* does not exist yet. A real cover replaces its stand-in automatically.
   standIns: {
-    'the-platter': '10', 'pako': '02', 'eden': '04', 'fresh-cookie-lab-packaging': '12',
+    'pako': '02', 'eden': '04', 'fresh-cookie-lab-packaging': '12',
     'fresh-cookie-lab-ads': '03', 'gurly': '01', 'exploring-neobrutalism': '11',
   },
   strengths: ['Vector illustration', 'Brand identity & systems', 'Social & campaign assets', 'Short-form video & motion'],
@@ -134,7 +134,7 @@ export const projects = [
     url: 'https://www.behance.net/gallery/249435861/Koma-Branding',
   },
   {
-    slug: 'the-platter', n: '05', name: 'The Platter', type: 'December sales',
+    slug: 'the-platter', tv: true /* Work page shows the TV playing the designs in assets/platter/ */, n: '05', name: 'The Platter', type: 'December sales',
     filters: ['Posters'], tags: ['Promotional', 'Poster'],
     blurb: 'December sales posters for a bistro and grills: red, loud and impossible to scroll past.',
     title: 'DECEMBER, SERVED HOT.', accent: 'SERVED HOT.',

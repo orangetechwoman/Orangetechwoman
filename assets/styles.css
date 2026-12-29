@@ -287,6 +287,15 @@ h1, h2, h3, p, blockquote, figure { margin: 0; }
 .card:nth-child(4n) .dk-plate { background: var(--sand); color: var(--burg); } .card:nth-child(4n) .dk-plate i { background: var(--lemon); }
 
 .work-wrap { overflow-x: clip; }
+/* The Platter: illustrated TV with a live CRT screen (assets/tv.js). --tv = current picture colour, --lit = its brightness */
+.tv { --tv: #2a1015; --lit: 0; position: relative; display: block; width: min(100%, 470px); aspect-ratio: 0.774; margin-bottom: 22px; isolation: isolate; }
+.tv > * { position: absolute; display: block; pointer-events: none; }
+.tv-set { inset: 0; width: 100%; height: 100%; z-index: 1; }
+.tv-glow { left: -22%; right: -14%; top: -4%; bottom: 8%; background: radial-gradient(closest-side at 44% 48%, var(--tv), transparent); opacity: calc(.08 + var(--lit) * .5); filter: blur(18px); }
+.tv-floor { left: -8%; right: -4%; bottom: -6%; height: 17%; background: radial-gradient(closest-side, var(--tv), transparent); opacity: calc(var(--lit) * .5); filter: blur(8px); }
+.tv-light { inset: 0; z-index: 2; mix-blend-mode: screen; opacity: calc(var(--lit) * .55); background: radial-gradient(ellipse 52% 40% at 38% 41%, var(--tv) 34%, transparent 100%); -webkit-mask: url(tv.webp) 0 0 / 100% 100%; mask: url(tv.webp) 0 0 / 100% 100%; }
+.tv-screen { z-index: 3; left: 14.102%; top: 25.175%; width: 47.975%; height: 30.557%; -webkit-mask: url(tv-screen.png) 0 0 / 100% 100%; mask: url(tv-screen.png) 0 0 / 100% 100%; }
+.tv-screen canvas { display: block; width: 100%; height: 100%; }
 /* Koma Wa Ooo: danfo driving right to left. One loop = 5.2s: roll in, cruise so the posters can be read, voom out, lettering chases it */
 .bus { position: relative; margin-bottom: 22px; container-type: inline-size; }
 .bus-scene { display: block; position: relative; height: 66cqw; overflow: hidden; -webkit-mask: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); mask: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
@@ -422,6 +431,7 @@ h1, h2, h3, p, blockquote, figure { margin: 0; }
   .grid { grid-template-columns: 1fr; row-gap: 56px; }
   .card.off { margin-top: 0; }
   .card-media { width: min(100%, 300px); margin-inline: auto; }
+  .tv { width: min(100%, 340px); margin-inline: auto; }
   .deck { height: auto; display: grid; gap: 0; }
   .deck-sec .deck { height: 590px; }
   .dcard { width: min(300px, 80vw); height: 350px; border-radius: 32px; padding: 22px; }

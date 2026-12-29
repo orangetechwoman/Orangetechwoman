@@ -132,6 +132,15 @@
     if (!still) start();
   });
 
+  // The Platter TV: loads near the screen, plays only while visible
+  d.querySelectorAll('.tv').forEach(function (set) {
+    var ctl = null, vis = false;
+    var load = function () { import('./tv.js').then(function (m) { ctl = m.default(set); set.tvCtl = ctl; if (ctl) ctl.play(vis); }).catch(function () {}); };
+    if (!('IntersectionObserver' in window)) { vis = true; load(); return; }
+    var near = new IntersectionObserver(function (es) { if (es[es.length - 1].isIntersecting) { near.disconnect(); load(); } }, { rootMargin: '600px' }); near.observe(set);
+    new IntersectionObserver(function (es) { vis = es[es.length - 1].isIntersecting; if (ctl) ctl.play(vis); }, { threshold: .2 }).observe(set);
+  });
+
   // Koma Wa Ooo bus: drives only while on screen; the engine sound is made here and stays off until asked for (browsers block sound before a click)
   d.querySelectorAll('.bus').forEach(function (bus) {
     var btn = bus.querySelector('.bus-sound'), run = bus.querySelector('.bus-run'), ac = null, on = false, vis = false;
