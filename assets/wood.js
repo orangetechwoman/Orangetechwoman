@@ -7,7 +7,7 @@ const CUTS = [
   { a: [R.r, Y0], b: [R.r, Y1], o: [1, 0], box: [R.r, 0, 1200 - R.r, 900] },
   { a: [R.l, Y0], b: [R.l, Y1], o: [-1, 0], box: [0, 0, R.l, 900] },
   { a: [R.l, R.t], b: [R.r, R.t], o: [0, -1], box: [R.l, 0, R.r - R.l, R.t] },
-  { a: [R.r, R.b], b: [R.l, R.b], o: [0, 1], box: [R.l, R.b, R.r - R.l, 900 - R.b] },
+  { a: [R.r, R.b], b: [R.l, R.b], o: [0, 1], side: [0, -1], box: [R.l, R.b, R.r - R.l, 900 - R.b] },
 ];
 const IN = .9, MOVE = .42, SAW = [1.9, 1.9, 2.3, 2.3], OUT = .5, HOLD = 3, LEAVE = .7;
 const T0 = []; { let t = IN; SAW.forEach((s) => { t += MOVE; T0.push(t); t += s; }); T0.end = t; } const LOOP = T0.end + OUT + HOLD + LEAVE;
@@ -21,7 +21,8 @@ export default function wood(root) {
   // saw pose: contact point, heel direction (towards the handle) and blade side
   const pose = (i, p, t) => {
     const c = CUTS[i], x = mix(c.a[0], c.b[0], p), y = mix(c.a[1], c.b[1], p), L = Math.hypot(c.b[0] - c.a[0], c.b[1] - c.a[1]);
-    return { x, y, hx: -(c.b[0] - c.a[0]) / L, hy: -(c.b[1] - c.a[1]) / L, ox: c.o[0], oy: c.o[1], s: Math.sin(t * 17) * 74 };
+    const v = c.o[0] !== 0, sd = c.side || c.o; // on side cuts the saw is drawn back as it nears the bottom, so it stays clear of the text
+    return { x, y, hx: -(c.b[0] - c.a[0]) / L, hy: -(c.b[1] - c.a[1]) / L, ox: sd[0], oy: sd[1], s: Math.sin(t * 17) * (v ? mix(74, 46, p) : 74) + (v ? ez(p) * 175 : 0) };
   };
   const drawSaw = (q, alpha, lift) => {
     const T = -10 * Math.PI / 180, c = Math.cos(T), s = Math.sin(T); // handle leans away from the board
@@ -56,7 +57,7 @@ export default function wood(root) {
         if (p[i] > 0) { const sag = p[i] * p[i] * (hz ? .012 : .008); g.translate(c.b[0], c.b[1]); g.rotate(sag * (hz ? -c.o[0] * Math.sign(c.b[1] - c.a[1]) * -1 : c.o[1] * Math.sign(c.b[0] - c.a[0]) * -1)); g.translate(-c.b[0], -c.b[1]); }
         part(b); g.restore();
       } else if (f < .95) {                         // offcut drops away
-        g.save(); g.globalAlpha *= 1 - cl((f - .35) / .6);
+        g.save(); g.globalAlpha *= 1 - cl((f - .18) / .36);
         const cx = b[0] + b[2] / 2, cy = b[1] + b[3] / 2; g.translate(cx + c.o[0] * f * 170, cy + c.o[1] * f * 60 + 1500 * f * f * .62); g.rotate(f * (c.o[0] || .22 * c.o[1]) * .55); g.translate(-cx, -cy); part(b); g.restore();
       }
       if (p[i] > 0) {                               // kerf while cutting, fresh pale edge afterwards
