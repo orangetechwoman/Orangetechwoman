@@ -89,7 +89,7 @@ export const projects = [
     url: null,
   },
   {
-    slug: 'the-platter', billboard: 15 /* Work page billboard: number of posters in assets/billboard/ (01.webp ...) */, n: '02', name: 'Platter Bistro', type: 'Promotional posters',
+    slug: 'platter-bistro', billboard: 15 /* Work page billboard: number of posters in assets/billboard/ (01.webp ...) */, n: '02', name: 'Platter Bistro', type: 'Promotional posters',
     filters: ['Posters', 'Social'], tags: ['Posters', 'Social'],
     blurb: 'Ongoing designs for a bistro and grills: sales, menus and announcements, all loud and all hungry.',
     title: 'PLATTER BISTRO, SERVED HOT.', accent: 'SERVED HOT.',
@@ -214,7 +214,6 @@ export const projects = [
 for (const p of projects) { if (!p.url) p.url = profile; p.urlLabel = p.url === profile ? 'See more on Behance' : 'See the full project on Behance'; }
 
 export const about = {
-  kicker: '(About)',
   heading: 'Hi, I’m Adedoyin.',
   sub: 'Visual designer, vector illustrator',
   bio: [
@@ -224,7 +223,7 @@ export const about = {
   ],
   toolbox: ['Figma', 'Photoshop', 'Illustrator', 'Affinity', 'After Effects', 'Canva', 'CorelDRAW'],
   collabs: [
-    ['Platter Bistro', 'Graphic designer, promotional posters', 'the-platter'],
+    ['Platter Bistro', 'Graphic designer, promotional posters', 'platter-bistro'],
     ['Fresh Cookie Lab', 'Packaging, ads and social, with MILLZ', 'fresh-cookie-lab-packaging'],
     // No case study yet: with null the row shows without a link. Add a project slug here when it exists.
     ['Zheynar', 'Social media manager & designer, makeup and body brand in Dublin', null],

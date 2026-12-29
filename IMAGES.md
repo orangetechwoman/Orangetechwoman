@@ -6,7 +6,7 @@ Each project folder needs `cover` plus the numbered gallery images. Images `01` 
 
 - `images/about/portrait`
 - **100 Days of Illustration**: `images/100-days-of-illustration/` → `cover`, `01` to `12`
-- **Platter Bistro**: `images/the-platter/` → `cover`, `01` to `14`
+- **Platter Bistro**: `images/platter-bistro/` → `cover`, `01` to `14`
 - **Fresh Cookie Lab Packaging**: `images/fresh-cookie-lab-packaging/` → `cover`, `01` to `06`
 - **Naija Nostalgia**: `images/naija-nostalgia/` → `cover`, `01` to `04` (cover is also the Home hero poster)
 - **AFRIKA**: `images/afrika/` → `cover`, `01` to `07`

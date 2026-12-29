@@ -45,3 +45,13 @@
   from = "/work/eden.html"
   to = "/work.html"
   status = 301
+
+# The Platter was renamed Platter Bistro
+[[redirects]]
+  from = "/work/the-platter"
+  to = "/work/platter-bistro.html"
+  status = 301
+[[redirects]]
+  from = "/work/the-platter.html"
+  to = "/work/platter-bistro.html"
+  status = 301

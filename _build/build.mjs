@@ -179,7 +179,6 @@ ${p.bus ? workBus(p) : p.tv ? workTv(p) : p.billboard ? workBoard(p) : p.saw ? w
   return head({ title: `Work — ${site.name}`, desc: 'All work: retro posters, editorial series, brand identity, packaging and product design by Adedoyin Akinsanya.', root, page: 'work' }) + nav(root, 'work') + `
 <main id="main">
 <section class="page-head glow"><div class="wrap">
-<p class="eyebrow">(Index)</p>
 <div class="sec-head big-head"><h1 class="serif">All work</h1><span class="count" id="count">(${pad(projects.length)})</span></div>
 <p class="lede">Retro posters, editorial series and brand work, drawn in vector and finished with a little grain.</p>
 <div class="filters" role="group" aria-label="Filter projects">${site.filters.map((f, i) => `<button type="button" class="chip" data-filter="${esc(f)}" aria-pressed="${i === 0}">${esc(f)}</button>`).join('')}</div>
@@ -194,7 +193,7 @@ function aboutPage() {
   return head({ title: `About — ${site.name}`, desc: 'About Adedoyin Akinsanya (Orange): graphic and brand designer, vector illustrator and poster designer from Nigeria.', root, page: 'about' }) + nav(root, 'about') + `
 <main id="main">
 <section class="page-head glow"><div class="wrap about-hero">
-<div><p class="eyebrow">${about.kicker}</p><h1 class="serif big">${esc(about.heading)}</h1><p class="serif sub">${esc(about.sub)}</p></div>
+<div><h1 class="serif big">${esc(about.heading)}</h1><p class="serif sub">${esc(about.sub)}</p></div>
 ${stamp(root, 'about/portrait', 'Portrait', '4/5', 'tilt', 'Portrait of Adedoyin')}
 </div></section>
 <section class="wrap about-body reveal"><div class="bio">${about.bio.map((p) => `<p>${esc(p)}</p>`).join('')}<p class="avail"><span class="dot"></span>${esc(about.availability)}</p><div class="row"><a class="btn btn-lemon" href="${site.cv}">My CV ${I.dl}</a><a class="btn btn-outline" href="contact.html">Get in touch ${I.plane}</a></div></div>
@@ -211,7 +210,7 @@ function contactPage() {
   return head({ title: `Contact — ${site.name}`, desc: 'Get in touch with Adedoyin Akinsanya for freelance or full-time design work.', root, page: 'contact' }) + nav(root, 'contact') + `
 <main id="main">
 <section class="page-head glow"><div class="wrap">
-<p class="eyebrow">(Contact)</p><h1 class="serif big">Let’s make something loud.</h1><p class="lede">${esc(about.availability)} Tell me about your idea and I’ll reply by email.</p>
+<h1 class="serif big">Let’s make something loud.</h1><p class="lede">${esc(about.availability)} Tell me about your idea and I’ll reply by email.</p>
 </div></section>
 <section class="wrap contact reveal">
 <form id="form" class="form" novalidate>
