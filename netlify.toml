@@ -37,3 +37,11 @@
   from = "/work/exploring-neobrutalism.html"
   to = "/work.html"
   status = 301
+[[redirects]]
+  from = "/work/eden"
+  to = "/work.html"
+  status = 301
+[[redirects]]
+  from = "/work/eden.html"
+  to = "/work.html"
+  status = 301

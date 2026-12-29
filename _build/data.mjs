@@ -36,7 +36,7 @@ export const site = {
   ],
   // Stand-in pictures for Work-page cards whose own images/<slug>/cover.* does not exist yet. A real cover replaces its stand-in automatically.
   standIns: {
-    'eden': '04', 'fresh-cookie-lab-packaging': '12',
+    'fresh-cookie-lab-packaging': '12',
     'fresh-cookie-lab-ads': '03', 
   },
   strengths: ['Vector illustration', 'Brand identity & systems', 'Social & campaign assets', 'Short-form video & motion'],
@@ -192,26 +192,7 @@ export const projects = [
     url: 'https://www.behance.net/gallery/253422925/PAKO-Brand-identity-Case-study',
   },
   {
-    slug: 'eden', n: '07', name: 'EDEN', type: 'Branding & packaging',
-    filters: ['Branding', 'Packaging'], tags: ['Branding', 'Packaging'],
-    blurb: 'A premium cannabis brand where paradise is not a place, it is a feeling.',
-    title: 'EDEN: PARADISE IS A FEELING.', accent: 'A FEELING.',
-    intro: 'A premium cannabis brand based in Canada, built around one idea: paradise is not a place, it is a feeling. Its name and visual language come from the Garden of Eden.',
-    meta: [['My role', 'Product designer'], ['Fields', 'Branding, graphic design, illustration'], ['Tools', 'Photoshop, Illustrator, Figma, Affinity'], ['Published', 'April 2026']],
-    brief: ['The brief', 'Canada’s legal cannabis market is dominated by the sterile and the loud: clinical white-label brands and streetwear-coded ones. Neither speaks to the curious, conscious adult who buys good olive oil and shops at the farmers market.'],
-    answer: ['My answer', 'A brand that is grocery-store approachable: premium without being cold, beautiful without being intimidating. It should feel as natural on a kitchen shelf as a jar of specialty honey.'],
-    quote: 'Eden is not a reinvention of cannabis. It is a return to it.',
-    decisions: [
-      ['The feeling, not the religion', 'The Garden of Eden gives the brand its name and its emotional language: lush, generous, unhurried. Not the religious weight of the story, just the feeling of it.'],
-      ['Neither sterile nor loud', 'Eden fills the gap between pharmaceutical white labels and streetwear-coded brands, with a look made for a considered adult.'],
-      ['Made for the kitchen shelf', 'Packaging that sits as naturally beside specialty honey or a well-labelled bottle of wine as anywhere else in the home.'],
-    ],
-    galleryTitle: 'The work', gallery: 9, shape: 'port',
-    team: [['The X Effect', 'Creative director'], ['Adedoyin Akinsanya', 'Product designer'], ['Emeelya Urueshe', 'Brand designer'], ['Zax', 'Illustrator'], ['Design Dynamo', 'Merch designer'], ['Cloud Design', 'Copywriter'], ['Deo', 'Social media']],
-    url: 'https://www.behance.net/gallery/247921701/EDEN-Cannabis-Branding-and-Packaging-Design',
-  },
-  {
-    slug: 'fresh-cookie-lab-packaging', n: '08', name: 'Fresh Cookie Lab Packaging', type: 'Packaging',
+    slug: 'fresh-cookie-lab-packaging', n: '07', name: 'Fresh Cookie Lab Packaging', type: 'Packaging',
     filters: ['Packaging', 'Branding'], tags: ['Packaging', 'Branding'],
     blurb: 'A modern feminine care brand with a clean, soft and confident identity.',
     title: 'FRESH COOKIE LAB, PACKAGED.', accent: 'PACKAGED.',
@@ -224,7 +205,7 @@ export const projects = [
     url: 'https://www.behance.net/gallery/252609241/FRESH-COOKIE-LAB-PRODUCTS-PACKAGING',
   },
   {
-    slug: 'fresh-cookie-lab-ads', n: '09', name: 'Fresh Cookie Lab Ads', type: 'Ads & social media',
+    slug: 'fresh-cookie-lab-ads', n: '08', name: 'Fresh Cookie Lab Ads', type: 'Ads & social media',
     filters: ['Posters', 'Social'], tags: ['Social', 'Posters'],
     blurb: 'Recent ad and social media designs made for Fresh Cookie Lab.',
     title: 'ADS THAT FEEL FRESH.', accent: 'FRESH.',
@@ -245,12 +226,11 @@ export const about = {
   bio: [
     'I’m Adedoyin, a graphic and brand designer from Nigeria, known online as Orange. I draw retro-leaning posters in vector, shape brand identities and build social and campaign assets for brands that want to be noticed.',
     'I love local stories: the small generator, the Eyo masquerade, the buka down the road. I treat them like legends, with bold type, a little grain and a joke people recognise.',
-    'Lately I work across branding, packaging and product design too, often in teams, on everything from furniture restoration to cannabis packaging to a cycle-tracking app.',
+    'Lately I work across branding, packaging and product design too, often in teams, on everything from furniture restoration to cookie packaging.',
   ],
   toolbox: ['Figma', 'Photoshop', 'Illustrator', 'Affinity', 'After Effects', 'Canva', 'CorelDRAW'],
   collabs: [
     ['The Platter', 'Graphic designer, December sales posters', 'the-platter'],
-    ['EDEN', 'Product designer, with The X Effect as creative director', 'eden'],
     ['Fresh Cookie Lab', 'Packaging, ads and social, with MILLZ', 'fresh-cookie-lab-packaging'],
     // No case study yet: with null the row shows without a link. Add a project slug here when it exists.
     ['Zheynar', 'Social media manager & designer, makeup and body brand in Dublin', null],
