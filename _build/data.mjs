@@ -36,7 +36,7 @@ export const site = {
   ],
   // Stand-in pictures for Work-page cards whose own images/<slug>/cover.* does not exist yet. A real cover replaces its stand-in automatically.
   standIns: {
-    'pako': '02', 'eden': '04', 'fresh-cookie-lab-packaging': '12',
+    'eden': '04', 'fresh-cookie-lab-packaging': '12',
     'fresh-cookie-lab-ads': '03', 
   },
   strengths: ['Vector illustration', 'Brand identity & systems', 'Social & campaign assets', 'Short-form video & motion'],
@@ -173,7 +173,7 @@ export const projects = [
     url: null,
   },
   {
-    slug: 'pako', n: '06', name: 'PAKO', type: 'Brand identity & app',
+    slug: 'pako', saw: true /* Work page shows the saw trimming the PAKO board (assets/wood.js) */, n: '06', name: 'PAKO', type: 'Brand identity & app',
     filters: ['Branding', 'UI & Web'], tags: ['Branding', 'UI & Web'],
     blurb: 'A Nigerian furniture restoration brand named after the thing it fixes, not the thing it builds.',
     title: 'PAKO, FURNITURE RENEWED.', accent: 'RENEWED.',

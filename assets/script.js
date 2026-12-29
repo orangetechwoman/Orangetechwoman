@@ -132,10 +132,10 @@
     if (!still) start();
   });
 
-  // The Platter TV: loads near the screen, plays only while visible
-  d.querySelectorAll('.tv').forEach(function (set) {
+  // TVs (100 Days, The Platter) and the PAKO saw: load near the screen, play only while visible
+  d.querySelectorAll('.tv, .wood').forEach(function (set) {
     var ctl = null, vis = false;
-    var load = function () { import('./tv.js').then(function (m) { ctl = m.default(set); set.tvCtl = ctl; if (ctl) ctl.play(vis); }).catch(function () {}); };
+    var load = function () { (set.classList.contains('wood') ? import('./wood.js') : import('./tv.js')).then(function (m) { ctl = m.default(set); set.tvCtl = ctl; if (ctl) ctl.play(vis); }).catch(function () {}); };
     if (!('IntersectionObserver' in window)) { vis = true; load(); return; }
     var near = new IntersectionObserver(function (es) { if (es[es.length - 1].isIntersecting) { near.disconnect(); load(); } }, { rootMargin: '600px' }); near.observe(set);
     new IntersectionObserver(function (es) { vis = es[es.length - 1].isIntersecting; if (ctl) ctl.play(vis); }, { threshold: .2 }).observe(set);

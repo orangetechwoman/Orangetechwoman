@@ -287,6 +287,11 @@ h1, h2, h3, p, blockquote, figure { margin: 0; }
 .card:nth-child(4n) .dk-plate { background: var(--sand); color: var(--burg); } .card:nth-child(4n) .dk-plate i { background: var(--lemon); }
 
 .work-wrap { overflow-x: clip; }
+/* PAKO: saw trimming a ragged board (assets/wood.js) */
+/* the canvas is bigger than its box so the saw is never clipped */
+.wood { position: relative; display: block; width: 100%; aspect-ratio: 1400 / 1080; margin-bottom: 22px; }
+.wood-host { position: absolute; width: 118.571%; aspect-ratio: 1; left: 50%; top: 50%; transform: translate(-50%, -52%); pointer-events: none; }
+.wood canvas { display: block; width: 100%; height: 100%; }
 /* 100 Days + The Platter: illustrated TV with a live CRT screen (assets/tv.js). --tv = current picture colour, --lit = its brightness */
 .tv { --tv: #2a1015; --lit: 0; position: relative; display: block; width: min(100%, 470px); aspect-ratio: 0.774; margin-bottom: 22px; isolation: isolate; }
 .tv > * { position: absolute; display: block; pointer-events: none; }
