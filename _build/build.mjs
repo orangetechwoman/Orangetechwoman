@@ -94,7 +94,7 @@ function home() {
   const more = projects.slice(5);
   const row = (p, i) => `<article class="proj-row reveal${i % 2 ? ' flip' : ''}">
 <div class="proj-text"><span class="num">${p.n}</span><h3 class="display">${esc(p.name)}</h3><p class="eyebrow">${esc(p.type)}</p><p>${esc(p.blurb)}</p>${tags(p.tags, p)}<a class="link" href="work/${p.slug}.html">View case study ${ARROW}</a></div>
-<a class="proj-media" href="work/${p.slug}.html" aria-label="${esc(p.name)}">${stamp(root, `${p.slug}/cover`, `${p.name} / Cover`, '3/4', 'main')}${stamp(root, `${p.slug}/02`, `${p.name} / 02`, '3/4', 'alt')}</a>
+<a class="proj-media" href="work/${p.slug}.html" aria-label="${esc(p.name)}">${stamp(root, `${p.slug}/cover`, `${p.name} / Cover`, p.ars?.cover || '3/4', 'main')}${stamp(root, `${p.slug}/02`, `${p.name} / 02`, '3/4', 'alt')}</a>
 </article>`;
   return head({ title: `${site.name} — Visual designer & vector illustrator`, desc: 'Portfolio of Adedoyin Akinsanya (Orange): retro posters, vector illustration, brand identity, packaging and product design from Nigeria.', root, page: 'home' }) + nav(root, 'home') + `
 <main id="main">
@@ -233,12 +233,12 @@ function caseStudy(p, i) {
   const brief = p.brief ? `<section class="wrap brief reveal"><div><h2 class="serif">${esc(p.brief[0])}</h2><p>${esc(p.brief[1])}</p></div>${p.answer ? `<div><h2 class="serif acc">${esc(p.answer[0])}</h2><p>${esc(p.answer[1])}</p></div>` : ''}</section>` : '';
   const note = p.note ? `<section class="wrap note-sec reveal"><p class="serif">${esc(p.note)}</p></section>` : '';
   const quote = p.quote ? `<section class="wrap pull reveal"><blockquote class="serif">${esc(p.quote)}</blockquote></section>` : '';
-  const decisions = p.decisions ? `<section class="wrap decisions">${sectionHead('Key decisions', `(${pad(p.decisions.length)})`)}${p.decisions.map((d, k) => `<article class="decision reveal${k % 2 ? ' flip' : ''}"><div class="dmedia">${stamp(root, g(k + 1), `${p.name} / ${pad(k + 1)}`, ar)}</div><div class="dtext"><span class="num">${pad(k + 1)}</span><h3 class="display">${esc(d[0])}</h3><p>${esc(d[1])}</p></div></article>`).join('')}</section>` : '';
+  const decisions = p.decisions ? `<section class="wrap decisions">${sectionHead('Key decisions', `(${pad(p.decisions.length)})`)}${p.decisions.map((d, k) => `<article class="decision reveal${k % 2 ? ' flip' : ''}"><div class="dmedia">${stamp(root, g(k + 1), `${p.name} / ${pad(k + 1)}`, p.ars?.[k + 1] || ar)}</div><div class="dtext"><span class="num">${pad(k + 1)}</span><h3 class="display">${esc(d[0])}</h3><p>${esc(d[1])}</p></div></article>`).join('')}</section>` : '';
   const principles = p.principles ? `<section class="wrap principles">${sectionHead('Design principles', `(${pad(p.principles.length)})`)}<ol>${p.principles.map((x, k) => `<li class="reveal"><span class="num">${pad(k + 1)}</span><span class="display">${esc(x)}</span></li>`).join('')}</ol></section>` : '';
   const start = p.decisions ? 4 : 1; // decisions already use the first images
   const from = p.galleryFrom || 1;
   const galleryItems = Array.from({ length: p.gallery - from + 1 }, (_, k) => k + from);
-  const gallery = `<section class="wrap gallery">${sectionHead(p.galleryTitle, `(${pad(galleryItems.length)})`)}<div class="gal ${p.shape}">${galleryItems.map((k) => `<figure class="reveal">${stamp(root, g(k), `${p.name} / ${pad(k)}`, ar)}<figcaption class="eyebrow">Fig. ${pad(k)}</figcaption></figure>`).join('')}</div></section>`;
+  const gallery = `<section class="wrap gallery">${sectionHead(p.galleryTitle, `(${pad(galleryItems.length)})`)}<div class="gal ${p.shape}">${galleryItems.map((k) => `<figure class="reveal">${stamp(root, g(k), `${p.name} / ${pad(k)}`, p.ars?.[k] || ar)}<figcaption class="eyebrow">Fig. ${pad(k)}</figcaption></figure>`).join('')}</div></section>`;
   const refl = p.reflections ? `<section class="wrap refl reveal">${sectionHead('What I took from it', '')}<div class="three">${p.reflections.map((r, k) => `<div><span class="num">${pad(k + 1)}</span><h3 class="serif">${esc(r[0])}</h3><p>${esc(r[1])}</p></div>`).join('')}</div></section>` : '';
   const team = p.team ? `<section class="wrap team reveal">${sectionHead('The team', `(${pad(p.team.length)})`)}<ul>${p.team.map(([n, r]) => `<li><span class="serif">${esc(n)}</span><span class="eyebrow">${esc(r)}</span></li>`).join('')}</ul></section>` : '';
   const band = `<section class="wrap reveal"><div class="band"><div><p class="eyebrow">Full project</p><p class="serif">${esc(p.urlLabel)}</p></div><a class="btn btn-lemon" href="${p.url}" target="_blank" rel="noopener">Open on Behance ${I.ext}</a></div></section>`;
