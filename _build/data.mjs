@@ -89,7 +89,7 @@ export const projects = [
     url: null,
   },
   {
-    slug: 'fresh-cookie-lab-ads', feed: ['fcl', 15] /* Work page: scrolling 3-column grid of assets/fcl/01-15.jpg */, n: '02', name: 'Fresh Cookie Lab Ads', type: 'Ads & social media',
+    slug: 'fresh-cookie-lab-ads', feed: ['fcl', 15] /* Work page: scrolling 3-column grid of assets/fcl/01-15.jpg */, n: '02', name: 'Fresh Cookie Lab', type: 'Ads & social media',
     filters: ['Posters', 'Social'], tags: ['Social', 'Posters'],
     blurb: 'Recent ad and social media designs made for Fresh Cookie Lab.',
     title: 'ADS THAT FEEL FRESH.', accent: 'FRESH.',

@@ -291,7 +291,8 @@ h1, h2, h3, p, blockquote, figure { margin: 0; }
 .work-wrap { overflow-x: clip; }
 /* Fresh Cookie Lab Ads: the plate stays still, the grid scrolls */
 .card-media.feed { width: min(100%, 440px); }
-.feed .dk-slab { transform: rotateX(5deg) rotateY(-21deg); --e: .35; will-change: auto; }
+.feed .dk-wrap { aspect-ratio: 100 / 114; }
+.feed .dk-slab { --h: 110cqw; transform: rotateX(5deg) rotateY(-21deg); --e: .35; will-change: auto; }
 .feed .dk-sheen { opacity: .45; background-position: 34% 0; }
 .feed .dk-card { padding: 1.8cqw; }
 .feed .slot { background: #fff; }
