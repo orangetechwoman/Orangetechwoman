@@ -89,13 +89,7 @@ export const projects = [
     url: null,
   },
   {
-    slug: 'the-platter', tv: { dir: 'platter', shows: [
-      ['1', [40, 29, 74], [51, 73, 80]],
-      ['2', [44, 30, 82], [53, 59, 82]],
-      ['3', [37, 32, 72], [47, 78, 84]],
-      ['4', [50, 32, 80], [50, 74, 88]],
-      ['5', [50, 27, 74], [50, 55, 76]],
-    ] } /* Work page TV. Each show: [image in assets/<dir>/, start view, end view]; view = [centre x %, centre y %, width %] */, n: '02', name: 'The Platter', type: 'December sales',
+    slug: 'the-platter', billboard: 15 /* Work page billboard: number of posters in assets/billboard/ (01.webp ...) */, n: '02', name: 'The Platter', type: 'December sales',
     filters: ['Posters'], tags: ['Promotional', 'Poster'],
     blurb: 'December sales posters for a bistro and grills: red, loud and impossible to scroll past.',
     title: 'DECEMBER, SERVED HOT.', accent: 'SERVED HOT.',
