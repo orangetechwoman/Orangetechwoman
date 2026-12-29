@@ -114,24 +114,43 @@ h1, h2, h3, p, blockquote, figure { margin: 0; }
 .hero-intro { margin-top: 40px; display: grid; gap: 14px; max-width: 30em; }
 .hero-hi { font: inherit; }
 .hero-poster { position: relative; max-width: 380px; justify-self: end; width: 100%; }
-/* one card at a time: 3D flip between cards, tilt + holo shine follow the pointer */
-.hero-stack { max-width: 380px; margin: 0; aspect-ratio: auto; display: grid; gap: 22px; justify-items: center; }
-.dk-stage { position: relative; width: 100%; aspect-ratio: 3 / 4; perspective: 1100px; touch-action: pan-y; cursor: pointer; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; outline-offset: 10px; }
-.dk-tilt { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .5s cubic-bezier(.2,.8,.2,1); will-change: transform; }
-.dk-tilt.live { transition: transform .08s linear; }
-.dk-flip { position: absolute; inset: 0; transform-style: preserve-3d; box-shadow: 0 40px 60px -30px rgba(0,0,0,.9); }
-.scard { position: absolute; inset: 0; visibility: hidden; }
-.scard.on { visibility: visible; }
-.scard img { -webkit-user-drag: none; pointer-events: none; }
-.scard .stamp { height: 100%; display: flex; padding: 10px; }
-.scard .slot { flex: 1; aspect-ratio: auto; }
-.dk-glare { position: absolute; inset: 0; z-index: 3; pointer-events: none; opacity: 0; transition: opacity .35s;
-  background:
-    radial-gradient(circle at var(--mx, 50%) var(--my, 30%), rgba(255,255,255,.55), rgba(255,255,255,0) 42%),
-    linear-gradient(115deg, rgba(255,60,160,0) 20%, rgba(255,80,160,.38) 36%, rgba(80,220,255,.38) 50%, rgba(247,233,74,.4) 64%, rgba(255,255,255,0) 80%);
-  background-size: 100% 100%, 260% 100%; background-position: 0 0, var(--hx, 50%) 0; mix-blend-mode: soft-light; }
-.dk-stage:hover .dk-glare, .dk-stage:focus-visible .dk-glare, .dk-stage.live .dk-glare { opacity: 1; }
-.hero-stack .sticker { z-index: 5; pointer-events: none; left: -14px; bottom: 36px; }
+/* 3D collectible slab: a real thick case that spins, with a different illustration on each side */
+.hero-stack { max-width: 340px; margin: 0; aspect-ratio: auto; display: grid; gap: 18px; justify-items: center; }
+.dk-wrap { position: relative; width: 100%; container-type: inline-size; aspect-ratio: 100 / 146; }
+.dk-stage { position: absolute; inset: 0; perspective: 1500px; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; outline-offset: 12px; z-index: 1; }
+.dk-stage:active { cursor: grabbing; }
+.dk-slab { --w: 100cqw; --h: 142cqw; --t: 8cqw; position: absolute; left: 0; top: 2cqw; width: var(--w); height: var(--h); transform-style: preserve-3d; will-change: transform; transform: rotateX(-3deg) rotateY(-55deg); --e: 0; --shf: 50%; --shb: 50%; }
+.dk-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 3.2cqw; padding: 4.5cqw; display: flex; flex-direction: column; gap: 3cqw;
+  background: linear-gradient(145deg, #d8d8e0 0%, #9a9aa6 28%, #e6e6ee 52%, #8b8b97 76%, #cfcfd8 100%);
+  box-shadow: inset 0 0 0 .5cqw rgba(255,255,255,.7), inset 0 0 0 1.6cqw rgba(60,60,75,.14); }
+.dk-front { transform: translateZ(calc(var(--t) / 2)); }
+.dk-back { transform: rotateY(180deg) translateZ(calc(var(--t) / 2)); }
+.dk-label { flex: none; height: 13cqw; display: flex; align-items: center; gap: 3cqw; padding: 0 3cqw; background: var(--sand); color: var(--burg); border-radius: 1.2cqw; font: 700 2.5cqw/1.15 var(--f-sans); letter-spacing: .02em; box-shadow: inset 0 -.5cqw 0 rgba(60,0,22,.12); }
+.dk-brand { display: flex; align-items: center; gap: 1.6cqw; flex: none; font-weight: 600; text-transform: lowercase; }
+.dk-brand i { width: 5.2cqw; height: 5.2cqw; border-radius: 50%; background: var(--red); flex: none; }
+.dk-t { flex: 1; text-align: right; text-transform: uppercase; letter-spacing: .08em; font-size: 2.2cqw; }
+.dk-n { flex: none; font: 400 5.6cqw/1 var(--f-serif, 'Instrument Serif', serif); padding-left: 2.4cqw; border-left: .4cqw solid rgba(60,0,22,.35); }
+.dk-card { flex: 1; min-height: 0; background: var(--sand); padding: 2.6cqw; border-radius: .8cqw; box-shadow: 0 .6cqw 1.6cqw rgba(0,0,0,.35), inset 0 0 0 .3cqw rgba(60,0,22,.18); display: flex; }
+.dk-card .slot { position: relative; overflow: hidden; background: var(--bg2); flex: 1; aspect-ratio: auto; border-radius: .3cqw; }
+.dk-card img { -webkit-user-drag: none; pointer-events: none; }
+/* moving glint + holo tint, driven by the spin angle */
+.dk-sheen { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; mix-blend-mode: soft-light;
+  background: linear-gradient(105deg, rgba(255,255,255,0) 30%, rgba(255,255,255,.75) 45%, rgba(255,90,170,.5) 49%, rgba(90,225,255,.5) 53%, rgba(247,233,74,.45) 57%, rgba(255,255,255,0) 68%);
+  background-size: 320% 100%; background-position: var(--shf) 0; }
+.dk-back .dk-sheen { background-position: var(--shb) 0; }
+/* the visible thickness: iridescent rim that lights up as the edge turns toward you */
+.dk-side { position: absolute; display: block; backface-visibility: visible; }
+.dk-side::after { content: ''; position: absolute; inset: 0; background: #fff; opacity: calc(var(--e) * .38); }
+.dk-sl, .dk-sr { width: var(--t); height: var(--h); left: calc(50% - var(--t) / 2); top: 0; background: linear-gradient(180deg, #ff5fa2, #f7e94a 24%, #5ee6ff 50%, #9b6bff 76%, #ff5fa2); }
+.dk-sl { transform: rotateY(-90deg) translateZ(calc(var(--w) / 2)); }
+.dk-sr { transform: rotateY(90deg) translateZ(calc(var(--w) / 2)); }
+.dk-st, .dk-sb { width: var(--w); height: var(--t); left: 0; top: calc(50% - var(--t) / 2); background: linear-gradient(90deg, #ff5fa2, #f7e94a 24%, #5ee6ff 50%, #9b6bff 76%, #ff5fa2); }
+.dk-st { transform: rotateX(90deg) translateZ(calc(var(--h) / 2)); }
+.dk-sb { transform: rotateX(-90deg) translateZ(calc(var(--h) / 2)); }
+.dk-floor { position: absolute; left: 12%; right: 12%; bottom: -4cqw; height: 9cqw; z-index: 0; background: radial-gradient(closest-side, rgba(255,106,19,.34), rgba(255,106,19,0)); filter: blur(4px); }
+.dk-hint { margin: 0; font: 600 .72rem/1 var(--f-sans); letter-spacing: .12em; text-transform: uppercase; color: var(--fg); opacity: .6; }
+.hero-stack .sticker { z-index: 5; pointer-events: none; left: -14px; bottom: 11cqw; }
+.sticker { z-index: 5; pointer-events: none; left: -14px; bottom: 36px; }
 .deck-ui { display: flex; align-items: center; justify-content: center; gap: 18px; font: 600 .8rem/1 var(--f-sans); letter-spacing: .1em; color: var(--fg); }
 .dcount b { color: var(--hi); font-weight: 700; }
 .dbtn { width: 42px; height: 42px; border-radius: 999px; border: 1.5px solid color-mix(in srgb, var(--fg) 45%, transparent); background: transparent; color: var(--fg); display: grid; place-items: center; cursor: pointer; transition: background .2s, color .2s, transform .2s, border-color .2s; }

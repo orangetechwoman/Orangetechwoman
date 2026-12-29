@@ -47,62 +47,71 @@
   } else rev.forEach(function (el) { el.classList.add('in'); });
 
 
-  // hero: one card at a time. Click / tap / swipe / arrows to flip to the next; tilt + holo shine follow the pointer
+  // hero: a 3D slab that spins by itself; drag to spin it yourself. Each side shows a different illustration and the hidden side swaps to the next one
   (function () {
     var root = d.querySelector('.hero-stack');
     if (!root) return;
-    var stage = root.querySelector('.dk-stage'), tilt = root.querySelector('.dk-tilt'), flip = root.querySelector('.dk-flip'), glare = root.querySelector('.dk-glare');
-    var cards = [].slice.call(root.querySelectorAll('.scard')), cnt = root.querySelector('.dcount b');
-    var cur = 0, busy = false, sx = 0, sy = 0, down = false, moved = false;
+    var stage = root.querySelector('.dk-stage'), slab = root.querySelector('.dk-slab');
+    var faces = [root.querySelector('.dk-front'), root.querySelector('.dk-back')];
+    var items = []; try { items = JSON.parse(root.getAttribute('data-items')); } catch (_) {}
+    var N = items.length; if (!N) return;
     var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var ry = -55, rx = -3, trx = -3, vel = 0, last = 0, raf = 0, drag = false, lx = 0, lt = 0, vis = 0, fi = [0, 1 % N], onscreen = true;
+    var D = Math.PI / 180;
     var pad = function (n) { return (n < 10 ? '0' : '') + n; };
-    var swap = function (to) {
-      cards[cur].classList.remove('on'); cards[cur].setAttribute('aria-hidden', 'true');
-      cur = to; cards[cur].classList.add('on'); cards[cur].removeAttribute('aria-hidden');
-      cnt.textContent = pad(cur + 1);
+    var n180 = function (a) { return ((a + 180) % 360 + 360) % 360 - 180; };
+    items.forEach(function (it) { var i = new Image(); i.src = it.s; });
+    var paint = function (k) {
+      var f = faces[k], it = items[fi[k]], im = f.querySelector('img');
+      im.src = it.s; im.alt = it.l;
+      f.querySelector('.dk-t').textContent = it.l; f.querySelector('.dk-n').textContent = pad(fi[k] + 1);
     };
-    var go = function (dir) {
-      if (busy) return;
-      var to = (cur + dir + cards.length) % cards.length;
-      if (still || !flip.animate) { swap(to); return; }
-      busy = true;
-      var a = flip.animate([{ transform: 'rotateY(0deg)' }, { transform: 'rotateY(' + (-90 * dir) + 'deg)' }], { duration: 230, easing: 'cubic-bezier(.5,0,.9,.6)', fill: 'forwards' });
-      a.finished.then(function () {
-        swap(to);
-        var b = flip.animate([{ transform: 'rotateY(' + (90 * dir) + 'deg)' }, { transform: 'rotateY(0deg)' }], { duration: 420, easing: 'cubic-bezier(.2,.8,.2,1)' });
-        a.cancel();
-        return b.finished;
-      }).then(function () { busy = false; }, function () { busy = false; });
+    var render = function () {
+      slab.style.transform = 'rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg)';
+      var th = n180(ry), front = Math.abs(th) < 90;
+      if (front !== (vis === 0)) { vis = front ? 0 : 1; var hid = vis ^ 1; fi[hid] = (fi[vis] + 1) % N; paint(hid); }
+      slab.style.setProperty('--e', Math.abs(Math.sin(th * D)).toFixed(3));
+      slab.style.setProperty('--shf', (50 + th * .5).toFixed(1) + '%');
+      slab.style.setProperty('--shb', (50 + n180(ry - 180) * .5).toFixed(1) + '%');
     };
-    var aim = function (e) {
-      var r = stage.getBoundingClientRect(), px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
-      px = Math.max(0, Math.min(1, px)); py = Math.max(0, Math.min(1, py));
-      if (!still) tilt.style.transform = 'rotateY(' + ((px - .5) * 22) + 'deg) rotateX(' + ((.5 - py) * 18) + 'deg)';
-      glare.style.setProperty('--mx', (px * 100) + '%'); glare.style.setProperty('--my', (py * 100) + '%'); glare.style.setProperty('--hx', (px * 100) + '%');
+    var frame = function (t) {
+      var dt = Math.min(.05, (t - last) / 1000 || .016); last = t;
+      if (!drag) {
+        var sp = still ? 0 : 52 * (.45 + .55 * Math.abs(Math.sin(ry * D)));
+        ry += (sp + vel) * dt; vel *= Math.exp(-2.4 * dt);
+        if (ry > 720 || ry < -720) ry %= 360;
+      }
+      rx += (trx - rx) * Math.min(1, dt * 6);
+      render();
+      raf = onscreen && !d.hidden ? requestAnimationFrame(frame) : 0;
     };
-    var rest = function () { tilt.classList.remove('live'); tilt.style.transform = ''; };
-    stage.addEventListener('pointerenter', function () { tilt.classList.add('live'); });
-    stage.addEventListener('pointermove', aim);
-    stage.addEventListener('pointerleave', function () { if (!down) rest(); });
+    var start = function () { if (!raf && onscreen && !d.hidden) { last = performance.now(); raf = requestAnimationFrame(frame); } };
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { onscreen = es[0].isIntersecting; if (onscreen) start(); }, { threshold: .05 }).observe(stage);
+    d.addEventListener('visibilitychange', start);
     stage.addEventListener('pointerdown', function (e) {
       if (e.button > 0) return;
-      down = true; moved = false; sx = e.clientX; sy = e.clientY; stage.classList.add('live');
+      drag = true; lx = e.clientX; lt = performance.now(); vel = 0;
       try { stage.setPointerCapture(e.pointerId); } catch (_) {}
     });
-    stage.addEventListener('pointerup', function (e) {
-      if (!down) return; down = false; stage.classList.remove('live');
-      var dx = e.clientX - sx, dy = e.clientY - sy;
-      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) go(dx < 0 ? 1 : -1);
-      else if (Math.abs(dx) < 8 && Math.abs(dy) < 8) go(1);
-      if (e.pointerType !== 'mouse') rest();
+    stage.addEventListener('pointermove', function (e) {
+      if (drag) {
+        var now = performance.now(), dx = e.clientX - lx;
+        ry += dx * .55; vel = dx * .55 / Math.max(.008, (now - lt) / 1000) * .5; lx = e.clientX; lt = now;
+        if (still) render();
+      } else if (e.pointerType === 'mouse') {
+        var r = stage.getBoundingClientRect();
+        trx = -3 + ((e.clientY - r.top) / r.height - .5) * 14;
+      }
     });
-    stage.addEventListener('pointercancel', function () { down = false; stage.classList.remove('live'); rest(); });
+    var up = function () { if (!drag) return; drag = false; if (performance.now() - lt > 120) vel = 0; vel = Math.max(-500, Math.min(500, vel)); if (still) vel = 0; start(); };
+    stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
+    stage.addEventListener('pointerleave', function () { trx = -3; });
     stage.addEventListener('keydown', function (e) {
-      if (e.key === 'ArrowRight' || e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(1); }
-      else if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); vel += 260; if (still) { ry += 30; render(); } else start(); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); vel -= 260; if (still) { ry -= 30; render(); } else start(); }
     });
-    root.querySelector('.dnext').addEventListener('click', function () { go(1); });
-    root.querySelector('.dprev').addEventListener('click', function () { go(-1); });
+    render();
+    if (!still) start();
   })();
 
   // work filters
