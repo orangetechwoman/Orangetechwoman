@@ -90,7 +90,6 @@ function home() {
 <main id="main">
 <section class="hero glow">
 <div class="wrap">
-<div class="hero-top"><span class="eyebrow">Portfolio / ${site.location.replace(', ', ', ')}</span><span class="eyebrow">Vector illustration · Poster design</span></div>
 <div class="hero-grid">
 <div>
 <h1 class="display hero-title" id="heroTitle">${site.heroFacts.map((f, i) => `<span class="fact${i === 0 ? ' on' : ''}"${i === 0 ? '' : ' aria-hidden="true"'}>${esc(f[0])}<span class="squig">${esc(f[1])}</span>${esc(f[2])}</span>`).join('')}</h1>
