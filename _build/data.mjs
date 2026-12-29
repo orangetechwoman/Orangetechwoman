@@ -22,6 +22,8 @@ export const site = {
     ['I also design', 'brands,', '*packaging*', 'and apps'],
   ],
   // Cards shown one at a time in the Home hero (first card shows first). [image path under images/, label]. Swap in any project images.
+  // Adobe Fonts web project ID (loads IvyPresto Display). Empty = the site falls back to Instrument Serif.
+  adobeKit: '',
   heroStack: [
     ['100-days-of-illustration/cover', '100 Days / Day 100'],
     ['100-days-of-illustration/07', '100 Days / Day 48'],
