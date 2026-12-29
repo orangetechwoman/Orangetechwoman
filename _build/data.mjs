@@ -89,11 +89,11 @@ export const projects = [
     url: null,
   },
   {
-    slug: 'the-platter', billboard: 15 /* Work page billboard: number of posters in assets/billboard/ (01.webp ...) */, n: '02', name: 'The Platter', type: 'Promotional posters',
+    slug: 'the-platter', billboard: 15 /* Work page billboard: number of posters in assets/billboard/ (01.webp ...) */, n: '02', name: 'Platter Bistro', type: 'Promotional posters',
     filters: ['Posters', 'Social'], tags: ['Posters', 'Social'],
     blurb: 'Ongoing designs for a bistro and grills: sales, menus and announcements, all loud and all hungry.',
-    title: 'THE PLATTER, SERVED HOT.', accent: 'SERVED HOT.',
-    intro: 'Promotional designs for The Platter, a bistro and grills: loud red, glossy food and headlines you can read from across the room.',
+    title: 'PLATTER BISTRO, SERVED HOT.', accent: 'SERVED HOT.',
+    intro: 'Promotional designs for Platter Bistro: loud red, glossy food and headlines you can read from across the room.',
     meta: [['My role', 'Graphic designer'], ['Type', 'Promotional posters'], ['Tools', 'Adobe tools, Figma'], ['Deliverables', 'Posters, menus, announcements']],
     brief: ['The brief', 'Sales, weekly menus, events and holiday notices, all in a feed full of other food. Every design had to say its one thing fast and still look like Platter.'],
     answer: ['My answer', 'One loud kit: mostly red fields, big tight headlines, yellow stickers and close-up food, with small vector extras like pepper and onion rings floating around.'],
@@ -224,7 +224,7 @@ export const about = {
   ],
   toolbox: ['Figma', 'Photoshop', 'Illustrator', 'Affinity', 'After Effects', 'Canva', 'CorelDRAW'],
   collabs: [
-    ['The Platter', 'Graphic designer, promotional posters', 'the-platter'],
+    ['Platter Bistro', 'Graphic designer, promotional posters', 'the-platter'],
     ['Fresh Cookie Lab', 'Packaging, ads and social, with MILLZ', 'fresh-cookie-lab-packaging'],
     // No case study yet: with null the row shows without a link. Add a project slug here when it exists.
     ['Zheynar', 'Social media manager & designer, makeup and body brand in Dublin', null],
