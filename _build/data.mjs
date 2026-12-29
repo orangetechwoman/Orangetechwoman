@@ -13,12 +13,13 @@ export const site = {
     ['Instagram', 'https://www.instagram.com/orangetechwoman'],
     ['TikTok', 'https://www.tiktok.com/@orangetechwoman'],
   ],
-  // Rotating headline on the Home page: [before, highlighted word (gets the squiggle), after]. Edit freely; keep each one short.
+  // Rotating headline on the Home page.
   heroFacts: [
-    ['I have fun ', 'designing', ' retro posters'],
-    ['I draw Nigerian nostalgia in bold ', 'vector', ''],
-    ['Just so you know, orange is ', 'not', ' my best colour'],
-    ['I also design brands, ', 'packaging', ' and apps'],
+    // Each fact is exactly 4 lines so the headline never changes height. Wrap the squiggled word in *stars*. Keep each line under 14 characters.
+    ['I have fun', '*designing*', 'retro', 'posters'],
+    ['I draw', 'Nigerian', 'nostalgia in', 'bold *vector*'],
+    ['Just so you', 'know, orange', 'is *not* my', 'best colour'],
+    ['I also design', 'brands,', '*packaging*', 'and apps'],
   ],
   // Cards in the Home hero stack (top card first). Each is an image path under images/. Swap in any project images you like.
   heroStack: [

@@ -103,11 +103,13 @@ h1, h2, h3, p, blockquote, figure { margin: 0; }
 .hero-title, .hero-hi, .hero-intro p, .logo, .menu a:not(.btn):not([aria-current='page']) { color: var(--hi); }
 .hero-top { display: flex; justify-content: space-between; gap: 16px; padding-block: 16px 36px; flex-wrap: wrap; }
 .hero-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, .8fr); gap: 56px; align-items: center; }
-.hero-title { font-size: clamp(2.8rem, 7.4vw, 7.2rem); line-height: .98; }
+.hero-title { font-size: clamp(2.4rem, 5.3vw, 5rem); line-height: 1; }
+.hero-title .fact { text-align: left; }
+.hero-title .ln { display: block; white-space: nowrap; }
 .squig { text-decoration: underline wavy var(--lemon); text-decoration-thickness: .04em; text-underline-offset: .09em; text-decoration-skip-ink: none; -webkit-text-decoration: underline wavy var(--lemon); }
 [data-theme='light'] .squig { text-decoration-color: var(--red); -webkit-text-decoration-color: var(--red); }
 .hero-intro { margin-top: 40px; display: grid; gap: 14px; max-width: 30em; }
-.hero-hi { font-size: clamp(2.2rem, 4vw, 3.6rem); }
+.hero-hi { font-size: 1.5em; line-height: 1; }
 .hero-poster { position: relative; max-width: 380px; justify-self: end; width: 100%; }
 /* overlapping cards: the top card flies off, the rest shuffle forward */
 .hero-stack { aspect-ratio: 3 / 4; margin: 28px 36px 44px 0; }
@@ -275,6 +277,7 @@ h1, h2, h3, p, blockquote, figure { margin: 0; }
   .hero-stack { margin-right: 28px; }
   /* hero text centred on tablet and mobile */
   .hero-grid { text-align: center; justify-items: center; }
+  .hero-title .fact { text-align: center; }
   .hero-intro { margin-inline: auto; justify-items: center; }
   .hero-grid .row { justify-content: center; }
   .hero-poster, .hero-stack { justify-self: center; margin-left: 0; margin-right: 0; }
@@ -286,6 +289,7 @@ h1, h2, h3, p, blockquote, figure { margin: 0; }
 }
 @media (max-width: 760px) {
   .hero-stack { max-width: 260px; }
+  .hero-title { font-size: 9.4vw; }
   .menu { position: fixed; inset: 64px 0 auto 0; flex-direction: column; align-items: flex-start; gap: 22px; padding: 28px var(--pad) 36px; background: var(--bg2); transform: translateY(-130%); transition: transform .35s; z-index: 30; font-size: 1.4rem; }
   .menu.open { transform: none; }
   .menu-btn { display: grid; }
