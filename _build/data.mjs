@@ -40,6 +40,7 @@ export const site = {
   },
   strengths: ['Vector illustration', 'Brand identity & systems', 'Social & campaign assets', 'Short-form video & motion'],
   marquee: ['Retro posters', 'Vector illustration', 'Brand identity', 'Social campaigns', 'Packaging', 'Product design'],
+  homeFeatured: ['afrika', '100-days-of-illustration', 'fresh-cookie-lab-ads'], // projects shown big on Home, in this order
   deck: [
     // [number, pill, title, line, Work-page filter the arrow opens]
     ['01', 'Posters', 'Retro/Y2K posters', 'Old-school type, loud colour, zero chill.', 'Posters'],

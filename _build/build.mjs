@@ -93,14 +93,16 @@ ${logo(root)}
 const tags = (arr, p) => `<ul class="tags">${arr.map((t) => `<li>${esc(t)}</li>`).join('')}${p && p.team && p.team.length > 1 ? `<li class="collab">${I.duo}Collaboration</li>` : ''}</ul>`; // projects with a team get the Collaboration tag automatically
 const sectionHead = (title, count, tag = 'h2') => `<div class="sec-head"><${tag} class="serif">${esc(title)}</${tag}>${count ? `<span class="count">${count}</span>` : ''}</div>`;
 
+// talking drum: drawn by assets/drum.js (source: _build/drum.src.mjs); drum.png shows until it loads or where WebGL is missing
+const workDrum = () => `<div class="dk-wrap drum-wrap"><div class="dk-floor"></div><div class="dk-stage"><div class="dk-slab"></div><div class="drum-host"><img src="assets/drum.png" alt="" draggable="false" decoding="async"></div></div></div>`;
+
 // ---------- Home ----------
 function home() {
   const root = '';
-  const featured = projects.slice(0, 5);
-  const more = projects.slice(5);
+  const featured = site.homeFeatured.map((x) => bySlug[x]);
   const row = (p, i) => `<article class="proj-row reveal${i % 2 ? ' flip' : ''}">
-<div class="proj-text"><span class="num">${p.n}</span><h3 class="display">${esc(p.name)}</h3><p class="eyebrow">${esc(p.type)}</p><p>${esc(p.blurb)}</p>${tags(p.tags, p)}<a class="link" href="work/${p.slug}.html">View case study ${ARROW}</a></div>
-<a class="proj-media" href="work/${p.slug}.html" aria-label="${esc(p.name)}">${stamp(root, `${p.slug}/cover`, `${p.name} / Cover`, p.ars?.cover || '3/4', 'main')}${stamp(root, `${p.slug}/02`, `${p.name} / 02`, '3/4', 'alt')}</a>
+<div class="proj-text"><h3 class="display">${esc(p.name)}</h3><p class="eyebrow">${esc(p.type)}</p><p>${esc(p.blurb)}</p>${tags(p.tags, p)}<a class="link" href="work/${p.slug}.html">View case study ${ARROW}</a></div>
+${p.drum ? `<a class="proj-drum dk-root" data-ry="-32" href="work/${p.slug}.html" draggable="false" aria-label="${esc(p.name)}, view case study">${workDrum()}</a>` : `<a class="proj-media" href="work/${p.slug}.html" aria-label="${esc(p.name)}">${stamp(root, `${p.slug}/cover`, `${p.name} / Cover`, p.ars?.cover || '3/4', 'main')}${stamp(root, `${p.slug}/02`, `${p.name} / 02`, '3/4', 'alt')}</a>`}
 </article>`;
   return head({ title: `${site.name} — Visual designer & vector illustrator`, desc: 'Portfolio of Adedoyin Akinsanya (Orange): retro posters, vector illustration, brand identity, packaging and product design from Nigeria.', root, page: 'home' }) + nav(root, 'home') + `
 <main id="main">
@@ -128,10 +130,9 @@ ${site.deck.map((d, i) => `<div class="dcard c${i + 1}" role="group" tabindex="0
 </div>
 </div></section>
 
-<section class="wrap selected"><div class="sec-head big-head"><h2 class="serif">Some work</h2><div class="head-r"><span class="count">(${pad(projects.length)})</span><a class="link" href="work.html">View all work ${ARROW}</a></div></div>
+<section class="wrap selected"><div class="sec-head big-head"><h2 class="serif">Some work</h2></div>
 ${featured.map(row).join('')}
-<div class="more"><div class="sec-head"><h3 class="serif">More work</h3><span class="eyebrow">(${pad(more.length)}) UI, brand &amp; packaging</span></div>
-<ul class="index">${more.map((p) => `<li><a href="work/${p.slug}.html"><span class="num">${p.n}</span><span class="display name">${esc(p.name)}</span><span class="eyebrow">${esc(p.type)}</span>${ARROW}</a></li>`).join('')}</ul></div>
+<a class="more-link" href="work.html"><span class="serif">More work</span>${ARROW}</a>
 </section>
 
 <section class="quote glow reveal"><div class="wrap"><blockquote class="serif">${esc(site.quote[0])}</blockquote><p class="serif who">${esc(site.quote[1])}</p></div></section>
@@ -164,8 +165,6 @@ function work() {
   const workTv = (p) => `<a class="tv" data-tv="${esc(JSON.stringify(p.tv))}" href="work/${p.slug}.html" draggable="false" aria-label="${esc(p.name)}, view case study"><span class="tv-glow"></span><span class="tv-floor"></span><img class="tv-set" src="assets/tv.webp" alt="" width="1100" height="1418" decoding="async" draggable="false"><span class="tv-light"></span><span class="tv-screen"></span></a>`;
   const workBoard = (p) => `<a class="board" data-shows="${p.billboard}" href="work/${p.slug}.html" draggable="false" aria-label="${esc(p.name)}, view case study"><span class="board-glow"></span><img src="assets/billboard.webp" alt="" width="1377" height="1134" decoding="async" draggable="false"></a>`;
   const workBus = (p) => `<div class="bus"><a class="bus-scene" href="work/${p.slug}.html" draggable="false" aria-label="${esc(p.name)}, view case study"><span class="bus-voom" aria-hidden="true">${[...'KOMA WA OOO'].map((c, i) => `<i style="--i:${i}">${c === ' ' ? '&nbsp;' : c}</i>`).join('')}</span><span class="bus-road"></span><span class="bus-run">${busSvg}<span class="bus-smoke"><i></i><i></i><i></i></span><span class="bus-lines"><i></i><i></i><i></i></span></span></a><button class="bus-sound" type="button" aria-pressed="false" aria-label="Bus sound">${SPK}<span>Sound off</span></button></div>`;
-  // talking drum: drawn by assets/drum.js (source: _build/drum.src.mjs); drum.png shows until it loads or where WebGL is missing
-  const workDrum = () => `<div class="dk-wrap drum-wrap"><div class="dk-floor"></div><div class="dk-stage"><div class="dk-slab"></div><div class="drum-host"><img src="assets/drum.png" alt="" draggable="false" decoding="async"></div></div></div>`;
   // a real 3D DVD: shiny side, printed side, and a rim built from strips so it has true thickness
   const workDisc = (p) => {
     const pal = [[249, 36, 36], [255, 138, 43], [247, 233, 74], [255, 243, 176], [209, 192, 165], [91, 18, 38]];
