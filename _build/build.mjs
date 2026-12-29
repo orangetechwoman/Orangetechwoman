@@ -30,7 +30,7 @@ function head({ title, desc, root, page }) {
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#3C0016">
+<meta name="theme-color" content="#0C0A09">
 <link rel="icon" href="${FAV}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
