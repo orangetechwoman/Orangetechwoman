@@ -99,7 +99,6 @@ function home() {
 </div>
 <div class="hero-poster">${stamp(root, 'naija-nostalgia/cover', 'Naija Nostalgia / Cover', '3/4', 'tilt', 'Naija Nostalgia poster')}<span class="sticker">Call me Orange</span></div>
 </div>
-<ol class="strengths" aria-label="Strengths">${site.strengths.map((s, i) => `<li><span class="serif">${esc(s)}</span><span class="idx">${pad(i + 1)}</span></li>`).join('')}</ol>
 </div>
 </section>
 <div class="marquee" aria-hidden="true"><div class="track">${[0, 1].map(() => `<span>${site.marquee.map((m) => `${esc(m)} <i>•</i> `).join('')}</span>`).join('')}</div></div>
