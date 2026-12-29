@@ -42,6 +42,44 @@
   // once the page itself is up, fetch the remaining pictures so none are blank when you scroll fast
   window.addEventListener('load', function () { d.querySelectorAll('.slot img.loaded').forEach(function (im) { im.loading = 'eager'; }); });
 
+  // case studies: click a picture to preview it on the same page (arrows, swipe, Esc)
+  (function () {
+    var slots = [].slice.call(d.querySelectorAll('.case .slot')).filter(function (s) { return s.querySelector('img.loaded'); });
+    if (!slots.length || !window.HTMLDialogElement) return;
+    var list = [], now = 0, sx = null, moved = false, box = d.createElement('dialog'), ic = function (p) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + p + '"/></svg>'; };
+    var base = function (im) { return im.getAttribute('src').replace(/-800\.webp$/, ''); };
+    // the gallery comes first, repeats count once
+    slots.sort(function (a, b) { return (b.closest('.gal') ? 1 : 0) - (a.closest('.gal') ? 1 : 0); }).forEach(function (s) {
+      var im = s.querySelector('img'), k = base(im), i = list.findIndex(function (x) { return x.k === k; });
+      if (i < 0) { i = list.length; var set = im.getAttribute('srcset') || '', big = (set.split(',').pop() || '').trim().split(' ')[0]; list.push({ k: k, im: im, mid: im.getAttribute('src'), big: big || im.getAttribute('src') }); }
+      s.classList.add('zoomable'); s.tabIndex = 0; s.setAttribute('role', 'button'); s.setAttribute('aria-label', 'Preview: ' + im.alt);
+      s.addEventListener('click', function () { show(i, im); box.showModal(); d.documentElement.style.overflow = 'hidden'; });
+      s.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); s.click(); } });
+    });
+    box.className = 'lb'; box.setAttribute('aria-label', 'Picture preview');
+    box.innerHTML = '<img alt="" draggable="false"><button type="button" class="lb-x" aria-label="Close preview">' + ic('M6 6l12 12M18 6 6 18') + '</button><button type="button" class="lb-p" aria-label="Previous picture">' + ic('M15 5l-7 7 7 7') + '</button><button type="button" class="lb-n" aria-label="Next picture">' + ic('M9 5l7 7-7 7') + '</button>';
+    d.body.appendChild(box); var pic = box.querySelector('img');
+    if (list.length < 2) box.querySelectorAll('.lb-p, .lb-n').forEach(function (b) { b.hidden = true; });
+    function size() { var r = +pic.dataset.r || .8, small = innerWidth <= 760, w = Math.min(innerWidth * (small ? .92 : .8), (innerHeight - (small ? 170 : 64)) * r, 1100); pic.style.width = w + 'px'; pic.style.height = w / r + 'px'; return w; }
+    function show(i, from) {
+      now = (i + list.length) % list.length; var it = list[now], im = from || it.im, me = now, tag = function (x) { if (x.naturalWidth) { pic.dataset.r = x.naturalWidth / x.naturalHeight; size(); } };
+      // the small picture is already here, so it shows at once and the sharp one replaces it
+      pic.alt = it.im.alt; tag(im); if (!im.naturalWidth) size(); pic.style.background = it.im.style.background; pic.src = im.currentSrc || it.mid;
+      var url = size() * (devicePixelRatio || 1) > 860 ? it.big : it.mid, hi = new Image(); hi.onload = function () { if (me === now) { tag(hi); pic.src = hi.src; } }; hi.src = url;
+      if (list.length > 1) new Image().src = list[(now + 1) % list.length].mid;
+    }
+    var shut = function () { box.close(); };
+    box.addEventListener('close', function () { d.documentElement.style.overflow = ''; });
+    box.querySelector('.lb-x').addEventListener('click', shut);
+    box.querySelector('.lb-p').addEventListener('click', function () { show(now - 1); });
+    box.querySelector('.lb-n').addEventListener('click', function () { show(now + 1); });
+    box.addEventListener('click', function (e) { if (e.target === box && !moved) shut(); });
+    box.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft') show(now - 1); if (e.key === 'ArrowRight') show(now + 1); });
+    box.addEventListener('pointerdown', function (e) { moved = false; sx = e.target.closest('button') ? null : e.clientX; });
+    box.addEventListener('pointerup', function (e) { if (sx === null) return; var dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 45 && list.length > 1) { moved = true; show(now + (dx < 0 ? 1 : -1)); } });
+    window.addEventListener('resize', function () { if (box.open) size(); });
+  })();
+
   // reveal on scroll
   var rev = d.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window) {

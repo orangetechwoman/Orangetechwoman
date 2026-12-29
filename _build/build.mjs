@@ -28,12 +28,12 @@ const FAV = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBo
 // so it never waits for script.js. If not, a labelled placeholder shows and script.js looks for the file.
 const BLUR = JSON.parse(readFileSync(new URL('./blur.json', import.meta.url)));
 const EXT = ['.jpg', '.webp', '.png', '.jpeg'];
-const slot = (root, path, label, ar = '3/4', alt = '', first = false) => {
+const slot = (root, path, label, ar = '3/4', alt = '', first = false, sizes = '(max-width: 1000px) 46vw, 380px') => {
   const ext = EXT.find((e) => existsSync(join(OUT, 'images', path + e))), u = `${root}images/${path}`, lite = existsSync(join(OUT, 'images', `${path}-800.webp`));
-  if (ext) return `<div class="slot" style="--ar:${ar}"><img class="loaded" src="${u}${lite ? '-800.webp' : ext}"${BLUR[path] ? ` style="background:url(data:image/webp;base64,${BLUR[path]}) center / cover"` : ''}${lite ? ` srcset="${u}-480.webp 480w, ${u}-800.webp 800w, ${u}${ext} 1280w" sizes="(max-width: 1000px) 46vw, 380px"` : ''} alt="${esc(alt || label)}" ${first ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></div>`;
+  if (ext) return `<div class="slot" style="--ar:${ar}"><img class="loaded" src="${u}${lite ? '-800.webp' : ext}"${BLUR[path] ? ` style="background:url(data:image/webp;base64,${BLUR[path]}) center / cover"` : ''}${lite ? ` srcset="${u}-480.webp 480w, ${u}-800.webp 800w, ${u}${ext} 1280w" sizes="${sizes}"` : ''} alt="${esc(alt || label)}" ${first ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></div>`;
   return `<div class="slot" style="--ar:${ar}"><img data-img="${u}" alt="${esc(alt || label)}" loading="lazy"><span class="ph"><b>${esc(label)}</b><i>images/${path}.jpg</i></span></div>`;
 };
-const stamp = (root, path, label, ar, cls = '', alt = '', first = false) => `<figure class="stamp ${cls}">${slot(root, path, label, ar, alt, first)}</figure>`;
+const stamp = (root, path, label, ar, cls = '', alt = '', first = false) => `<figure class="stamp ${cls}">${slot(root, path, label, ar, alt, first, cls === 'mini' ? '(max-width: 1000px) 23vw, 240px' : undefined)}</figure>`;
 
 function head({ title, desc, root, page }) {
   return `<!doctype html>
@@ -241,10 +241,13 @@ function caseStudy(p, i) {
   const quote = p.quote ? `<section class="wrap pull reveal"><blockquote class="serif">${esc(p.quote)}</blockquote></section>` : '';
   const decisions = p.decisions ? `<section class="wrap decisions">${sectionHead('Key decisions', `(${pad(p.decisions.length)})`)}${p.decisions.map((d, k) => `<article class="decision reveal${k % 2 ? ' flip' : ''}"><div class="dmedia">${stamp(root, g(k + 1), `${p.name} / ${pad(k + 1)}`, p.ars?.[k + 1] || ar)}</div><div class="dtext"><span class="num">${pad(k + 1)}</span><h3 class="display">${esc(d[0])}</h3><p>${esc(d[1])}</p></div></article>`).join('')}</section>` : '';
   const principles = p.principles ? `<section class="wrap principles">${sectionHead('Design principles', `(${pad(p.principles.length)})`)}<ol>${p.principles.map((x, k) => `<li class="reveal"><span class="num">${pad(k + 1)}</span><span class="display">${esc(x)}</span></li>`).join('')}</ol></section>` : '';
-  const start = p.decisions ? 4 : 1; // decisions already use the first images
-  const from = p.galleryFrom || 1;
-  const galleryItems = Array.from({ length: p.gallery - from + 1 }, (_, k) => k + from);
-  const gallery = `<section class="wrap gallery">${sectionHead(p.galleryTitle, `(${pad(galleryItems.length)})`)}<div class="gal ${p.shape}">${galleryItems.map((k) => `<figure class="reveal"${p.pos?.[k] ? ` style="--pos:${p.pos[k]}"` : ''}>${stamp(root, g(k), `${p.name} / ${pad(k)}`, p.galAr || ar)}</figure>`).join('')}</div></section>`;
+  // Gallery: 5 x 4 grid of small previews (4 x 5 on phones). With 10+ pictures it is filled to 20: gallery first, then cover and key-decision
+  // pictures, then repeats kept well apart. `order` in data.mjs sets the cells by hand. With more than 20 pictures all of them show.
+  const from = p.galleryFrom || 1, own = Array.from({ length: p.gallery - from + 1 }, (_, k) => k + from), at = (k) => (k === 'cover' ? `${p.slug}/cover` : g(k));
+  const has = (k) => EXT.some((e) => existsSync(join(OUT, 'images', at(k) + e)));
+  const real = [...own, 'cover', ...Array.from({ length: from - 1 }, (_, k) => k + 1)].filter(has);
+  const cells = p.order && real.length <= 20 ? p.order : real.length > 20 ? own : real.length >= 10 ? Array.from({ length: 20 }, (_, c) => real[c < real.length ? c : (c - real.length + 2) % real.length]) : own;
+  const gallery = `<section class="wrap gallery">${sectionHead(p.galleryTitle, '')}<div class="gal">${cells.map((k) => `<figure class="reveal"${p.pos?.[k] ? ` style="--pos:${p.pos[k]}"` : ''}>${stamp(root, at(k), `${p.name} / ${k === 'cover' ? 'Cover' : pad(k)}`, p.galAr || ar, 'mini')}</figure>`).join('')}</div></section>`;
   const refl = p.reflections ? `<section class="wrap refl reveal">${sectionHead('What I took from it', '')}<div class="three">${p.reflections.map((r, k) => `<div><span class="num">${pad(k + 1)}</span><h3 class="serif">${esc(r[0])}</h3><p>${esc(r[1])}</p></div>`).join('')}</div></section>` : '';
   const team = p.team ? `<section class="wrap team reveal">${sectionHead('The team', `(${pad(p.team.length)})`)}<ul>${p.team.map(([n, r]) => `<li><span class="serif">${esc(n)}</span><span class="eyebrow">${esc(r)}</span></li>`).join('')}</ul></section>` : '';
   const band = `<section class="wrap reveal"><div class="band"><div><p class="eyebrow">Full project</p><p class="serif">${esc(p.urlLabel)}</p></div><a class="btn btn-lemon" href="${p.url}" target="_blank" rel="noopener">Open on Behance ${I.ext}</a></div></section>`;
