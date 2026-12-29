@@ -34,6 +34,12 @@ export const site = {
     ['100-days-of-illustration/09', '100 Days / Day 9'],
     ['100-days-of-illustration/10', '100 Days / Day 10'],
   ],
+  // Stand-in pictures for Work-page cards whose own images/<slug>/cover.* does not exist yet. A real cover replaces its stand-in automatically.
+  standIns: {
+    'naija-nostalgia': '08', 'sound-of-afrika': '05', 'when-the-ancestors-walk': '09', 'koma-wa-ooo': '07',
+    'the-platter': '10', 'pako': '02', 'eden': '04', 'fresh-cookie-lab-packaging': '12',
+    'fresh-cookie-lab-ads': '03', 'gurly': '01', 'exploring-neobrutalism': '11',
+  },
   strengths: ['Vector illustration', 'Brand identity & systems', 'Social & campaign assets', 'Short-form video & motion'],
   marquee: ['Retro posters', 'Vector illustration', 'Brand identity', 'Social campaigns', 'Packaging', 'Product design'],
   deck: [

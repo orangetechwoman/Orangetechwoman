@@ -47,16 +47,15 @@
   } else rev.forEach(function (el) { el.classList.add('in'); });
 
 
-  // hero: a 3D slab that spins by itself; drag to spin it yourself. Each side shows a different illustration and the hidden side swaps to the next one
-  (function () {
-    var root = d.querySelector('.hero-stack');
-    if (!root) return;
+  // 3D slabs (Home hero + Work cards): spin by themselves, drag to spin. With data-items (hero) the hidden side swaps to the next illustration
+  d.querySelectorAll('.dk-root').forEach(function (root, idx) {
     var stage = root.querySelector('.dk-stage'), slab = root.querySelector('.dk-slab');
     var faces = [root.querySelector('.dk-front'), root.querySelector('.dk-back')];
-    var items = []; try { items = JSON.parse(root.getAttribute('data-items')); } catch (_) {}
-    var N = items.length; if (!N) return;
+    var items = []; try { items = JSON.parse(root.getAttribute('data-items')) || []; } catch (_) {}
+    var N = items.length, isLink = root.tagName === 'A', dist = 0;
     var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var ry = -55, rx = -3, trx = -3, vel = 0, last = 0, raf = 0, drag = false, lx = 0, lt = 0, vis = 0, fi = [0, 1 % N], onscreen = true;
+    var ry = N ? -55 : -40 - (idx % 4) * 38, rx = -3, trx = -3, vel = 0, last = 0, raf = 0, drag = false, lx = 0, lt = 0, vis = 0, fi = [0, 1], onscreen = !('IntersectionObserver' in window);
+    if (!N && still) ry = -22;
     var D = Math.PI / 180;
     var pad = function (n) { return (n < 10 ? '0' : '') + n; };
     var n180 = function (a) { return ((a + 180) % 360 + 360) % 360 - 180; };
@@ -69,7 +68,7 @@
     var render = function () {
       slab.style.transform = 'rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg)';
       var th = n180(ry), front = Math.abs(th) < 90;
-      if (front !== (vis === 0)) { vis = front ? 0 : 1; var hid = vis ^ 1; fi[hid] = (fi[vis] + 1) % N; paint(hid); }
+      if (N && front !== (vis === 0)) { vis = front ? 0 : 1; var hid = vis ^ 1; fi[hid] = (fi[vis] + 1) % N; paint(hid); }
       slab.style.setProperty('--e', Math.abs(Math.sin(th * D)).toFixed(3));
       slab.style.setProperty('--shf', (50 + th * .5).toFixed(1) + '%');
       slab.style.setProperty('--shb', (50 + n180(ry - 180) * .5).toFixed(1) + '%');
@@ -86,16 +85,17 @@
       raf = onscreen && !d.hidden ? requestAnimationFrame(frame) : 0;
     };
     var start = function () { if (!raf && onscreen && !d.hidden) { last = performance.now(); raf = requestAnimationFrame(frame); } };
-    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { onscreen = es[0].isIntersecting; if (onscreen) start(); }, { threshold: .05 }).observe(stage);
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { onscreen = es[es.length - 1].isIntersecting; if (onscreen) start(); }, { threshold: .05 }).observe(stage);
     d.addEventListener('visibilitychange', start);
     stage.addEventListener('pointerdown', function (e) {
       if (e.button > 0) return;
-      drag = true; lx = e.clientX; lt = performance.now(); vel = 0;
+      drag = true; dist = 0; lx = e.clientX; lt = performance.now(); vel = 0;
       try { stage.setPointerCapture(e.pointerId); } catch (_) {}
     });
     stage.addEventListener('pointermove', function (e) {
       if (drag) {
         var now = performance.now(), dx = e.clientX - lx;
+        dist += Math.abs(dx);
         ry += dx * .55; vel = dx * .55 / Math.max(.008, (now - lt) / 1000) * .5; lx = e.clientX; lt = now;
         if (still) render();
       } else if (e.pointerType === 'mouse') {
@@ -110,9 +110,14 @@
       if (e.key === 'ArrowRight') { e.preventDefault(); vel += 260; if (still) { ry += 30; render(); } else start(); }
       else if (e.key === 'ArrowLeft') { e.preventDefault(); vel -= 260; if (still) { ry -= 30; render(); } else start(); }
     });
+    // on Work cards a tap opens the case study, a drag only spins
+    if (isLink) {
+      root.addEventListener('click', function (e) { if (dist > 8) e.preventDefault(); dist = 0; });
+      root.addEventListener('dragstart', function (e) { e.preventDefault(); });
+    }
     render();
     if (!still) start();
-  })();
+  });
 
   // work filters
   var grid = d.getElementById('grid');

@@ -274,6 +274,17 @@ h1, h2, h3, p, blockquote, figure { margin: 0; }
 .card { display: grid; gap: 26px; }
 .card.off { margin-top: 90px; }
 .card[hidden] { display: none; }
+.card-media { display: block; width: min(100%, 400px); margin-bottom: 22px; }
+.card-media .dk-stage { cursor: pointer; }
+.card-media .dk-stage:active { cursor: grabbing; }
+/* back of each Work slab: a plain branded plate */
+.dk-plate { flex: 1; position: relative; overflow: hidden; border-radius: .3cqw; background: var(--burg); color: var(--sand); display: flex; flex-direction: column; justify-content: space-between; padding: 6cqw; }
+.dk-plate i { position: absolute; width: 74cqw; height: 74cqw; border-radius: 50%; right: -20cqw; bottom: 14cqw; background: var(--red); }
+.dk-plate b { position: relative; font-size: 34cqw; line-height: .8; }
+.dk-plate span { position: relative; font-size: 8.4cqw; line-height: 1; }
+.card:nth-child(4n+2) .dk-plate { background: var(--red); color: var(--burg); } .card:nth-child(4n+2) .dk-plate i { background: var(--lemon); }
+.card:nth-child(4n+3) .dk-plate { background: var(--lemon); color: var(--burg); } .card:nth-child(4n+3) .dk-plate i { background: var(--red); }
+.card:nth-child(4n) .dk-plate { background: var(--sand); color: var(--burg); } .card:nth-child(4n) .dk-plate i { background: var(--lemon); }
 .card-text { display: grid; grid-template-columns: auto 1fr; gap: 22px; align-items: start; }
 .card-text > div { display: grid; gap: 12px; justify-items: start; }
 .card-text h2 { font-size: clamp(1.6rem, 3vw, 2.8rem); }
@@ -351,6 +362,7 @@ h1, h2, h3, p, blockquote, figure { margin: 0; }
   .site-header .bar { gap: 16px; }
   .grid { grid-template-columns: 1fr; row-gap: 56px; }
   .card.off { margin-top: 0; }
+  .card-media { width: min(100%, 300px); margin-inline: auto; }
   .deck { height: auto; display: grid; gap: 0; }
   .deck-sec .deck { height: 590px; }
   .dcard { width: min(300px, 80vw); height: 350px; border-radius: 32px; padding: 22px; }

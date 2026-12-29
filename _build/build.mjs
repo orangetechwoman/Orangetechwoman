@@ -104,7 +104,7 @@ function home() {
 <div class="hero-intro"><p><span class="hero-hi">I’m Adedoyin,</span> a vector illustrator and designer, retro sucker in love with colors. People call me Orange.</p>
 <div class="row"><a class="btn btn-lemon" href="work.html">View my stuff ${I.arrow}</a><a class="btn btn-sand" href="${site.cv}">My CV ${I.dl}</a></div></div>
 </div>
-<div class="hero-poster hero-stack" data-items='${JSON.stringify(site.heroStack.map(([p, l]) => ({ s: root + 'images/' + p + '.jpg', l })))}' role="img" aria-label="A 3D collectible case slowly spinning to show illustrations from 100 Days of Illustration">
+<div class="hero-poster hero-stack dk-root" data-items='${JSON.stringify(site.heroStack.map(([p, l]) => ({ s: root + 'images/' + p + '.jpg', l })))}' role="img" aria-label="A 3D collectible case slowly spinning to show illustrations from 100 Days of Illustration">
 <div class="dk-wrap"><div class="dk-floor"></div><div class="dk-stage" tabindex="0"><div class="dk-slab"><div class="dk-face dk-front"><div class="dk-label"><span class="dk-brand"><i></i>theorange<br>techwoman</span><span class="dk-t">${esc(site.heroStack[0][1])}</span><span class="dk-n">01</span></div><div class="dk-card"><div class="slot"><img class="loaded" src="${root}images/${site.heroStack[0][0]}.jpg" alt="${esc(site.heroStack[0][1])}" decoding="async"></div></div><span class="dk-sheen"></span></div><div class="dk-face dk-back"><div class="dk-label"><span class="dk-brand"><i></i>theorange<br>techwoman</span><span class="dk-t">${esc(site.heroStack[1][1])}</span><span class="dk-n">02</span></div><div class="dk-card"><div class="slot"><img class="loaded" src="${root}images/${site.heroStack[1][0]}.jpg" alt="${esc(site.heroStack[1][1])}" decoding="async"></div></div><span class="dk-sheen"></span></div><i class="dk-side dk-sl"></i><i class="dk-side dk-sr"></i><i class="dk-side dk-st"></i><i class="dk-side dk-sb"></i></div></div></div>
 <p class="dk-hint">Drag to spin</p>
 </div>
@@ -139,8 +139,14 @@ ${featured.map(row).join('')}
 // ---------- Work index ----------
 function work() {
   const root = '';
+  const label = (p) => `<div class="dk-label"><span class="dk-brand"><i></i>theorange<br>techwoman</span><span class="dk-t">${esc(p.name)}</span><span class="dk-n">${p.n}</span></div>`;
+  const workSlab = (p) => {
+    const own = `images/${p.slug}/cover`, alt = site.standIns[p.slug];
+    const src = alt ? `images/100-days-of-illustration/${alt}.jpg` : `${own}.jpg`;
+    return `<div class="dk-wrap"><div class="dk-floor"></div><div class="dk-stage"><div class="dk-slab"><div class="dk-face dk-front">${label(p)}<div class="dk-card"><div class="slot"><img class="loaded" src="${src}"${alt ? ` data-img="${own}"` : ''} alt="" decoding="async" loading="lazy" draggable="false"></div></div><span class="dk-sheen"></span></div><div class="dk-face dk-back">${label(p)}<div class="dk-card"><div class="dk-plate"><i></i><b class="serif">${p.n}</b><span class="display">${esc(p.name)}</span></div></div><span class="dk-sheen"></span></div><i class="dk-side dk-sl"></i><i class="dk-side dk-sr"></i><i class="dk-side dk-st"></i><i class="dk-side dk-sb"></i></div></div></div>`;
+  };
   const card = (p) => `<article class="card reveal" data-filters="${esc(p.filters.join('|'))}">
-<a class="card-media" href="work/${p.slug}.html" aria-label="${esc(p.name)}">${stamp(root, `${p.slug}/cover`, `${p.name} / Cover`, '3/4')}</a>
+<a class="card-media dk-root" href="work/${p.slug}.html" draggable="false" aria-label="${esc(p.name)}, view case study">${workSlab(p)}</a>
 <div class="card-text"><span class="num">${p.n}</span><div><h2 class="display">${esc(p.name)}</h2><p class="eyebrow">${esc(p.type)}</p><p>${esc(p.blurb)}</p>${tags(p.tags)}<a class="link" href="work/${p.slug}.html">View case study ${ARROW}</a></div></div></article>`;
   return head({ title: `Work — ${site.name}`, desc: 'All work: retro posters, editorial series, brand identity, packaging and product design by Adedoyin Akinsanya.', root, page: 'work' }) + nav(root, 'work') + `
 <main id="main">
