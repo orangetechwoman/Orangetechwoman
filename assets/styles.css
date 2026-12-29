@@ -433,6 +433,10 @@ h1, h2, h3, p, blockquote, figure { margin: 0; }
   /* hero text centred on tablet and mobile */
   .hero-grid { text-align: center; justify-items: center; }
   .hero-title .fact { text-align: center; }
+  .case-hero .hero-grid { text-align: left; justify-items: start; }
+  .case-hero .hero-grid .row { justify-content: flex-start; }
+  .hero-grid > .stamp { width: min(100%, 400px); }
+  .hero-grid > .stamp.narrow { width: min(70%, 260px); }
   .deck-sec { text-align: center; }
   .hero-intro { margin-inline: auto; justify-items: center; }
   .hero-grid .row { justify-content: center; }

@@ -225,7 +225,7 @@ function contactPage() {
 function caseStudy(p, i) {
   const root = '../';
   const next = projects[(i + 1) % projects.length];
-  const ar = p.shape === 'phone' ? '9/19' : '3/4';
+  const ar = p.ar || (p.shape === 'phone' ? '9/19' : '3/4');
   const accentAt = p.title.indexOf(p.accent);
   const title = accentAt >= 0 ? `${esc(p.title.slice(0, accentAt))}<em>${esc(p.accent)}</em>${esc(p.title.slice(accentAt + p.accent.length))}` : esc(p.title);
   const g = (k) => `${p.slug}/${pad(k)}`;

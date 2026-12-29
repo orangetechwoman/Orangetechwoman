@@ -96,7 +96,7 @@ export const projects = [
     intro: 'Recent ad designs and social media designs made for Fresh Cookie Lab.',
     meta: [['My role', 'Graphic designer'], ['Fields', 'Graphic design, advertising, poster design'], ['Tools', 'Photoshop, Figma'], ['Published', 'June 2026']],
     note: 'Below are recent ad designs and social media designs I worked on for Fresh Cookie Lab.',
-    galleryTitle: 'The work', gallery: 9, shape: 'port',
+    galleryTitle: 'The work', gallery: 14, shape: 'port', ar: '4/5',
     url: 'https://www.behance.net/gallery/251012787/Fresh-Cookie-lab-Ads-and-social-media-designs',
   },
   {
