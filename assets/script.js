@@ -77,7 +77,7 @@
     var frame = function (t) {
       var dt = Math.min(.05, (t - last) / 1000 || .016); last = t;
       if (!drag) {
-        var sp = still ? 0 : 52 * (.45 + .55 * Math.abs(Math.sin(ry * D)));
+        var sp = still ? 0 : 85 * (.45 + .55 * Math.abs(Math.sin(ry * D)));
         ry += (sp + vel) * dt; vel *= Math.exp(-2.4 * dt);
         if (ry > 720 || ry < -720) ry %= 360;
       }
