@@ -96,13 +96,23 @@ const sectionHead = (title, count, tag = 'h2') => `<div class="sec-head"><${tag}
 // talking drum: drawn by assets/drum.js (source: _build/drum.src.mjs); drum.png shows until it loads or where WebGL is missing
 const workDrum = () => `<div class="dk-wrap drum-wrap"><div class="dk-floor"></div><div class="dk-stage"><div class="dk-slab"></div><div class="drum-host"><img src="assets/drum.png" alt="" draggable="false" decoding="async"></div></div></div>`;
 
+// covers used on Home and Work
+  const label = (p) => `<div class="dk-label"><span class="dk-brand"><i></i>theorange<br>techwoman</span><span class="dk-t">${esc(p.name)}</span><span class="dk-n">${p.n}</span></div>`;
+  const workFeed = (p) => {
+    const tiles = Array.from({ length: p.feed[1] }, (_, i) => `<img src="assets/${p.feed[0]}/${pad(i + 1)}.jpg" alt="" width="480" height="600" loading="lazy" decoding="async" draggable="false">`).join('');
+    return `<a class="card-media feed" href="work/${p.slug}.html" draggable="false" aria-label="${esc(p.name)}, view case study"><div class="dk-wrap"><div class="dk-floor"></div><div class="dk-stage"><div class="dk-slab"><div class="dk-face dk-front">${label(p)}<div class="dk-card"><div class="slot"><div class="feed-track"><div class="feed-set">${tiles}</div><div class="feed-set">${tiles}</div></div></div></div><span class="dk-sheen"></span></div><i class="dk-side dk-sl"></i><i class="dk-side dk-sr"></i><i class="dk-side dk-st"></i><i class="dk-side dk-sb"></i></div></div></div></a>`;
+  };
+  const workBox = (p) => `<a class="box3d" href="work/${p.slug}.html" draggable="false" aria-label="${esc(p.name)}, view case study"><span class="dk-floor"></span><span class="box-host"></span></a>`;
+  const workWood = (p) => `<a class="wood" href="work/${p.slug}.html" draggable="false" aria-label="${esc(p.name)}, view case study"><span class="wood-host"></span></a>`;
+  const workTv = (p) => `<a class="tv" data-tv="${esc(JSON.stringify(p.tv))}" href="work/${p.slug}.html" draggable="false" aria-label="${esc(p.name)}, view case study"><span class="tv-glow"></span><span class="tv-floor"></span><img class="tv-set" src="assets/tv.webp" alt="" width="1100" height="1418" decoding="async" draggable="false"><span class="tv-light"></span><span class="tv-screen"></span></a>`;
+
 // ---------- Home ----------
 function home() {
   const root = '';
   const featured = site.homeFeatured.map((x) => bySlug[x]);
   const row = (p, i) => `<article class="proj-row reveal${i % 2 ? ' flip' : ''}">
 <div class="proj-text"><h3 class="display">${esc(p.name)}</h3><p class="eyebrow">${esc(p.type)}</p><p>${esc(p.blurb)}</p>${tags(p.tags, p)}<a class="link" href="work/${p.slug}.html">View case study ${ARROW}</a></div>
-${p.drum ? `<a class="proj-drum dk-root" data-ry="-32" href="work/${p.slug}.html" draggable="false" aria-label="${esc(p.name)}, view case study">${workDrum()}</a>` : `<a class="proj-media" href="work/${p.slug}.html" aria-label="${esc(p.name)}">${stamp(root, `${p.slug}/cover`, `${p.name} / Cover`, p.ars?.cover || '3/4', 'main')}${stamp(root, `${p.slug}/02`, `${p.name} / 02`, '3/4', 'alt')}</a>`}
+${p.drum ? `<a class="proj-drum dk-root" data-ry="-32" href="work/${p.slug}.html" draggable="false" aria-label="${esc(p.name)}, view case study">${workDrum()}</a>` : p.tv ? `<div class="proj-cover">${workTv(p)}</div>` : p.feed ? `<div class="proj-cover">${workFeed(p)}</div>` : `<a class="proj-media" href="work/${p.slug}.html" aria-label="${esc(p.name)}">${stamp(root, `${p.slug}/cover`, `${p.name} / Cover`, p.ars?.cover || '3/4', 'main')}${stamp(root, `${p.slug}/02`, `${p.name} / 02`, '3/4', 'alt')}</a>`}
 </article>`;
   return head({ title: `${site.name} — Visual designer & vector illustrator`, desc: 'Portfolio of Adedoyin Akinsanya (Orange): retro posters, vector illustration, brand identity, packaging and product design from Nigeria.', root, page: 'home' }) + nav(root, 'home') + `
 <main id="main">
@@ -148,7 +158,6 @@ ${featured.map(row).join('')}
 // ---------- Work index ----------
 function work() {
   const root = '';
-  const label = (p) => `<div class="dk-label"><span class="dk-brand"><i></i>theorange<br>techwoman</span><span class="dk-t">${esc(p.name)}</span><span class="dk-n">${p.n}</span></div>`;
   const workSlab = (p) => {
     const own = `images/${p.slug}/cover`, alt = site.standIns[p.slug];
     const src = alt ? `images/100-days-of-illustration/${alt}.jpg` : `${own}.jpg`;
@@ -156,13 +165,6 @@ function work() {
   };
   const SPK = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5Z"/><path class="on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="offx" d="m16 9.5 5 5m0-5-5 5"/></svg>';
   // same plate as the others, held at one angle, with a social feed scrolling inside; the set is printed twice so the loop has no seam
-  const workFeed = (p) => {
-    const tiles = Array.from({ length: p.feed[1] }, (_, i) => `<img src="assets/${p.feed[0]}/${pad(i + 1)}.jpg" alt="" width="480" height="600" loading="lazy" decoding="async" draggable="false">`).join('');
-    return `<a class="card-media feed" href="work/${p.slug}.html" draggable="false" aria-label="${esc(p.name)}, view case study"><div class="dk-wrap"><div class="dk-floor"></div><div class="dk-stage"><div class="dk-slab"><div class="dk-face dk-front">${label(p)}<div class="dk-card"><div class="slot"><div class="feed-track"><div class="feed-set">${tiles}</div><div class="feed-set">${tiles}</div></div></div></div><span class="dk-sheen"></span></div><i class="dk-side dk-sl"></i><i class="dk-side dk-sr"></i><i class="dk-side dk-st"></i><i class="dk-side dk-sb"></i></div></div></div></a>`;
-  };
-  const workBox = (p) => `<a class="box3d" href="work/${p.slug}.html" draggable="false" aria-label="${esc(p.name)}, view case study"><span class="dk-floor"></span><span class="box-host"></span></a>`;
-  const workWood = (p) => `<a class="wood" href="work/${p.slug}.html" draggable="false" aria-label="${esc(p.name)}, view case study"><span class="wood-host"></span></a>`;
-  const workTv = (p) => `<a class="tv" data-tv="${esc(JSON.stringify(p.tv))}" href="work/${p.slug}.html" draggable="false" aria-label="${esc(p.name)}, view case study"><span class="tv-glow"></span><span class="tv-floor"></span><img class="tv-set" src="assets/tv.webp" alt="" width="1100" height="1418" decoding="async" draggable="false"><span class="tv-light"></span><span class="tv-screen"></span></a>`;
   const workBoard = (p) => `<a class="board" data-shows="${p.billboard}" href="work/${p.slug}.html" draggable="false" aria-label="${esc(p.name)}, view case study"><span class="board-glow"></span><img src="assets/billboard.webp" alt="" width="1377" height="1134" decoding="async" draggable="false"></a>`;
   const workBus = (p) => `<div class="bus"><a class="bus-scene" href="work/${p.slug}.html" draggable="false" aria-label="${esc(p.name)}, view case study"><span class="bus-voom" aria-hidden="true">${[...'KOMA WA OOO'].map((c, i) => `<i style="--i:${i}">${c === ' ' ? '&nbsp;' : c}</i>`).join('')}</span><span class="bus-road"></span><span class="bus-run">${busSvg}<span class="bus-smoke"><i></i><i></i><i></i></span><span class="bus-lines"><i></i><i></i><i></i></span></span></a><button class="bus-sound" type="button" aria-pressed="false" aria-label="Bus sound">${SPK}<span>Sound off</span></button></div>`;
   // a real 3D DVD: shiny side, printed side, and a rim built from strips so it has true thickness
