@@ -290,8 +290,8 @@ h1, h2, h3, p, blockquote, figure { margin: 0; }
 
 .work-wrap { overflow-x: clip; }
 /* Fresh Cookie Lab: 3D box that opens (assets/box.js) */
-.box3d { position: relative; display: block; width: 100%; aspect-ratio: 100 / 84; margin-bottom: 4px; container-type: inline-size; }
-.box-host { position: absolute; inset: 0; pointer-events: none; }
+.box3d { position: relative; display: block; width: 100%; aspect-ratio: 100 / 90; margin-bottom: 4px; container-type: inline-size; }
+.box-host { position: absolute; inset: -5% -7%; pointer-events: none; }
 .box-host canvas { display: block; width: 100% !important; height: 100% !important; }
 .box3d .dk-floor { bottom: 3cqw; }
 .box3d + .card-text { position: relative; z-index: 1; }
