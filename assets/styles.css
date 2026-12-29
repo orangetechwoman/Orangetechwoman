@@ -105,7 +105,7 @@ h1, h2, h3, p, blockquote, figure { margin: 0; }
 .hero-title .fact.on { opacity: 1; transform: none; filter: none; visibility: visible; transition-delay: 0s; }
 .hero-title .fact.out { transform: translateY(-.18em); }
 .hero { padding-block: 56px 80px; }
-.hero-title, .hero-hi, .hero-intro p, .logo, .menu a:not(.btn):not([aria-current='page']) { color: var(--hi); }
+.case-hero h1, h1.serif:not(.acc), h2.serif:not(.acc), h3.serif:not(.acc), .hero-title, .hero-hi, .hero-intro p, .logo, .menu a:not(.btn):not([aria-current='page']) { color: var(--hi); }
 .hero-top { display: flex; justify-content: space-between; gap: 16px; padding-block: 16px 36px; flex-wrap: wrap; }
 .hero-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, .8fr); gap: 56px; align-items: center; }
 .hero-title { font-size: clamp(2.7rem, 6vw, 5.7rem); line-height: 1; }
