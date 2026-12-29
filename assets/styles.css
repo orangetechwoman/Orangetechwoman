@@ -287,7 +287,7 @@ h1, h2, h3, p, blockquote, figure { margin: 0; }
 .card:nth-child(4n) .dk-plate { background: var(--sand); color: var(--burg); } .card:nth-child(4n) .dk-plate i { background: var(--lemon); }
 
 .work-wrap { overflow-x: clip; }
-/* The Platter: illustrated TV with a live CRT screen (assets/tv.js). --tv = current picture colour, --lit = its brightness */
+/* 100 Days + The Platter: illustrated TV with a live CRT screen (assets/tv.js). --tv = current picture colour, --lit = its brightness */
 .tv { --tv: #2a1015; --lit: 0; position: relative; display: block; width: min(100%, 470px); aspect-ratio: 0.774; margin-bottom: 22px; isolation: isolate; }
 .tv > * { position: absolute; display: block; pointer-events: none; }
 .tv-set { inset: 0; width: 100%; height: 100%; z-index: 1; }

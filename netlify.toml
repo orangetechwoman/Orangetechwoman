@@ -19,3 +19,21 @@
   from = "/work/when-the-ancestors-walk.html"
   to = "/work/afrika.html"
   status = 301
+
+# Projects taken down
+[[redirects]]
+  from = "/work/gurly"
+  to = "/work.html"
+  status = 301
+[[redirects]]
+  from = "/work/gurly.html"
+  to = "/work.html"
+  status = 301
+[[redirects]]
+  from = "/work/exploring-neobrutalism"
+  to = "/work.html"
+  status = 301
+[[redirects]]
+  from = "/work/exploring-neobrutalism.html"
+  to = "/work.html"
+  status = 301

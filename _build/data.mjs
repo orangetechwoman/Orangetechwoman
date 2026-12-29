@@ -37,7 +37,7 @@ export const site = {
   // Stand-in pictures for Work-page cards whose own images/<slug>/cover.* does not exist yet. A real cover replaces its stand-in automatically.
   standIns: {
     'pako': '02', 'eden': '04', 'fresh-cookie-lab-packaging': '12',
-    'fresh-cookie-lab-ads': '03', 'gurly': '01', 'exploring-neobrutalism': '11',
+    'fresh-cookie-lab-ads': '03', 
   },
   strengths: ['Vector illustration', 'Brand identity & systems', 'Social & campaign assets', 'Short-form video & motion'],
   marquee: ['Retro posters', 'Vector illustration', 'Brand identity', 'Social campaigns', 'Packaging', 'Product design'],
@@ -57,7 +57,21 @@ const profile = site.behance;
 
 export const projects = [
   {
-    slug: '100-days-of-illustration', n: '01', name: '100 Days of Illustration', type: 'Self-initiated challenge',
+    slug: '100-days-of-illustration', tv: { dir: 'days', shows: [
+      ['cover', [50, 40, 92], [50, 58, 92]],
+      ['07', [50, 36, 88], [50, 60, 88]],
+      ['01', [52, 36, 90], [55, 56, 90]],
+      ['03', [49, 38, 88], [50, 66, 88]],
+      ['12', [50, 28, 90], [50, 64, 90]],
+      ['05', [50, 42, 92], [50, 58, 92]],
+      ['02', [55, 30, 90], [46, 62, 90]],
+      ['10', [50, 40, 92], [50, 66, 92]],
+      ['04', [50, 38, 92], [50, 60, 92]],
+      ['09', [50, 42, 92], [50, 58, 92]],
+      ['06', [50, 36, 92], [50, 60, 92]],
+      ['08', [56, 40, 88], [58, 62, 88]],
+      ['11', [50, 36, 90], [50, 68, 90]],
+    ] } /* Work page TV. Each show: [image in assets/<dir>/, start view, end view]; view = [centre x %, centre y %, width %] */, n: '01', name: '100 Days of Illustration', type: 'Self-initiated challenge',
     filters: ['Illustration', 'Posters'], tags: ['Illustration', 'Challenge'],
     blurb: 'One hundred days of learning vector illustration in Figma, from shaky first shapes to finished posters.',
     title: '100 DAYS OF ILLUSTRATION.', accent: '100 DAYS',
@@ -134,7 +148,13 @@ export const projects = [
     url: 'https://www.behance.net/gallery/249435861/Koma-Branding',
   },
   {
-    slug: 'the-platter', tv: true /* Work page shows the TV playing the designs in assets/platter/ */, n: '05', name: 'The Platter', type: 'December sales',
+    slug: 'the-platter', tv: { dir: 'platter', shows: [
+      ['1', [40, 29, 74], [51, 73, 80]],
+      ['2', [44, 30, 82], [53, 59, 82]],
+      ['3', [37, 32, 72], [47, 78, 84]],
+      ['4', [50, 32, 80], [50, 74, 88]],
+      ['5', [50, 27, 74], [50, 55, 76]],
+    ] } /* Work page TV. Each show: [image in assets/<dir>/, start view, end view]; view = [centre x %, centre y %, width %] */, n: '05', name: 'The Platter', type: 'December sales',
     filters: ['Posters'], tags: ['Promotional', 'Poster'],
     blurb: 'December sales posters for a bistro and grills: red, loud and impossible to scroll past.',
     title: 'DECEMBER, SERVED HOT.', accent: 'SERVED HOT.',
@@ -213,37 +233,6 @@ export const projects = [
     note: 'Below are recent ad designs and social media designs I worked on for Fresh Cookie Lab.',
     galleryTitle: 'The work', gallery: 9, shape: 'port',
     url: 'https://www.behance.net/gallery/251012787/Fresh-Cookie-lab-Ads-and-social-media-designs',
-  },
-  {
-    slug: 'gurly', n: '10', name: 'Gurly', type: 'Brand & app design',
-    filters: ['Branding', 'UI & Web'], tags: ['Branding', 'UI & Web'],
-    blurb: 'A soft-tech brand that kills the clinical period tracker.',
-    title: 'GURLY, NOT A CLINICAL TRACKER.', accent: 'NOT A CLINICAL TRACKER.',
-    intro: 'A soft-tech brand and app for the modern girl who wants her health data to look as curated as her Pinterest board.',
-    meta: [['My role', 'Designer & illustrator'], ['Fields', 'Branding, UI, illustration'], ['Tools', 'Figma, Photoshop, Illustrator, After Effects'], ['Published', 'January 2026']],
-    brief: ['The brief', 'Kill the clinical period tracker. Make cycle tracking feel like a ritual instead of a medical form.'],
-    answer: ['My answer', 'A soft-tech brand with an adaptive UI, nostalgic desktop-style windows, character-led illustration and editorial copy with no medical jargon.'],
-    quote: 'Health data as curated as a Pinterest board.',
-    decisions: [
-      ['Adaptive UI', 'The app’s mood, colours and illustrations shift to match your hormonal phase.'],
-      ['The window concept', 'Nostalgic, desktop-inspired modules that pop with personality.'],
-      ['Character-led, editorial copy', 'Illustrations mirror exactly how you feel, from “Main Character” energy to “Inner Winter” rest. The copy is supportive and conversational, with no medical jargon.'],
-    ],
-    galleryTitle: 'All screens', gallery: 8, shape: 'phone',
-    url: 'https://www.behance.net/gallery/243151157/Gurly-Redefining-the-ritual-of-cycle-tracking',
-  },
-  {
-    slug: 'exploring-neobrutalism', n: '11', name: 'Exploring Neobrutalism', type: 'Design exploration',
-    filters: ['UI & Web'], tags: ['UI & Web', 'Art direction'],
-    blurb: 'Thick strokes, hard shadows and oversized type, explored in Figma.',
-    title: 'EXPLORING NEOBRUTALISM.', accent: 'NEOBRUTALISM.',
-    intro: 'A bold, expressive digital design style explored through strong typography, raw layouts, vibrant colours and unapologetic structure.',
-    meta: [['My role', 'Designer'], ['Fields', 'Graphic design, art direction, 3D art'], ['Tools', 'Figma'], ['Published', 'February 2026']],
-    brief: ['What is neobrutalism?', 'Neobrutalism embraces raw composition, visible grids, thick strokes, high contrast and playful yet rigid typography.'],
-    principles: ['Thick black strokes', 'High contrast colour combinations', 'Oversized typography', 'Structured but chaotic layout', 'Hard drop shadows'],
-    quote: 'Structured but chaotic.',
-    galleryTitle: 'The work', gallery: 6, shape: 'port',
-    url: 'https://www.behance.net/gallery/244044621/Exploring-Neobrutalism-in-Digital-Design',
   },
 ];
 

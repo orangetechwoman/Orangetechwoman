@@ -14,5 +14,3 @@ Each project folder needs `cover` plus the numbered gallery images. Images `01` 
 - **EDEN**: `images/eden/` → `cover`, `01` to `09`
 - **Fresh Cookie Lab Packaging**: `images/fresh-cookie-lab-packaging/` → `cover`, `01` to `06`
 - **Fresh Cookie Lab Ads**: `images/fresh-cookie-lab-ads/` → `cover`, `01` to `09`
-- **Gurly**: `images/gurly/` → `cover`, `01` to `08`
-- **Exploring Neobrutalism**: `images/exploring-neobrutalism/` → `cover`, `01` to `06`
