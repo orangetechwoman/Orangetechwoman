@@ -287,6 +287,10 @@ h1, h2, h3, p, blockquote, figure { margin: 0; }
 .card:nth-child(4n) .dk-plate { background: var(--sand); color: var(--burg); } .card:nth-child(4n) .dk-plate i { background: var(--lemon); }
 
 .work-wrap { overflow-x: clip; }
+/* Sound of Afrika: 3D talking drum (assets/drum.js) */
+.drum-host { position: absolute; left: -14%; right: -14%; top: -4%; bottom: -4%; pointer-events: none; }
+.drum-host canvas, .drum-host img { position: absolute; inset: 0; width: 100% !important; height: 100% !important; object-fit: contain; }
+.drum-host.ready img { display: none; }
 /* Naija Nostalgia: a spinning DVD in the page colours */
 .cd-tilt { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateZ(-24deg); }
 .dk-slab.cd { --R: 55cqw; --r: 8.5cqw; --t: 4.4cqw; width: calc(var(--R) * 2); height: calc(var(--R) * 2); left: calc(50cqw - var(--R)); top: calc(71cqw - var(--R)); --th: 0deg; }

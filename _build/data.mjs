@@ -36,7 +36,7 @@ export const site = {
   ],
   // Stand-in pictures for Work-page cards whose own images/<slug>/cover.* does not exist yet. A real cover replaces its stand-in automatically.
   standIns: {
-    'sound-of-afrika': '05', 'when-the-ancestors-walk': '09', 'koma-wa-ooo': '07',
+    'when-the-ancestors-walk': '09', 'koma-wa-ooo': '07',
     'the-platter': '10', 'pako': '02', 'eden': '04', 'fresh-cookie-lab-packaging': '12',
     'fresh-cookie-lab-ads': '03', 'gurly': '01', 'exploring-neobrutalism': '11',
   },
@@ -96,7 +96,7 @@ export const projects = [
     url: null,
   },
   {
-    slug: 'sound-of-afrika', n: '03', name: 'Sound of Afrika', type: 'Poster studies',
+    slug: 'sound-of-afrika', drum: true /* Work page shows the 3D talking drum */, n: '03', name: 'Sound of Afrika', type: 'Poster studies',
     filters: ['Posters', 'Illustration'], tags: ['Typography', 'Editorial'],
     blurb: 'Poster studies on West African drums, with oversized type and warm light on a black stage.',
     title: 'THE SOUND OF AFRIKA', accent: 'AFRIKA',

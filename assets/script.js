@@ -55,7 +55,8 @@
     var N = items.length, isLink = root.tagName === 'A', dist = 0;
     var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var ry = N ? -55 : -40 - (idx % 4) * 38, rx = -3, trx = -3, vel = 0, last = 0, raf = 0, drag = false, lx = 0, lt = 0, vis = 0, fi = [0, 1], onscreen = !('IntersectionObserver' in window);
-    if (!N && still) ry = -22;
+    if (!N) ry = still ? -22 : +(root.getAttribute('data-ry') || ry);
+    var drumHost = root.querySelector('.drum-host'), draw = null;
     var D = Math.PI / 180;
     var pad = function (n) { return (n < 10 ? '0' : '') + n; };
     var n180 = function (a) { return ((a + 180) % 360 + 360) % 360 - 180; };
@@ -69,6 +70,7 @@
       slab.style.transform = 'rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg)';
       var th = n180(ry), front = Math.abs(th) < 90;
       if (N && front !== (vis === 0)) { vis = front ? 0 : 1; var hid = vis ^ 1; fi[hid] = (fi[vis] + 1) % N; paint(hid); }
+      if (draw) { draw(ry, rx, still); return; }
       slab.style.setProperty('--th', th.toFixed(1) + 'deg');
       slab.style.setProperty('--e', Math.abs(Math.sin(th * D)).toFixed(3));
       slab.style.setProperty('--shf', (50 + th * .5).toFixed(1) + '%');
@@ -115,6 +117,16 @@
     if (isLink) {
       root.addEventListener('click', function (e) { if (dist > 8) e.preventDefault(); dist = 0; });
       root.addEventListener('dragstart', function (e) { e.preventDefault(); });
+    }
+    // the talking drum is a WebGL scene: load it only when its card is near the screen
+    if (drumHost) {
+      var load = function () {
+        import('./drum.js').then(function (m) {
+          draw = m.default(root, drumHost); drumHost.classList.add('ready'); render();
+          window.addEventListener('resize', render);
+        }).catch(function () {});
+      };
+      if ('IntersectionObserver' in window) { var near = new IntersectionObserver(function (es) { if (es[es.length - 1].isIntersecting) { near.disconnect(); load(); } }, { rootMargin: '600px' }); near.observe(root); } else load();
     }
     render();
     if (!still) start();
