@@ -10,6 +10,14 @@ const pad = (n) => String(n).padStart(2, '0');
 const slugs = projects.map((p) => p.slug);
 const bySlug = Object.fromEntries(projects.map((p) => [p.slug, p]));
 
+const ico = (d) => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const I = {
+  plane: ico('<path d="M21.5 3 2.8 10.4c-.8.3-.8 1.4 0 1.7l6.6 2.5 2.5 6.6c.3.8 1.4.8 1.7 0L21.5 3Z"/><path d="m9.4 14.6 5.2-5.2"/>'),
+  dl: ico('<path d="M12 3.5v11M7.5 10.5 12 15l4.5-4.5M4.5 19.5h15"/>'),
+  ext: ico('<path d="M7 17 17 7M8.5 7H17v8.5"/>'),
+  arrow: ico('<path d="M4.5 12h15M13.5 6l6 6-6 6"/>'),
+  user: ico('<circle cx="12" cy="8.2" r="3.6"/><path d="M4.8 20c.6-3.6 3.6-5.6 7.2-5.6s6.6 2 7.2 5.6"/>'),
+};
 const ARROW = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const SUN = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
 const FAV = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23F92424'/%3E%3C/svg%3E";
@@ -50,7 +58,7 @@ function nav(root, active) {
 ${logo(root)}
 <nav id="menu" class="menu" aria-label="Main">
 ${l('work.html', 'Work', 'work')}${l('about.html', 'About', 'about')}${l('contact.html', 'Contact', 'contact')}
-<a class="btn btn-lemon btn-sm" href="${root}${site.cv}">My CV</a>
+<a class="btn btn-lemon btn-sm" href="${root}${site.cv}">My CV ${I.dl}</a>
 </nav>
 <button class="icon-btn" id="theme" type="button" aria-label="Toggle light and dark theme">${SUN}</button>
 <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
@@ -60,7 +68,7 @@ ${l('work.html', 'Work', 'work')}${l('about.html', 'About', 'about')}${l('contac
 function cta(root) {
   return `<section class="cta reveal"><div class="wrap">
 <h2 class="display">Let’s make something loud.</h2>
-<div class="row"><a class="btn btn-dark" href="mailto:${site.email}">Say hello</a><a class="btn btn-outline-dark" href="${site.behance}" target="_blank" rel="noopener">${site.behance.replace('https://www.', '')}</a></div>
+<div class="row"><a class="btn btn-dark" href="mailto:${site.email}">Say hello ${I.plane}</a><a class="btn btn-outline-dark" href="${site.behance}" target="_blank" rel="noopener">${site.behance.replace('https://www.', '')} ${I.ext}</a></div>
 </div></section>`;
 }
 
@@ -94,7 +102,7 @@ function home() {
 <div>
 <h1 class="display hero-title" id="heroTitle">${site.heroFacts.map((lines, i) => `<span class="fact${i === 0 ? ' on' : ''}"${i === 0 ? '' : ' aria-hidden="true"'}>${lines.map((l) => `<span class="ln">${esc(l).replace(/\*(.+?)\*/, '<span class="squig">$1</span>')}</span>`).join('')}</span>`).join('')}</h1>
 <div class="hero-intro"><p><span class="serif hero-hi">I’m Adedoyin,</span> a very cool and collected global talent stuck in the streets of Sango Ota. A vector illustrator, retro sucker in love with colors. People call me Orange.</p>
-<div class="row"><a class="btn btn-lemon" href="work.html">View my stuff</a><a class="btn btn-sand" href="${site.cv}">My CV</a></div></div>
+<div class="row"><a class="btn btn-lemon" href="work.html">View my stuff ${I.arrow}</a><a class="btn btn-sand" href="${site.cv}">My CV ${I.dl}</a></div></div>
 </div>
 <div class="hero-poster hero-stack" aria-label="Selected illustrations">${site.heroStack.map(([path, label], i) => `<div class="scard" data-pos="${i}">${stamp(root, path, label, '3/4', '', label)}</div>`).join('')}<span class="sticker">Call me Orange</span></div>
 </div>
@@ -120,7 +128,7 @@ ${featured.map(row).join('')}
 <section class="teaser reveal"><div class="wrap">
 <div><p class="eyebrow">(About)</p><h2 class="serif big">Hi, I’m Adedoyin</h2><p class="serif sub">Visual designer, vector illustrator</p></div>
 <div><p>I always look to push visual boundaries, try stuff out, learn and build sharp brands. Retro posters, brand identity and campaign assets, drawn in vector with a love for local stories.</p>
-<div class="row"><a class="btn btn-outline" href="about.html">More about me</a><a class="btn btn-lemon" href="${site.cv}">My CV</a></div></div>
+<div class="row"><a class="btn btn-outline" href="about.html">More about me ${I.user}</a><a class="btn btn-lemon" href="${site.cv}">My CV ${I.dl}</a></div></div>
 </div></section>
 </main>` + cta(root) + foot(root);
 }
@@ -152,7 +160,7 @@ function aboutPage() {
 <div><p class="eyebrow">${about.kicker}</p><h1 class="serif big">${esc(about.heading)}</h1><p class="serif sub">${esc(about.sub)}</p></div>
 ${stamp(root, 'about/portrait', 'Portrait', '4/5', 'tilt', 'Portrait of Adedoyin')}
 </div></section>
-<section class="wrap about-body reveal"><div class="bio">${about.bio.map((p) => `<p>${esc(p)}</p>`).join('')}<p class="avail"><span class="dot"></span>${esc(about.availability)}</p><div class="row"><a class="btn btn-lemon" href="${site.cv}">My CV</a><a class="btn btn-outline" href="contact.html">Get in touch</a></div></div>
+<section class="wrap about-body reveal"><div class="bio">${about.bio.map((p) => `<p>${esc(p)}</p>`).join('')}<p class="avail"><span class="dot"></span>${esc(about.availability)}</p><div class="row"><a class="btn btn-lemon" href="${site.cv}">My CV ${I.dl}</a><a class="btn btn-outline" href="contact.html">Get in touch ${I.plane}</a></div></div>
 <div><h2 class="eyebrow">What I do</h2><ol class="strengths solo">${site.strengths.map((s, i) => `<li><span class="serif">${esc(s)}</span><span class="idx">${pad(i + 1)}</span></li>`).join('')}</ol>
 <h2 class="eyebrow" style="margin-top:48px">Toolbox</h2><ul class="tags big">${about.toolbox.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div></section>
 <section class="wrap reveal collabs">${sectionHead('Worked with', `(${pad(about.collabs.length)})`)}
@@ -173,7 +181,7 @@ function contactPage() {
 <label>Your name<input id="f-name" name="name" autocomplete="name" required></label>
 <label>Your email<input id="f-email" name="email" type="email" autocomplete="email" required></label>
 <label>What are we making?<textarea id="f-msg" name="msg" rows="6" required></textarea></label>
-<button class="btn btn-lemon" type="submit">Send email</button>
+<button class="btn btn-lemon" type="submit">Send email ${I.plane}</button>
 <p class="note" id="formNote" role="status"></p>
 </form>
 <aside><h2 class="eyebrow">Or find me here</h2>
@@ -202,13 +210,13 @@ function caseStudy(p, i) {
   const gallery = `<section class="wrap gallery">${sectionHead(p.galleryTitle, `(${pad(galleryItems.length)})`)}<div class="gal ${p.shape}">${galleryItems.map((k) => `<figure class="reveal">${stamp(root, g(k), `${p.name} / ${pad(k)}`, ar)}<figcaption class="eyebrow">Fig. ${pad(k)}</figcaption></figure>`).join('')}</div></section>`;
   const refl = p.reflections ? `<section class="wrap refl reveal">${sectionHead('What I took from it', '')}<div class="three">${p.reflections.map((r, k) => `<div><span class="num">${pad(k + 1)}</span><h3 class="serif">${esc(r[0])}</h3><p>${esc(r[1])}</p></div>`).join('')}</div></section>` : '';
   const team = p.team ? `<section class="wrap team reveal">${sectionHead('The team', `(${pad(p.team.length)})`)}<ul>${p.team.map(([n, r]) => `<li><span class="serif">${esc(n)}</span><span class="eyebrow">${esc(r)}</span></li>`).join('')}</ul></section>` : '';
-  const band = `<section class="wrap reveal"><div class="band"><div><p class="eyebrow">Full project</p><p class="serif">${esc(p.urlLabel)}</p></div><a class="btn btn-lemon" href="${p.url}" target="_blank" rel="noopener">Open on Behance ↗</a></div></section>`;
+  const band = `<section class="wrap reveal"><div class="band"><div><p class="eyebrow">Full project</p><p class="serif">${esc(p.urlLabel)}</p></div><a class="btn btn-lemon" href="${p.url}" target="_blank" rel="noopener">Open on Behance ${I.ext}</a></div></section>`;
   return head({ title: `${p.name} — ${site.name}`, desc: p.intro, root, page: 'case' }) + nav(root, 'work') + `
 <main id="main">
 <section class="page-head glow case-hero"><div class="wrap hero-grid">
 <div><a class="back" href="../work.html">← Back to work</a><p class="eyebrow acc">Case study ${p.n} / ${pad(projects.length)}</p>
 <h1 class="display case-title">${title}</h1><p class="lede">${esc(p.intro)}</p>
-<div class="row"><a class="btn btn-lemon" href="${p.url}" target="_blank" rel="noopener">View on Behance ↗</a></div></div>
+<div class="row"><a class="btn btn-lemon" href="${p.url}" target="_blank" rel="noopener">View on Behance ${I.ext}</a></div></div>
 ${stamp(root, `${p.slug}/cover`, `${p.name} / Cover`, p.shape === 'phone' ? '9/19' : '4/5', p.shape === 'phone' ? 'narrow' : '', `${p.name} cover`)}
 </div></section>
 <section class="wrap overview reveal">${sectionHead('Overview', '')}<div class="cards">${p.meta.map(([k, v]) => `<div class="mcard"><span class="eyebrow">${esc(k)}</span><b>${esc(v)}</b></div>`).join('')}</div></section>

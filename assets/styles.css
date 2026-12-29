@@ -41,17 +41,20 @@ h1, h2, h3, p, blockquote, figure { margin: 0; }
 .ico { width: 1em; height: 1em; vertical-align: -.12em; }
 
 /* buttons, chips, tags */
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: .5em; padding: 16px 28px; font: 700 1rem/1 var(--f-sans); border: 2px solid transparent; cursor: pointer; transition: transform .18s, filter .18s, background .18s; }
-.btn:hover { transform: translateY(-2px); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .65em; padding: 16px 30px; font: 600 1rem/1 var(--f-sans); border: 0; border-radius: 999px; cursor: pointer; color: var(--ink); box-shadow: 0 10px 26px -14px rgba(0,0,0,.55); transition: transform .2s, box-shadow .2s, filter .2s; }
+.btn .ico { width: 1.2em; height: 1.2em; flex: none; vertical-align: 0; transition: transform .25s cubic-bezier(.2,.8,.2,1); }
+.btn:hover { transform: translateY(-2px); filter: brightness(1.04); box-shadow: 0 16px 30px -14px rgba(0,0,0,.6); }
+.btn:hover .ico { transform: translate(3px, -2px); }
 .btn-sm { padding: 11px 20px; font-size: .9rem; }
-.btn-lemon { background: var(--lemon); color: var(--ink); }
-[data-theme='light'] .btn-lemon { background: var(--burg); color: var(--sand); }
-.btn-sand { background: var(--sand); color: var(--burg); }
-.btn-outline { border-color: var(--line); border-color: color-mix(in srgb, var(--fg) 45%, transparent); color: var(--fg); }
-.btn-outline:hover { background: var(--fg); color: var(--bg); }
-.btn-dark { background: var(--burg); color: var(--sand); }
-.btn-outline-dark { border-color: var(--burg); color: var(--burg); }
-.btn-outline-dark:hover { background: var(--burg); color: var(--sand); }
+/* soft pill buttons: gradients built from the page colours (lemon, sand, red tint) */
+.btn-lemon { background: linear-gradient(100deg, var(--lemon) 0%, color-mix(in srgb, var(--lemon) 55%, var(--sand)) 45%, color-mix(in srgb, var(--red) 38%, var(--sand)) 100%); }
+[data-theme='light'] .btn-lemon { background: linear-gradient(100deg, var(--burg), var(--burg2)); color: var(--sand); }
+.btn-sand { background: linear-gradient(100deg, var(--sand) 0%, color-mix(in srgb, var(--lemon) 30%, var(--sand)) 100%); }
+.btn-outline { border: 1.5px solid color-mix(in srgb, var(--fg) 50%, transparent); background: transparent; color: var(--fg); box-shadow: none; }
+.btn-outline:hover { background: linear-gradient(100deg, var(--sand), color-mix(in srgb, var(--lemon) 30%, var(--sand))); color: var(--ink); border-color: transparent; }
+.btn-dark { background: linear-gradient(100deg, var(--ink), var(--burg2)); color: var(--sand); }
+.btn-outline-dark { border: 1.5px solid var(--ink); background: transparent; color: var(--ink); box-shadow: none; }
+.btn-outline-dark:hover { background: linear-gradient(100deg, var(--ink), var(--burg2)); color: var(--sand); }
 .link { display: inline-flex; gap: .4em; align-items: center; font-weight: 500; color: var(--acc); }
 .link:hover { text-decoration: underline; text-underline-offset: 4px; }
 .tags { display: flex; flex-wrap: wrap; gap: 8px; }
