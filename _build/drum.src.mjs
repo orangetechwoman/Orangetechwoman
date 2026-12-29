@@ -5,66 +5,37 @@ import {
   QuadraticBezierCurve3, CatmullRomCurve3, HemisphereLight, DirectionalLight, PointLight, DoubleSide,
 } from 'three';
 
-const C = { burg: '#3C0016', burg2: '#5B1226', red: '#F92424', sand: '#D1C0A5', lemon: '#F7E94A', orange: '#FF8A2B', cream: '#FFF6E2', ink: '#1A0A0C', brass: '#F2B632' };
+const C = { burg: '#3C0016', burg2: '#5B1226', red: '#F92424', sand: '#D1C0A5', lemon: '#F7E94A', orange: '#FF8A2B', cream: '#FFF6E2', ink: '#1A0A0C', brass: '#D9A441' };
 const TAU = Math.PI * 2, HALF = 1.12, R = 1;
 
 const tex = (c) => { const t = new CanvasTexture(c); t.colorSpace = SRGBColorSpace; t.anisotropy = 8; return t; };
 const canvas = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return [c, c.getContext('2d')]; };
 
-// painted drum skin: rings of Ankara-style petals, triangles, zigzags and cowries around a sun
-function skin(back) {
-  const S = 1024, [c, g] = canvas(S, S);
-  g.translate(S / 2, S / 2);
-  const disc = (r, f) => { g.beginPath(); g.arc(0, 0, r, 0, TAU); g.fillStyle = f; g.fill(); };
-  const ring = (r, w, s) => { g.beginPath(); g.arc(0, 0, r, 0, TAU); g.lineWidth = w; g.strokeStyle = s; g.stroke(); };
-  const around = (n, fn, off = 0) => { for (let i = 0; i < n; i++) { g.save(); g.rotate((i + off) / n * TAU); fn(i); g.restore(); } };
-  const cowrie = (y, s) => {
-    g.save(); g.translate(0, y); g.scale(s, s);
-    g.beginPath(); g.ellipse(0, 0, 20, 29, 0, 0, TAU); g.fillStyle = '#fff'; g.fill(); g.lineWidth = 5; g.strokeStyle = C.burg; g.stroke();
-    g.beginPath(); g.moveTo(0, -19); g.lineTo(0, 19); g.lineWidth = 6; g.stroke(); g.lineWidth = 3.5;
-    for (let k = -2; k <= 2; k++) { g.beginPath(); g.moveTo(-8, k * 7); g.lineTo(8, k * 7); g.stroke(); }
-    g.restore();
+// plain white skin with the title curved around it: SOUND OF over the top, AFRIKA along the bottom
+function skin() {
+  const S = 1024, [c, g] = canvas(S, S), t = tex(c);
+  const arc = (str, size, rad, top) => {
+    g.font = `700 ${size}px Ojuju, Onest, sans-serif`;
+    const gap = size * .05, w = [...str].map((ch) => g.measureText(ch).width + gap), sum = w.reduce((x, y) => x + y, 0), dir = top ? 1 : -1;
+    let ang = -dir * sum / rad / 2;
+    [...str].forEach((ch, i) => { ang += dir * w[i] / rad / 2; g.save(); g.rotate(ang); g.translate(0, top ? -rad : rad); g.fillText(ch, 0, 0); g.restore(); ang += dir * w[i] / rad / 2; });
   };
-  disc(512, C.cream);
-  // outer triangles
-  const cols = back ? [C.burg, C.orange] : [C.red, C.burg, C.orange];
-  around(36, (i) => { g.beginPath(); g.moveTo(-41, -492); g.lineTo(41, -492); g.lineTo(0, -418); g.closePath(); g.fillStyle = cols[i % cols.length]; g.fill(); });
-  ring(492, 10, C.burg); ring(405, 9, C.burg);
-  // zigzag
-  g.beginPath(); const Z = 48;
-  for (let i = 0; i <= Z; i++) { const r = i % 2 ? 392 : 352, a = i / Z * TAU; g[i ? 'lineTo' : 'moveTo'](Math.cos(a) * r, Math.sin(a) * r); }
-  g.closePath(); g.lineJoin = 'round'; g.lineWidth = 13; g.strokeStyle = C.red; g.stroke();
-  ring(338, 7, C.burg);
-  if (back) {
-    around(12, (i) => { g.beginPath(); g.moveTo(0, -326); g.lineTo(46, -262); g.lineTo(0, -198); g.lineTo(-46, -262); g.closePath(); g.fillStyle = i % 2 ? C.red : C.lemon; g.fill(); g.lineWidth = 8; g.strokeStyle = C.burg; g.stroke(); g.beginPath(); g.arc(0, -262, 13, 0, TAU); g.fillStyle = C.burg; g.fill(); });
-  } else {
-    around(16, (i) => cowrie(-294, 1.06));
-    around(16, () => { g.beginPath(); g.arc(0, -294, 11, 0, TAU); g.fillStyle = C.orange; g.fill(); }, .5);
-  }
-  ring(246, 7, C.burg);
-  // petals
-  if (!back) around(12, (i) => {
-    g.beginPath(); g.moveTo(0, -96); g.quadraticCurveTo(56, -178, 0, -238); g.quadraticCurveTo(-56, -178, 0, -96); g.fillStyle = [C.orange, C.lemon, C.red][i % 3]; g.fill(); g.lineWidth = 7; g.strokeStyle = C.burg; g.stroke();
-    g.beginPath(); g.ellipse(0, -180, 7, 20, 0, 0, TAU); g.fillStyle = C.burg; g.fill();
-  });
-  // sun
-  const n = 20, r0 = back ? 178 : 98;
-  around(n, () => { g.beginPath(); g.moveTo(-14, -r0 * .68); g.lineTo(14, -r0 * .68); g.lineTo(0, -r0 * 1.02); g.closePath(); g.fillStyle = C.burg; g.fill(); });
-  disc(r0 * .68, C.burg); disc(r0 * .56, C.orange); disc(r0 * .36, C.lemon); disc(r0 * .17, C.red);
-  const t = tex(c); t.center.set(.5, .5); return t;
+  const paint = () => {
+    g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#FFFFFF'; g.fillRect(0, 0, S, S); g.translate(S / 2, S / 2);
+    g.fillStyle = C.burg; g.textAlign = 'center'; g.textBaseline = 'middle';
+    arc('SOUND OF', 168, 352, true); arc('AFRIKA', 168, 352, false);
+    t.needsUpdate = true;
+  };
+  paint();
+  if (document.fonts) document.fonts.load('700 100px Ojuju', 'SOUND').then(paint, () => {});
+  return t;
 }
 
-// woven band: triangles + diamonds
+// plain leather with two rows of stitching
 function band(rep, base = C.burg) {
   const [c, g] = canvas(512, 256);
-  g.fillStyle = base; g.fillRect(0, 0, 512, 256);
-  g.fillStyle = C.lemon; g.fillRect(0, 22, 512, 10); g.fillRect(0, 224, 512, 10);
-  for (let i = 0; i < 4; i++) {
-    const x = i * 128 + 64;
-    g.fillStyle = i % 2 ? C.orange : C.red; g.beginPath(); g.moveTo(x, 46); g.lineTo(x + 52, 128); g.lineTo(x, 210); g.lineTo(x - 52, 128); g.closePath(); g.fill();
-    g.fillStyle = C.cream; g.beginPath(); g.moveTo(x, 90); g.lineTo(x + 24, 128); g.lineTo(x, 166); g.lineTo(x - 24, 128); g.closePath(); g.fill();
-    g.fillStyle = C.sand; for (const y of [58, 198]) { g.beginPath(); g.arc(x + 64, y, 10, 0, TAU); g.fill(); g.beginPath(); g.arc((x + 64) % 512, y, 10, 0, TAU); g.fill(); }
-  }
+  g.fillStyle = base; g.fillRect(0, 0, 512, 256); g.fillStyle = C.sand;
+  for (let x = 8; x < 512; x += 64) for (const y of [34, 212]) g.fillRect(x, y, 40, 10);
   const t = tex(c); t.wrapS = RepeatWrapping; t.wrapT = RepeatWrapping; t.repeat.set(rep, 1); return t;
 }
 
@@ -76,10 +47,10 @@ export default function drum(root, host) {
   host.appendChild(renderer.domElement);
   const scene = new Scene(), cam = new PerspectiveCamera(27, 1, .1, 50);
   cam.position.set(0, .15, 11.2); cam.lookAt(0, .12, 0);
-  scene.add(new HemisphereLight('#FFF3DC', '#5B1226', 1.9));
-  const key = new DirectionalLight('#FFF1D6', 2.7); key.position.set(-3, 5, 7); scene.add(key);
-  const rim = new DirectionalLight('#FF8A2B', 1.8); rim.position.set(5, 1, -4); scene.add(rim);
-  const warm = new PointLight('#F92424', 14, 14); warm.position.set(-3, -3, 3); scene.add(warm);
+  scene.add(new HemisphereLight('#FFFFFF', '#6b4a3c', 2.1));
+  const key = new DirectionalLight('#FFFFFF', 2.5); key.position.set(-3, 5, 7); scene.add(key);
+  const rim = new DirectionalLight('#FFD9B0', 1.3); rim.position.set(5, 1, -4); scene.add(rim);
+  const warm = new PointLight('#FFB98A', 5, 14); warm.position.set(-3, -3, 3); scene.add(warm);
 
   const tilt = new Group(), spin = new Group(), d = new Group(); scene.add(tilt); tilt.add(spin); spin.add(d);
   tilt.rotation.z = -.2; tilt.position.y = -.28;
@@ -92,7 +63,7 @@ export default function drum(root, host) {
 
   // tension cords, pulled in at the waist
   const cord = new TubeGeometry(new QuadraticBezierCurve3(new Vector3(0, .97, HALF - .1), new Vector3(0, .56, 0), new Vector3(0, .97, -HALF + .1)), 26, .032, 7);
-  const N = 52, cords = new InstancedMesh(cord, mat({ color: '#ffffff', roughness: .8 }), N), o = new Object3D(), pal = [C.sand, '#F0E2C6', C.sand, C.orange].map((x) => new Color(x));
+  const N = 52, cords = new InstancedMesh(cord, mat({ color: '#ffffff', roughness: .8 }), N), o = new Object3D(), pal = [C.sand, '#E2D4BA', C.sand, '#BFAC8E'].map((x) => new Color(x));
   for (let i = 0; i < N; i++) { o.rotation.z = i / N * TAU; o.updateMatrix(); cords.setMatrixAt(i, o.matrix); cords.setColorAt(i, pal[i % 4]); }
   d.add(cords);
 
@@ -104,9 +75,9 @@ export default function drum(root, host) {
   const bead = new SphereGeometry(.052, 14, 10), heads = [];
   for (const s of [1, -1]) {
     add(lathe([[.9, s * (HALF - .2)], [1.03, s * (HALF - .19)], [1.055, s * (HALF - .08)], [1.03, s * HALF], [.93, s * (HALF + .03)]]), mat({ map: (() => { const t = band(1, C.burg2); t.repeat.set(7, 1); return t; })(), side: DoubleSide }));
-    const h = add(new CircleGeometry(.955, 72), mat({ map: skin(s < 0), roughness: .5 })); h.position.z = s * (HALF + .025); if (s < 0) h.rotation.y = Math.PI; heads.push(h);
-    const t = add(new TorusGeometry(.965, .042, 12, 96), mat({ color: C.orange })); t.position.z = s * (HALF + .03);
-    const M = 40, b = new InstancedMesh(bead, mat({ color: '#ffffff', roughness: .3 }), M), bp = [C.lemon, C.red, C.cream].map((x) => new Color(x));
+    const h = add(new CircleGeometry(.955, 72), mat({ map: skin(), roughness: .55 })); h.position.z = s * (HALF + .025); if (s < 0) h.rotation.y = Math.PI; heads.push(h);
+    const t = add(new TorusGeometry(.965, .042, 12, 96), mat({ color: '#6E2A22' })); t.position.z = s * (HALF + .03);
+    const M = 40, b = new InstancedMesh(bead, mat({ color: '#ffffff', roughness: .3 }), M), bp = [C.cream, C.sand, C.cream].map((x) => new Color(x));
     for (let i = 0; i < M; i++) { const a = i / M * TAU; o.rotation.set(0, 0, 0); o.position.set(Math.cos(a) * 1.05, Math.sin(a) * 1.05, s * (HALF - .01)); o.updateMatrix(); b.setMatrixAt(i, o.matrix); b.setColorAt(i, bp[i % 3]); }
     o.position.set(0, 0, 0); d.add(b);
   }
@@ -135,16 +106,16 @@ export default function drum(root, host) {
   }
 
   // curved beater
-  const tip = new Vector3(.3, -.12, HALF + .1), piv = new Vector3(1.32, .62, HALF + .72), v = tip.clone().sub(piv);
+  const tip = new Vector3(.04, 0, HALF + .1), piv = new Vector3(1.42, .1, HALF + .62), v = tip.clone().sub(piv);
   const stick = new Group(); stick.position.copy(piv); d.add(stick);
   const sc = new CatmullRomCurve3([new Vector3(0, 0, 0), v.clone().multiplyScalar(.45).add(new Vector3(0, .05, .1)), v.clone().multiplyScalar(.82).add(new Vector3(0, .02, .16)), v.clone()]);
   add(new TubeGeometry(sc, 30, .042, 10), mat({ color: '#B4552A' }), stick);
-  add(new SphereGeometry(.1, 20, 14), mat({ color: C.red }), stick).position.copy(v); add(new SphereGeometry(.075, 16, 12), mat({ color: C.lemon }), stick);
-  for (const [t, c] of [[.12, C.lemon], [.18, C.red], [.24, C.lemon]]) { const m = add(new SphereGeometry(.058, 14, 10), mat({ color: c }), stick); m.position.copy(sc.getPoint(t)); m.scale.set(1, .8, 1); }
+  add(new SphereGeometry(.1, 20, 14), mat({ color: C.burg2 }), stick).position.copy(v); add(new SphereGeometry(.075, 16, 12), mat({ color: C.burg2 }), stick);
+  for (const [t, c] of [[.14, C.sand], [.2, C.sand]]) { const m = add(new SphereGeometry(.058, 14, 10), mat({ color: c }), stick); m.position.copy(sc.getPoint(t)); m.scale.set(1, .8, 1); }
   const axis = new Vector3().crossVectors(v, new Vector3(0, 0, 1)).normalize();
 
   // sound rings
-  const waves = [C.lemon, C.orange, C.red].map((c) => { const m = add(new RingGeometry(.93, 1, 72), new MeshBasicMaterial({ color: c, transparent: true, side: DoubleSide, depthWrite: false })); m.visible = false; return m; });
+  const waves = [C.sand, C.sand, C.sand].map((c) => { const m = add(new RingGeometry(.93, 1, 72), new MeshBasicMaterial({ color: c, transparent: true, side: DoubleSide, depthWrite: false })); m.visible = false; return m; });
 
   const HITS = [0, .32, .64, 1.28, 1.6], BAR = 2.24, qz = new Quaternion(), down = new Vector3(), UP = new Vector3(0, 1, 0);
   let W = 0;
@@ -164,7 +135,7 @@ export default function drum(root, host) {
     // bells always hang towards the ground, then jingle after each hit
     d.getWorldQuaternion(qz).invert(); down.copy(UP).applyQuaternion(qz);
     for (const x of bells) { x.quaternion.setFromUnitVectors(UP, down); x.rotateZ(Math.sin(t * 24 + x.userData.p) * .42 * wob * x.userData.q); x.rotateX(Math.cos(t * 21 + x.userData.p) * .3 * wob); }
-    waves.forEach((m, i) => { const a = (b - i * .13) / 1.05; m.visible = !still && a > 0 && a < 1; if (m.visible) { m.position.z = HALF + .12 + a * 1.25; m.scale.setScalar(.45 + a * .85); m.material.opacity = (1 - a) * .85; } });
+    waves.forEach((m, i) => { const a = (b - i * .13) / 1.05; m.visible = !still && a > 0 && a < 1; if (m.visible) { m.position.z = HALF + .12 + a * 1.25; m.scale.setScalar(.45 + a * .85); m.material.opacity = (1 - a) * .4; } });
     renderer.render(scene, cam);
   };
 }
