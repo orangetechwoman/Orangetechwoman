@@ -39,6 +39,9 @@
     imgs.forEach(function (im) { io.observe(im); });
   } else imgs.forEach(loadImg);
 
+  // once the page itself is up, fetch the remaining pictures so none are blank when you scroll fast
+  window.addEventListener('load', function () { d.querySelectorAll('.slot img.loaded').forEach(function (im) { im.loading = 'eager'; }); });
+
   // reveal on scroll
   var rev = d.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window) {
