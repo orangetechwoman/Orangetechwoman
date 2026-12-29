@@ -101,7 +101,7 @@ function home() {
 <div class="hero-grid">
 <div>
 <h1 class="display hero-title" id="heroTitle">${site.heroFacts.map((lines, i) => `<span class="fact${i === 0 ? ' on' : ''}"${i === 0 ? '' : ' aria-hidden="true"'}>${lines.map((l) => `<span class="ln">${esc(l).replace(/\*(.+?)\*/, '<span class="squig">$1</span>')}</span>`).join('')}</span>`).join('')}</h1>
-<div class="hero-intro"><p><span class="hero-hi">I’m Adedoyin,</span> a vector illustrator, retro sucker in love with colors. People call me Orange.</p>
+<div class="hero-intro"><p><span class="hero-hi">I’m Adedoyin,</span> a vector illustrator and designer, retro sucker in love with colors. People call me Orange.</p>
 <div class="row"><a class="btn btn-lemon" href="work.html">View my stuff ${I.arrow}</a><a class="btn btn-sand" href="${site.cv}">My CV ${I.dl}</a></div></div>
 </div>
 <div class="hero-poster hero-stack" data-items='${JSON.stringify(site.heroStack.map(([p, l]) => ({ s: root + 'images/' + p + '.jpg', l })))}' role="img" aria-label="A 3D collectible case slowly spinning to show illustrations from 100 Days of Illustration">
