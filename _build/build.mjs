@@ -1,6 +1,6 @@
 // Static site generator: node _build/build.mjs  (writes HTML next to this folder)
 import { busSvg } from './bus.mjs';
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { site, projects, about } from './data.mjs';
@@ -24,10 +24,15 @@ const ARROW = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="
 const SUN = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
 const FAV = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23F92424'/%3E%3C/svg%3E";
 
-// An image slot: shows a labelled placeholder until images/<path>.jpg|webp|png exists.
-const slot = (root, path, label, ar = '3/4', alt = '') =>
-  `<div class="slot" style="--ar:${ar}"><img data-img="${root}images/${path}" alt="${esc(alt || label)}" loading="lazy"><span class="ph"><b>${esc(label)}</b><i>images/${path}.jpg</i></span></div>`;
-const stamp = (root, path, label, ar, cls = '', alt = '') => `<figure class="stamp ${cls}">${slot(root, path, label, ar, alt)}</figure>`;
+// An image slot. If images/<path>.* exists the picture goes straight into the HTML (light -800.webp first, full size for big sharp screens),
+// so it never waits for script.js. If not, a labelled placeholder shows and script.js looks for the file.
+const EXT = ['.jpg', '.webp', '.png', '.jpeg'];
+const slot = (root, path, label, ar = '3/4', alt = '', first = false) => {
+  const ext = EXT.find((e) => existsSync(join(OUT, 'images', path + e))), u = `${root}images/${path}`, lite = existsSync(join(OUT, 'images', `${path}-800.webp`));
+  if (ext) return `<div class="slot" style="--ar:${ar}"><img class="loaded" src="${u}${lite ? '-800.webp' : ext}"${lite ? ` srcset="${u}-800.webp 800w, ${u}${ext} 1280w" sizes="(max-width: 1000px) 46vw, 420px"` : ''} alt="${esc(alt || label)}" ${first ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></div>`;
+  return `<div class="slot" style="--ar:${ar}"><img data-img="${u}" alt="${esc(alt || label)}" loading="lazy"><span class="ph"><b>${esc(label)}</b><i>images/${path}.jpg</i></span></div>`;
+};
+const stamp = (root, path, label, ar, cls = '', alt = '', first = false) => `<figure class="stamp ${cls}">${slot(root, path, label, ar, alt, first)}</figure>`;
 
 function head({ title, desc, root, page }) {
   return `<!doctype html>
@@ -248,7 +253,7 @@ function caseStudy(p, i) {
 <div><a class="back" href="../work.html">← Back to work</a><p class="eyebrow acc">Case study ${p.n} / ${pad(projects.length)}</p>
 <h1 class="display case-title">${title}</h1><p class="lede">${esc(p.intro)}</p>
 <div class="row"><a class="btn btn-lemon" href="${p.url}" target="_blank" rel="noopener">View on Behance ${I.ext}</a></div></div>
-${stamp(root, `${p.slug}/cover`, `${p.name} / Cover`, p.shape === 'phone' ? '9/19' : '4/5', p.shape === 'phone' ? 'narrow' : '', `${p.name} cover`)}
+${stamp(root, `${p.slug}/cover`, `${p.name} / Cover`, p.shape === 'phone' ? '9/19' : '4/5', p.shape === 'phone' ? 'narrow' : '', `${p.name} cover`, true)}
 </div></section>
 <section class="wrap overview reveal">${sectionHead('Overview', '')}<div class="cards">${p.meta.map(([k, v]) => `<div class="mcard"><span class="eyebrow">${esc(k)}</span><b>${esc(v)}</b></div>`).join('')}</div></section>
 ${brief}${note}${quote}${decisions}${principles}${gallery}${refl}${team}${band}
