@@ -104,7 +104,7 @@ function home() {
 <div class="hero-intro"><p><span class="serif hero-hi">I’m Adedoyin,</span> a very cool and collected global talent stuck in the streets of Sango Ota. A vector illustrator, retro sucker in love with colors. People call me Orange.</p>
 <div class="row"><a class="btn btn-lemon" href="work.html">View my stuff ${I.arrow}</a><a class="btn btn-sand" href="${site.cv}">My CV ${I.dl}</a></div></div>
 </div>
-<div class="hero-poster hero-stack" aria-label="Selected illustrations">${site.heroStack.map(([path, label], i) => `<div class="scard" data-pos="${i}">${stamp(root, path, label, '3/4', '', label)}</div>`).join('')}<span class="sticker">Call me Orange</span></div>
+<div class="hero-poster hero-stack" aria-label="Selected illustrations. Drag the cards around."><span class="board-hint">Drag me around</span>${site.heroStack.map(([path, label, x, y, r], i) => `<div class="scard" tabindex="0" style="left:${x}%;top:${y}%;--r:${r}deg;z-index:${site.heroStack.length - i}">${stamp(root, path, label, '3/4', '', label)}</div>`).join('')}<span class="sticker">Call me Orange</span></div>
 </div>
 </div>
 </section>

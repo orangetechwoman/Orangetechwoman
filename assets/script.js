@@ -47,29 +47,41 @@
   } else rev.forEach(function (el) { el.classList.add('in'); });
 
 
-  // hero: overlapping cards animation
+  // hero: a board of small cards. Nothing moves until touched: click/tap pops a card, drag moves it (kept inside the board)
   (function () {
-    var stack = d.querySelector('.hero-stack');
-    if (!stack) return;
-    var order = [].slice.call(stack.querySelectorAll('.scard')), n = order.length, timer = null, busy = false;
-    var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var step = function () {
-      if (busy || n < 2) return; busy = true;
-      var top = order[0];
-      top.classList.add('out');
-      order.slice(1).forEach(function (c, i) { c.dataset.pos = i; });
-      setTimeout(function () {
-        top.classList.add('snap'); top.classList.remove('out'); top.dataset.pos = n - 1;
-        void top.offsetWidth; top.classList.remove('snap');
-        order.push(order.shift()); busy = false;
-      }, 700);
+    var board = d.querySelector('.hero-stack');
+    if (!board) return;
+    var cards = [].slice.call(board.querySelectorAll('.scard')), top = cards.length + 1;
+    var place = function (c, x, y) {
+      var W = board.clientWidth, H = board.clientHeight;
+      x = Math.max(0, Math.min(W - c.offsetWidth, x)); y = Math.max(0, Math.min(H - c.offsetHeight, y));
+      c.style.left = (x / W * 100) + '%'; c.style.top = (y / H * 100) + '%';
     };
-    var play = function () { if (!still && !timer) timer = setInterval(step, 3400); };
-    var pause = function () { clearInterval(timer); timer = null; };
-    stack.addEventListener('mouseenter', pause); stack.addEventListener('mouseleave', play);
-    stack.addEventListener('click', step);
-    d.addEventListener('visibilitychange', function () { d.hidden ? pause() : play(); });
-    play();
+    var pop = function (c) { c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop'); };
+    cards.forEach(function (c) {
+      var sx = 0, sy = 0, ox = 0, oy = 0, moved = false, down = false;
+      c.addEventListener('pointerdown', function (e) {
+        if (e.button > 0) return;
+        down = true; moved = false; sx = e.clientX; sy = e.clientY; ox = c.offsetLeft; oy = c.offsetTop;
+        c.style.zIndex = ++top; c.classList.remove('pop');
+        try { c.setPointerCapture(e.pointerId); } catch (_) {}
+      });
+      c.addEventListener('pointermove', function (e) {
+        if (!down) return;
+        var dx = e.clientX - sx, dy = e.clientY - sy;
+        if (!moved) { if (Math.abs(dx) + Math.abs(dy) < 5) return; moved = true; c.classList.add('drag'); }
+        place(c, ox + dx, oy + dy);
+      });
+      var end = function () { if (!down) return; down = false; c.classList.remove('drag'); if (!moved) pop(c); };
+      c.addEventListener('pointerup', end);
+      c.addEventListener('pointercancel', function () { down = false; c.classList.remove('drag'); });
+      c.addEventListener('keydown', function (e) {
+        var k = e.key, s = 24;
+        if (k === 'Enter' || k === ' ') { e.preventDefault(); c.style.zIndex = ++top; pop(c); return; }
+        var m = { ArrowLeft: [-s, 0], ArrowRight: [s, 0], ArrowUp: [0, -s], ArrowDown: [0, s] }[k];
+        if (m) { e.preventDefault(); c.style.zIndex = ++top; place(c, c.offsetLeft + m[0], c.offsetTop + m[1]); }
+      });
+    });
   })();
 
   // work filters
