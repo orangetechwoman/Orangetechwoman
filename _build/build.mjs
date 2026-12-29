@@ -109,6 +109,7 @@ const workDrum = () => `<div class="dk-wrap drum-wrap"><div class="dk-floor"></d
 // ---------- Home ----------
 function home() {
   const root = '';
+  const heroImg = (p) => 'images/' + p + (existsSync(join(OUT, 'images', p + '-800.webp')) ? '-800.webp' : '.jpg');
   const featured = site.homeFeatured.map((x) => bySlug[x]);
   const row = (p, i) => `<article class="proj-row reveal${i % 2 ? ' flip' : ''}">
 <div class="proj-text"><h3 class="display">${esc(p.name)}</h3><p class="eyebrow">${esc(p.type)}</p><p>${esc(p.blurb)}</p>${tags(p.tags, p)}<a class="link" href="work/${p.slug}.html">View case study ${ARROW}</a></div>
@@ -124,8 +125,8 @@ ${p.drum ? `<a class="proj-drum dk-root" data-ry="-32" href="work/${p.slug}.html
 <div class="hero-intro"><p><span class="hero-hi">I’m Adedoyin,</span> a vector illustrator and designer, retro sucker in love with colors. People call me Orange.</p>
 <div class="row"><a class="btn btn-lemon" href="work.html">View my stuff ${I.arrow}</a><a class="btn btn-sand" href="${site.cv}">My CV ${I.dl}</a></div></div>
 </div>
-<div class="hero-poster hero-stack dk-root" data-items='${JSON.stringify(site.heroStack.map(([p, l]) => ({ s: root + 'images/' + p + '.jpg', l })))}' role="img" aria-label="A 3D collectible case slowly spinning to show illustrations from 100 Days of Illustration">
-<div class="dk-wrap"><div class="dk-floor"></div><div class="dk-stage" tabindex="0"><div class="dk-slab"><div class="dk-face dk-front"><div class="dk-label"><span class="dk-brand"><i></i>theorange<br>techwoman</span><span class="dk-t">${esc(site.heroStack[0][1])}</span><span class="dk-n">01</span></div><div class="dk-card"><div class="slot"><img class="loaded" src="${root}images/${site.heroStack[0][0]}.jpg" alt="${esc(site.heroStack[0][1])}" decoding="async"></div></div><span class="dk-sheen"></span></div><div class="dk-face dk-back"><div class="dk-label"><span class="dk-brand"><i></i>theorange<br>techwoman</span><span class="dk-t">${esc(site.heroStack[1][1])}</span><span class="dk-n">02</span></div><div class="dk-card"><div class="slot"><img class="loaded" src="${root}images/${site.heroStack[1][0]}.jpg" alt="${esc(site.heroStack[1][1])}" decoding="async"></div></div><span class="dk-sheen"></span></div><i class="dk-side dk-sl"></i><i class="dk-side dk-sr"></i><i class="dk-side dk-st"></i><i class="dk-side dk-sb"></i></div></div></div>
+<div class="hero-poster hero-stack dk-root" data-items='${JSON.stringify(site.heroStack.map(([p, l]) => ({ s: root + heroImg(p), l })))}' role="img" aria-label="A 3D collectible case slowly spinning to show illustrations from 100 Days of Illustration">
+<div class="dk-wrap"><div class="dk-floor"></div><div class="dk-stage" tabindex="0"><div class="dk-slab"><div class="dk-face dk-front"><div class="dk-label"><span class="dk-brand"><i></i>theorange<br>techwoman</span><span class="dk-t">${esc(site.heroStack[0][1])}</span><span class="dk-n">01</span></div><div class="dk-card"><div class="slot"><img class="loaded" src="${root}${heroImg(site.heroStack[0][0])}" alt="${esc(site.heroStack[0][1])}" decoding="async"></div></div><span class="dk-sheen"></span></div><div class="dk-face dk-back"><div class="dk-label"><span class="dk-brand"><i></i>theorange<br>techwoman</span><span class="dk-t">${esc(site.heroStack[1][1])}</span><span class="dk-n">02</span></div><div class="dk-card"><div class="slot"><img class="loaded" src="${root}${heroImg(site.heroStack[1][0])}" alt="${esc(site.heroStack[1][1])}" decoding="async"></div></div><span class="dk-sheen"></span></div><i class="dk-side dk-sl"></i><i class="dk-side dk-sr"></i><i class="dk-side dk-st"></i><i class="dk-side dk-sb"></i></div></div></div>
 <p class="dk-hint">Drag to spin</p>
 </div>
 </div>
