@@ -3,10 +3,12 @@
   var d = document, root = d.documentElement;
 
   // theme toggle
-  var tbtn = d.getElementById('theme');
+  var tbtn = d.getElementById('theme'), bar = d.querySelector('meta[name="theme-color"]');
+  function paintBar() { if (bar) bar.content = root.dataset.theme === 'light' ? '#FFFFFF' : '#0C0A09'; }
+  paintBar();
   if (tbtn) tbtn.addEventListener('click', function () {
     var next = root.dataset.theme === 'light' ? 'dark' : 'light';
-    root.dataset.theme = next;
+    root.dataset.theme = next; paintBar();
     try { localStorage.setItem('theme', next); } catch (e) {}
   });
 
