@@ -37,7 +37,6 @@ export const site = {
   // Stand-in pictures for Work-page cards whose own images/<slug>/cover.* does not exist yet. A real cover replaces its stand-in automatically.
   standIns: {
    
-    'fresh-cookie-lab-ads': '03', 
   },
   strengths: ['Vector illustration', 'Brand identity & systems', 'Social & campaign assets', 'Short-form video & motion'],
   marquee: ['Retro posters', 'Vector illustration', 'Brand identity', 'Social campaigns', 'Packaging', 'Product design'],
@@ -90,7 +89,7 @@ export const projects = [
     url: null,
   },
   {
-    slug: 'fresh-cookie-lab-ads', n: '02', name: 'Fresh Cookie Lab Ads', type: 'Ads & social media',
+    slug: 'fresh-cookie-lab-ads', feed: ['fcl', 15] /* Work page: scrolling 3-column grid of assets/fcl/01-15.jpg */, n: '02', name: 'Fresh Cookie Lab Ads', type: 'Ads & social media',
     filters: ['Posters', 'Social'], tags: ['Social', 'Posters'],
     blurb: 'Recent ad and social media designs made for Fresh Cookie Lab.',
     title: 'ADS THAT FEEL FRESH.', accent: 'FRESH.',

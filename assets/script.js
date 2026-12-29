@@ -141,6 +141,12 @@
     new IntersectionObserver(function (es) { vis = es[es.length - 1].isIntersecting; if (ctl) ctl.play(vis); }, { threshold: .2 }).observe(set);
   });
 
+  // Fresh Cookie Lab Ads feed: scrolls only while visible
+  d.querySelectorAll('.feed').forEach(function (f) {
+    if (!('IntersectionObserver' in window)) { f.classList.add('go'); return; }
+    new IntersectionObserver(function (es) { f.classList.toggle('go', es[es.length - 1].isIntersecting); }, { threshold: .05 }).observe(f);
+  });
+
   // Koma Wa Ooo bus: drives only while on screen; the engine sound is made here and stays off until asked for (browsers block sound before a click)
   d.querySelectorAll('.bus').forEach(function (bus) {
     var btn = bus.querySelector('.bus-sound'), run = bus.querySelector('.bus-run'), ac = null, on = false, vis = false;
