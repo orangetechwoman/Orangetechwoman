@@ -8,7 +8,6 @@ import { site, projects, about } from './data.mjs';
 const OUT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const pad = (n) => String(n).padStart(2, '0');
-const SPLASH = readFileSync(new URL('./splash.js', import.meta.url), 'utf8');
 const slugs = projects.map((p) => p.slug);
 const bySlug = Object.fromEntries(projects.map((p) => [p.slug, p]));
 
@@ -37,6 +36,15 @@ const slot = (root, path, label, ar = '3/4', alt = '', first = false, sizes = '(
 };
 const stamp = (root, path, label, ar, cls = '', alt = '', first = false) => `<figure class="stamp ${cls}">${slot(root, path, label, ar, alt, first, cls === 'mini' ? '(max-width: 1000px) 23vw, 240px' : undefined)}</figure>`;
 
+// Opening splash (Home): every arrival and refresh, not when coming from another page of the site. ?splash replays it. All timing is in styles.css (.sp), 2 s in all.
+const C = 'M43.574 21.787A21.787 21.787 0 1 1 0 21.787A21.787 21.787 0 1 1 43.574 21.787Z';
+const SPLASH = `<div class="sp" aria-hidden="true"><svg viewBox="0 0 174 44"><defs><clipPath id="spc"><path clip-rule="evenodd" d="${C}${LOGO.mark}"/></clipPath></defs>
+<g class="sp-o"><circle class="sp-r" cx="21.787" cy="21.787" r="21.787"/><g class="sp-b"><path d="${LOGO.mark}"/><path class="sp-f" d="${C}"/><g class="sp-w"><path clip-path="url(#spc)" d="${C}"/></g></g></g>
+<g class="sp-t"><path d="${LOGO.word}"/></g></svg></div>
+<script>(function(){var h=document.documentElement,s=document.querySelector('.sp');function end(){h.classList.remove('splash');s.remove();removeEventListener('keydown',skip)}function skip(){(s.getAnimations?s.getAnimations({subtree:true}):[]).forEach(function(a){if(/^sp-(out|blur)$/.test(a.animationName)&&a.currentTime<1500)a.currentTime=1500})}
+if(!h.classList.contains('splash'))return s.remove();s.addEventListener('animationend',function(e){if(e.animationName==='sp-out')end()});s.addEventListener('pointerdown',skip);addEventListener('keydown',skip);
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)setTimeout(end,700)})()</script>\n`;
+
 function head({ title, desc, root, page }) {
   return `<!doctype html>
 <html lang="en" data-theme="dark">
@@ -55,12 +63,12 @@ function head({ title, desc, root, page }) {
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Onest:wght@400;500;600;700&family=Ojuju:wght@700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="${root}assets/styles.css">
 <script>${site.lightMode ? "try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}" : ''}document.documentElement.classList.add('js');try{var p=+sessionStorage.getItem('pt'),e=Date.now()-p;sessionStorage.removeItem('pt');if(p&&e<20000&&e>=0){document.documentElement.classList.add('pt');document.documentElement.style.setProperty('--pt',-e+'ms');window.__pt=p}}catch(x){}</script>${page === 'home' ? `
-<script>try{var n=(performance.getEntriesByType('navigation')[0]||{}).type,i=document.referrer.indexOf(location.origin+'/')===0;if(/[?&]splash/.test(location.search)||n==='reload'||(n!=='back_forward'&&!i)){document.documentElement.classList.add('splash');setTimeout(function(){document.documentElement.classList.remove('splash')},12000)}}catch(e){}</script>` : ''}
+<script>try{var n=(performance.getEntriesByType('navigation')[0]||{}).type,i=document.referrer.indexOf(location.origin+'/')===0;if(/[?&]splash/.test(location.search)||n==='reload'||(n!=='back_forward'&&!i)){document.documentElement.classList.add('splash');setTimeout(function(){document.documentElement.classList.remove('splash')},6000)}}catch(e){}</script>` : ''}
 </head>
 <body data-page="${page}">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="lg" viewBox="0 0 174 44"><path id="lgm" fill="#DF4E17" d="${LOGO.mark}"/><path id="lgw" fill="currentColor" d="${LOGO.word}"/></symbol></svg>
 <div class="pt-veil" aria-hidden="true"><i></i><i></i><svg viewBox="0 0 43.6 43.6"><path fill="#DF4E17" d="${LOGO.mark}"/></svg></div>
-<a class="skip" href="#main">Skip to content</a>`;
+${page === 'home' ? SPLASH : ''}<a class="skip" href="#main">Skip to content</a>`;
 }
 
 const logo = (root) => `<a class="logo" href="${root}index.html" aria-label="theorange techwoman, home"><svg viewBox="0 0 174 44" width="123" height="31" aria-hidden="true"><use href="#lg"/></svg></a>`;
@@ -75,8 +83,7 @@ ${l('work.html', 'Work', 'work')}${l('about.html', 'About', 'about')}${l('contac
 </nav>
 ${site.lightMode ? `<button class="icon-btn" id="theme" type="button" aria-label="Toggle light and dark theme">${SUN}</button>` : ''}
 <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
-</div></header>${root === '' && !/work|about|contact/.test(active) ? `
-<script>${SPLASH}</script>` : ''}`;
+</div></header>`;
 }
 
 function cta(root) {
