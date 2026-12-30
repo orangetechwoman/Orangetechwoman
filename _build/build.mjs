@@ -8,6 +8,7 @@ import { site, projects, about } from './data.mjs';
 const OUT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const pad = (n) => String(n).padStart(2, '0');
+const SPLASH = readFileSync(new URL('./splash.js', import.meta.url), 'utf8');
 const slugs = projects.map((p) => p.slug);
 const bySlug = Object.fromEntries(projects.map((p) => [p.slug, p]));
 
@@ -22,11 +23,12 @@ const I = {
 };
 const ARROW = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const SUN = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
-const FAV = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23F92424'/%3E%3C/svg%3E";
+const FAV = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-2 -2 48 48'%3E%3Cpath fill='%23DF4E17' d='" + JSON.parse(readFileSync(new URL('./logo.json', import.meta.url))).mark + "'/%3E%3C/svg%3E";
 
 // An image slot. If images/<path>.* exists the picture goes straight into the HTML (light -800.webp first, full size for big sharp screens),
 // so it never waits for script.js. If not, a labelled placeholder shows and script.js looks for the file.
 const BLUR = JSON.parse(readFileSync(new URL('./blur.json', import.meta.url)));
+const LOGO = JSON.parse(readFileSync(new URL('./logo.json', import.meta.url))); // Orange's logo: the orange with a slice missing + wordmark
 const EXT = ['.jpg', '.webp', '.png', '.jpeg'];
 const slot = (root, path, label, ar = '3/4', alt = '', first = false, sizes = '(max-width: 1000px) 46vw, 380px') => {
   const ext = EXT.find((e) => existsSync(join(OUT, 'images', path + e))), u = `${root}images/${path}`, lite = existsSync(join(OUT, 'images', `${path}-800.webp`));
@@ -52,13 +54,15 @@ function head({ title, desc, root, page }) {
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Onest:wght@400;500;600;700&family=Ojuju:wght@700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="${root}assets/styles.css">
-<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}document.documentElement.classList.add('js')</script>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}document.documentElement.classList.add('js')</script>${page === 'home' ? `
+<script>try{var q=/[?&]splash/.test(location.search);if(q||!sessionStorage.getItem('splash')){sessionStorage.setItem('splash',1);document.documentElement.classList.add('splash');setTimeout(function(){document.documentElement.classList.remove('splash')},12000)}}catch(e){}</script>` : ''}
 </head>
 <body data-page="${page}">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="lg" viewBox="0 0 174 44"><path id="lgm" fill="#DF4E17" d="${LOGO.mark}"/><path id="lgw" fill="currentColor" d="${LOGO.word}"/></symbol></svg>
 <a class="skip" href="#main">Skip to content</a>`;
 }
 
-const logo = (root) => `<a class="logo" href="${root}index.html" aria-label="theorange techwoman, home"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="var(--red)"/></svg><span>theorange<br>techwoman</span></a>`;
+const logo = (root) => `<a class="logo" href="${root}index.html" aria-label="theorange techwoman, home"><svg viewBox="0 0 174 44" width="123" height="31" aria-hidden="true"><use href="#lg"/></svg></a>`;
 
 function nav(root, active) {
   const l = (href, label, key) => `<a href="${root}${href}"${active === key ? ' aria-current="page"' : ''}>${label}</a>`;
@@ -70,7 +74,8 @@ ${l('work.html', 'Work', 'work')}${l('about.html', 'About', 'about')}${l('contac
 </nav>
 <button class="icon-btn" id="theme" type="button" aria-label="Toggle light and dark theme">${SUN}</button>
 <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
-</div></header>`;
+</div></header>${root === '' && !/work|about|contact/.test(active) ? `
+<script>${SPLASH}</script>` : ''}`;
 }
 
 function cta(root) {
