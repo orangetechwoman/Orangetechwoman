@@ -60,7 +60,7 @@ function head({ title, desc, root, page }) {
 <link rel="icon" href="${FAV}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&family=DM+Mono${page === 'home' ? '&family=Anton' : ''}&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&family=DM+Mono${page === 'home' || page === 'play' ? '&family=Anton' : ''}&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="${root}assets/styles.css">
 <script>${site.lightMode ? "try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}" : ''}document.documentElement.classList.add('js');try{var p=+sessionStorage.getItem('pt'),e=Date.now()-p;sessionStorage.removeItem('pt');if(p&&e<20000&&e>=0){document.documentElement.classList.add('pt');document.documentElement.style.setProperty('--pt',-e+'ms');window.__pt=p}}catch(x){}</script>${page === 'home' ? `
 <script>try{var n=(performance.getEntriesByType('navigation')[0]||{}).type,i=document.referrer.indexOf(location.origin+'/')===0;if(/[?&]splash/.test(location.search)||n==='reload'||(n!=='back_forward'&&!i)){document.documentElement.classList.add('splash');setTimeout(function(){document.documentElement.classList.remove('splash')},9000)}}catch(e){}</script>` : ''}
@@ -90,7 +90,7 @@ function nav(root, active) {
 ${logo(root)}
 ${active === 'home' ? WRAPPED : ''}
 <nav id="menu" class="menu" aria-label="Main">
-${l('work.html', 'Work', 'work')}${l('about.html', 'About', 'about')}${l('contact.html', 'Contact', 'contact')}
+${l('work.html', 'Work', 'work')}${l('about.html', 'About', 'about')}${l('contact.html', 'Contact', 'contact')}${l('play.html', 'Play', 'play')}
 <a class="btn btn-tang btn-sm" href="${root}${site.cv}">My CV ${I.dl}</a>
 </nav>
 ${site.lightMode ? `<button class="icon-btn" id="theme" type="button" aria-label="Toggle light and dark theme">${SUN}</button>` : ''}
@@ -164,6 +164,7 @@ ${featured.map(row).join('')}
 <section class="facts glow" id="facts"><div class="wrap">
 <p class="fact-tag">Fun facts</p>
 <h2 class="display hero-title" id="heroTitle">${site.funFacts.map((lines, i) => `<span class="fact${i === 0 ? ' on' : ''}"${i === 0 ? '' : ' aria-hidden="true"'}>${lines.map((l) => `<span class="ln">${esc(l).replace(/\*(.+?)\*/, '<span class="squig">$1</span>')}</span>`).join('')}</span>`).join('')}</h2>
+<a class="btn btn-tang facts-btn" href="play.html">Play the orange game ${I.arrow}</a>
 </div></section>
 </main>` + foot(root);
 }
@@ -220,6 +221,33 @@ ${site.deck.map((d, i) => `<div class="dcard c${i + 1}" role="group" tabindex="0
 <section class="wrap reveal collabs">${sectionHead('Worked with', `(${pad(about.collabs.length)})`)}
 <ul class="index">${about.collabs.map(([n, r, s]) => s ? `<li><a href="work/${s}.html"><span class="display name">${esc(n)}</span><span class="eyebrow">${esc(r)}</span>${ARROW}</a></li>` : `<li><div class="static"><span class="display name">${esc(n)}</span><span class="eyebrow">${esc(r)}</span></div></li>`).join('')}</ul></section>
 </main>` + foot(root);
+}
+
+// ---------- Play (the game itself is assets/game.js) ----------
+function playPage() {
+  const root = '';
+  const pt = (deg, r) => { const a = deg * Math.PI / 180; return `${(200 + Math.sin(a) * r).toFixed(1)} ${(200 - Math.cos(a) * r).toFixed(1)}`; };
+  const flesh = Array.from({ length: 10 }, (_, i) => `<path d="M${pt(i * 36 + 18, 14)}L${pt(i * 36 + 5, 98)}Q${pt(i * 36 + 18, 110)} ${pt(i * 36 + 31, 98)}Z"/>`).join('');
+  const fruit = `<circle cx="200" cy="200" r="122" fill="#FF6500"/><circle cx="200" cy="200" r="111" fill="#FFE3BD"/><g fill="#FF9A3D" stroke="#FF9A3D" stroke-width="6" stroke-linejoin="round">${flesh}</g>`;
+  const mini = '<svg viewBox="0 0 44 44" aria-hidden="true"><path d="' + JSON.parse(readFileSync(new URL('./logo.json', import.meta.url))).mark + '"/></svg>';
+  return head({ title: `Slice the orange — ${site.name}`, desc: 'A tiny one-tap game by theorange techwoman: slice the orange when the knife crosses the marked piece.', root, page: 'play' }) + nav(root, 'play') + `
+<main id="main">
+<section class="wrap game" id="game">
+<div class="g-top"><h1 class="serif">Slice the orange</h1><div class="g-lives" aria-hidden="true">${mini.repeat(3)}</div></div>
+<div class="g-nums"><p class="tally"><b class="g-score">00</b><span>Points</span></p><p class="g-max">Best <b class="g-best">00</b></p></div>
+<div class="g-stage">
+<svg viewBox="0 0 400 400" role="img" aria-label="An orange with a knife circling it"><defs><g id="gFruit">${fruit}</g><clipPath id="gCut"><path class="g-cut" d=""/></clipPath></defs>
+<g class="g-fruit"><use href="#gFruit"/></g><path class="g-hole" d="" fill="#0C0A09"/>
+<path class="g-mark" d="" style="display:none"/>
+<g class="g-piece"><g clip-path="url(#gCut)"><use href="#gFruit"/></g></g>
+<g class="g-knife"><path d="M200 86L193 78V40Q193 34 200 34Q207 36 207 44V78Z" fill="#fff"/><path d="M200 86L193 78V40Q193 34 200 34Z" fill="#D1C0A5"/><rect x="192" y="3" width="16" height="34" rx="6" fill="#5B1226"/><circle cx="200" cy="13" r="2" fill="#FF9A3D"/><circle cx="200" cy="25" r="2" fill="#FF9A3D"/></g></svg>
+<p class="g-say" aria-hidden="true"></p>
+</div>
+<p class="g-hint">Tap when the knife crosses the marked slice. Hit the middle for double.</p>
+<button class="btn btn-tang g-btn" type="button">Start slicing ${I.arrow}</button>
+<p class="sr-only g-live" role="status"></p>
+</section>
+</main>` + foot(root, false);
 }
 
 // ---------- Contact ----------
@@ -292,10 +320,11 @@ write('index.html', home());
 write('work.html', work());
 write('about.html', aboutPage());
 write('contact.html', contactPage());
+write('play.html', playPage());
 projects.forEach((p, i) => { write(`work/${p.slug}.html`, caseStudy(p, i)); mkdirSync(join(OUT, 'images', p.slug), { recursive: true }); });
 mkdirSync(join(OUT, 'images', 'about'), { recursive: true });
 
 // image checklist
 const list = ['# Images to add', '', 'Drop JPG, WebP or PNG files into the folders below using exactly these names (the site tries .jpg, .webp, .png, .jpeg). Export at about 1600px on the long edge. Anything missing shows a labelled placeholder.', '', 'Each project folder needs `cover` plus the numbered gallery images. Images `01` to `03` are also used in the Key decisions rows, and `02` also appears next to the cover on the Home page.', '', '- `images/about/portrait`', ...projects.map((p) => `- **${p.name}**: \`images/${p.slug}/\` → \`cover\`, \`01\` to \`${pad(p.gallery)}\`${p.slug === 'naija-nostalgia' ? ' (cover is also the Home hero poster)' : ''}`)];
 writeFileSync(join(OUT, 'IMAGES.md'), list.join('\n') + '\n');
-console.log('built', 4 + projects.length, 'pages');
+console.log('built', 5 + projects.length, 'pages');

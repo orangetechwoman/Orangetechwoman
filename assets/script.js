@@ -338,6 +338,10 @@
     } else go();
   }
 
+  // Play page
+  var play = d.getElementById('game');
+  if (play) import('./game.js').then(function (m) { m.default(play); });
+
   // contact form -> mailto (static site, no backend)
   var form = d.getElementById('form');
   if (form) form.addEventListener('submit', function (e) {

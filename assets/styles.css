@@ -99,7 +99,7 @@ html:not(.pt) .pt-veil > * { animation-play-state: paused; }
 .site-header { position: sticky; top: 0; z-index: 40; background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
 .bar { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-block: 20px; }
 .logo { display: inline-flex; align-items: center; gap: 8px; font: 700 .72rem/1.05 'Raleway', var(--f-sans); letter-spacing: .01em; margin-right: auto; }
-.menu { display: flex; align-items: center; gap: 36px; font-weight: 500; font-size: .95rem; }
+.menu { display: flex; align-items: center; gap: clamp(20px, 2.6vw, 36px); font-weight: 500; font-size: .95rem; }
 .menu a:not(.btn)[aria-current='page'] { color: var(--acc); }
 .menu a:not(.btn):hover { color: var(--acc); }
 .wrapped { flex: none; display: block; width: 172px; transform-origin: 50% 50%; animation: wr-wig 5s ease-in-out 5s infinite; }
@@ -512,6 +512,31 @@ main { flex: 1 0 auto; width: 100%; }
 .lb svg { width: 22px; height: 22px; }
 .lb-x { top: 20px; right: 20px; } .lb-p { left: 20px; top: calc(50% - 24px); } .lb-n { right: 20px; top: calc(50% - 24px); }
 @media (max-width: 760px) { .lb-p, .lb-n { top: auto; bottom: 22px; } .lb-p { left: calc(50% - 58px); } .lb-n { right: calc(50% - 58px); } .lb-x { top: 14px; right: 14px; } }
+
+/* Play page: slice the orange */
+.game { display: grid; justify-items: center; padding-block: clamp(20px, 3vw, 36px) 48px; max-width: 620px; text-align: center; }
+.g-top, .g-nums { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.g-top h1 { font-size: clamp(1.35rem, 3vw, 2rem); }
+.g-lives { display: flex; gap: 7px; } .g-lives svg { width: 24px; height: 24px; fill: #FF6500; transition: opacity .25s, transform .25s; } .g-lives .off { opacity: .2; transform: scale(.8); }
+.g-nums { margin-top: 22px; }
+.g-nums .tally b { min-width: 2ch; font-variant-numeric: tabular-nums; }
+.g-max { font: 400 1rem/1 var(--f-serif); color: var(--fg); } .g-max b { font-weight: 400; color: var(--acc); }
+.g-stage { position: relative; width: min(100%, 440px, 54vh); margin: 6px 0; cursor: pointer; touch-action: manipulation; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+.g-stage svg { display: block; width: 100%; overflow: visible; }
+.g-mark { fill: rgba(12, 10, 9, .5); stroke: #fff; stroke-width: 4; stroke-linejoin: round; stroke-dasharray: 9 7; }
+.g-fruit { transform-origin: 200px 200px; } .g-fruit.grow { animation: g-grow .26s cubic-bezier(.2,1.5,.4,1); }
+@keyframes g-grow { from { transform: scale(.94); } }
+.g-piece { transform-origin: 200px 200px; opacity: 0; } .g-piece.fly { animation: g-fly .55s cubic-bezier(.15,.7,.35,1); }
+@keyframes g-fly { 0% { transform: none; opacity: 1; } 60% { opacity: 1; } 100% { transform: translate(var(--x), var(--y)) rotate(var(--r)); opacity: 0; } }
+.g-stage.shake { animation: g-shake .32s; }
+@keyframes g-shake { 20% { transform: translateX(-9px); } 45% { transform: translateX(8px); } 70% { transform: translateX(-5px); } }
+.g-say { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; font: 400 clamp(2.4rem, 9vw, 3.6rem)/1 'Anton', var(--f-disp); text-transform: uppercase; color: #fff; -webkit-text-stroke: 10px #0C0A09; paint-order: stroke fill; opacity: 0; }
+.g-say.pop { animation: g-pop .7s cubic-bezier(.2,1.3,.4,1); } .g-say.bad { color: #FF9A3D; }
+@keyframes g-pop { 0% { opacity: 0; transform: scale(.5) rotate(-6deg); } 25%, 65% { opacity: 1; transform: rotate(-4deg); } 100% { opacity: 0; transform: translateY(-18px) rotate(-4deg); } }
+.game.over .g-say { opacity: 1; transform: rotate(-4deg); }
+.g-hint { min-height: 3em; max-width: 26em; font: 400 .86rem/1.5 var(--f-serif); }
+.g-btn { margin-top: 10px; } .playing .g-btn { visibility: hidden; }
+.facts-btn { margin-top: 40px; }
 
 /* reveal */
 .js .reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
