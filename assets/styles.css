@@ -135,7 +135,7 @@ html:not(.pt) .pt-veil > * { animation-play-state: paused; }
 .hero-title .fact.out { transform: translateY(-.18em); }
 .hero { padding-block: 36px 80px; }
 .hero .hero-grid { align-items: start; }
-.facts { padding-block: clamp(64px, 9vw, 120px); text-align: center; }
+.facts { padding-block: clamp(110px, 14vw, 200px); text-align: center; }
 .fact-tag { display: inline-block; margin: 0 0 34px; padding: 10px 16px; background: var(--tang); color: #0C0A09; border: 3px solid #0C0A09; outline: 2px solid var(--tang); box-shadow: 6px 6px 0 2px #DF4E17; font: 700 .8rem/1 var(--f-sans); letter-spacing: .08em; text-transform: uppercase; }
 .case-hero h1, h1.serif:not(.acc), h2.serif:not(.acc), h3.serif:not(.acc), .hero-title, .hero-hi, .hero-intro p, .logo, .menu a:not(.btn):not([aria-current='page']) { color: var(--hi); }
 .hero-top { display: flex; justify-content: space-between; gap: 16px; padding-block: 16px 36px; flex-wrap: wrap; }
@@ -242,7 +242,7 @@ html:not(.pt) .pt-veil > * { animation-play-state: paused; }
 .dcard .rings { position: absolute; right: -60px; top: 120px; width: 240px; height: 240px; border: 1px solid currentColor; opacity: .25; border-radius: 50%; outline: 1px solid currentColor; outline-offset: 56px; pointer-events: none; }
 
 /* selected work rows */
-.selected { padding-block: clamp(64px, 9vw, 120px) 40px; }
+.selected { padding-block: clamp(64px, 9vw, 120px) 0; }
 .sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; padding-bottom: 24px; border-bottom: 1px solid var(--line); margin-bottom: 8px; }
 .sec-head h1, .sec-head h2, .sec-head h3 { font-size: clamp(1.5rem, 2.8vw, 2.4rem); }
 .big-head { border: 0; margin: 0; }
@@ -265,7 +265,7 @@ html:not(.pt) .pt-veil > * { animation-play-state: paused; }
 .proj-drum { display: block; width: min(86%, 440px); justify-self: center; }
 .proj-cover { display: grid; justify-items: center; }
 .proj-cover .dk-n { display: none; }
-.proj-cover .tv { width: min(100%, 420px); margin-bottom: 0; } .proj-cover .card-media.feed { margin-bottom: 0; }
+.proj-cover .tv { width: min(100%, 350px); margin-bottom: 0; } .proj-cover .card-media.feed { margin-bottom: 0; }
 .proj-drum .dk-wrap { aspect-ratio: 100 / 122; }
 .proj-drum .dk-stage { cursor: pointer; }
 .more-link { display: flex; align-items: center; gap: clamp(14px, 2vw, 28px); padding: 40px 0; border-block: 1px solid var(--line); color: var(--hi); transition: padding .25s, color .25s; }
@@ -378,13 +378,13 @@ main { flex: 1 0 auto; width: 100%; }
 .board > img { inset: 0; width: 100%; height: 100%; }
 .board canvas { left: 0; top: 0; transform-origin: 0 0; }
 .board-glow { z-index: -1; left: -6%; right: -4%; top: 0; bottom: 14%; background: radial-gradient(closest-side, rgba(249, 36, 36, .34), transparent); filter: blur(20px); }
-.tv { --tv: #2a1015; --lit: 0; position: relative; display: block; width: min(100%, 470px); aspect-ratio: 0.774; margin-bottom: 22px; isolation: isolate; }
+.tv { --tv: #2a1015; --lit: 0; position: relative; display: block; width: min(100%, 380px); aspect-ratio: 1100 / 1175; margin-bottom: 34px; isolation: isolate; }
 .tv > * { position: absolute; display: block; pointer-events: none; }
 .tv-set { inset: 0; width: 100%; height: 100%; z-index: 1; }
 .tv-glow { left: -22%; right: -14%; top: -4%; bottom: 8%; background: radial-gradient(closest-side at 44% 48%, var(--tv), transparent); opacity: calc(.08 + var(--lit) * .5); filter: blur(18px); }
 .tv-floor { left: -8%; right: -4%; bottom: -6%; height: 17%; background: radial-gradient(closest-side, var(--tv), transparent); opacity: calc(var(--lit) * .5); filter: blur(8px); }
-.tv-light { inset: 0; z-index: 2; mix-blend-mode: screen; opacity: calc(var(--lit) * .55); background: radial-gradient(ellipse 52% 40% at 38% 41%, var(--tv) 34%, transparent 100%); -webkit-mask: url(tv.webp) 0 0 / 100% 100%; mask: url(tv.webp) 0 0 / 100% 100%; }
-.tv-screen { z-index: 3; left: 14.102%; top: 25.175%; width: 47.975%; height: 30.557%; -webkit-mask: url(tv-screen.png) 0 0 / 100% 100%; mask: url(tv-screen.png) 0 0 / 100% 100%; }
+.tv-light { inset: 0; z-index: 2; mix-blend-mode: screen; opacity: calc(var(--lit) * .55); background: radial-gradient(ellipse 52% 48% at 38% 50%, var(--tv) 34%, transparent 100%); -webkit-mask: url(tv-set.webp) 0 0 / 100% 100%; mask: url(tv-set.webp) 0 0 / 100% 100%; }
+.tv-screen { z-index: 3; left: 14.102%; top: 30.467%; width: 47.975%; height: 36.980%; -webkit-mask: url(tv-screen.png) 0 0 / 100% 100%; mask: url(tv-screen.png) 0 0 / 100% 100%; }
 .tv-screen canvas { display: block; width: 100%; height: 100%; }
 /* Koma Wa Ooo: danfo driving right to left. One loop = 5.2s: roll in, cruise so the posters can be read, voom out, lettering chases it */
 .bus { position: relative; margin-bottom: 22px; container-type: inline-size; }
@@ -551,7 +551,7 @@ main { flex: 1 0 auto; width: 100%; }
   .grid { grid-template-columns: 1fr; row-gap: 56px; }
   .card.off { margin-top: 0; }
   .card-media { width: min(100%, 300px); margin-inline: auto; }
-  .tv { width: min(100%, 340px); margin-inline: auto; }
+  .tv, .proj-cover .tv { width: min(100%, 280px); margin-inline: auto; }
   .card-media.feed { width: min(100%, 330px); }
   .deck { height: auto; display: grid; gap: 0; }
   .deck-sec .deck { height: 590px; }

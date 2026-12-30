@@ -114,7 +114,7 @@ const workDrum = () => `<div class="dk-wrap drum-wrap"><div class="dk-floor"></d
   };
   const workBox = (p) => `<a class="box3d" href="work/${p.slug}.html" draggable="false" aria-label="${esc(p.name)}, view case study"><span class="dk-floor"></span><span class="box-host"></span></a>`;
   const workWood = (p) => `<a class="wood" href="work/${p.slug}.html" draggable="false" aria-label="${esc(p.name)}, view case study"><span class="wood-host"></span></a>`;
-  const workTv = (p) => `<a class="tv" data-tv="${esc(JSON.stringify(p.tv))}" href="work/${p.slug}.html" draggable="false" aria-label="${esc(p.name)}, view case study"><span class="tv-glow"></span><span class="tv-floor"></span><img class="tv-set" src="assets/tv.webp" alt="" width="1100" height="1418" decoding="async" draggable="false"><span class="tv-light"></span><span class="tv-screen"></span></a>`;
+  const workTv = (p) => `<a class="tv" data-tv="${esc(JSON.stringify(p.tv))}" href="work/${p.slug}.html" draggable="false" aria-label="${esc(p.name)}, view case study"><span class="tv-glow"></span><span class="tv-floor"></span><img class="tv-set" src="assets/tv-set.webp" alt="" width="1100" height="1175" decoding="async" draggable="false"><span class="tv-light"></span><span class="tv-screen"></span></a>`;
 
 // ---------- Home ----------
 function home() {
