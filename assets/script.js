@@ -310,12 +310,19 @@
       var a = facts[cur]; cur = (cur + 1) % facts.length; var b = facts[cur];
       a.classList.remove('on'); a.classList.add('out'); a.setAttribute('aria-hidden', 'true');
       b.classList.remove('out'); b.classList.add('on'); b.removeAttribute('aria-hidden');
-      setTimeout(function () { a.classList.remove('out'); }, 950);
+      setTimeout(function () { a.classList.remove('out'); }, 1250);
     };
-    var start = function () { if (!timer && facts.length > 1 && !calm) timer = setInterval(next, 2600); };
+    var start = function () { if (!timer && facts.length > 1 && !calm) timer = setInterval(next, 4200); };
     var stop = function () { clearInterval(timer); timer = null; };
-    start();
-    d.addEventListener('visibilitychange', function () { d.hidden ? stop() : start(); });
+    // on Home the splash covers the first line, so the clock starts once it has cleared
+    var root = d.documentElement, begin = function () {
+      if (!d.hidden) start();
+      d.addEventListener('visibilitychange', function () { d.hidden ? stop() : start(); });
+    };
+    if (root.classList.contains('splash') && window.MutationObserver) {
+      var mo = new MutationObserver(function () { if (!root.classList.contains('splash')) { mo.disconnect(); begin(); } });
+      mo.observe(root, { attributes: true, attributeFilter: ['class'] });
+    } else begin();
   }
 
   // contact form -> mailto (static site, no backend)

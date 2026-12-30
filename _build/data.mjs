@@ -21,6 +21,8 @@ export const site = {
     ['I draw', 'Nigerian', 'nostalgia in', 'bold *vector*'],
     ['Just so you', 'know, orange', 'is *not* my', 'best colour'],
     ['I also design', 'brands,', '*packaging*', 'and apps'],
+    ['I turn small', 'generators &', 'drums into', '*legends*'],
+    ['I gave myself', '*100 days* to', 'learn to draw', 'in vector'],
   ],
   // Cards shown one at a time in the Home hero (first card shows first). [image path under images/, label]. Swap in any project images.
   heroStack: [

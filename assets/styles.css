@@ -134,14 +134,15 @@ html:not(.pt) .pt-veil > * { animation-play-state: paused; }
 
 /* hero */
 .hero-title { display: grid; }
-.hero-title .fact { grid-area: 1 / 1; opacity: 0; transform: translateY(.18em); filter: blur(10px); visibility: hidden; transition: opacity .9s cubic-bezier(.4,0,.2,1), transform .9s cubic-bezier(.4,0,.2,1), filter .9s cubic-bezier(.4,0,.2,1), visibility 0s linear .9s; }
+.hero-title .fact { grid-area: 1 / 1; opacity: 0; transform: translateY(.18em); filter: blur(10px); visibility: hidden; transition: opacity 1.2s cubic-bezier(.4,0,.2,1), transform 1.2s cubic-bezier(.4,0,.2,1), filter 1.2s cubic-bezier(.4,0,.2,1), visibility 0s linear 1.2s; }
 .hero-title .fact.on { opacity: 1; transform: none; filter: none; visibility: visible; transition-delay: 0s; }
 .hero-title .fact.out { transform: translateY(-.18em); }
 .hero { padding-block: 56px 80px; }
 .case-hero h1, h1.serif:not(.acc), h2.serif:not(.acc), h3.serif:not(.acc), .hero-title, .hero-hi, .hero-intro p, .logo, .menu a:not(.btn):not([aria-current='page']) { color: var(--hi); }
 .hero-top { display: flex; justify-content: space-between; gap: 16px; padding-block: 16px 36px; flex-wrap: wrap; }
 .hero-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, .8fr); gap: 56px; align-items: center; }
-.hero-title { font-size: clamp(2.7rem, 6vw, 5.7rem); line-height: 1; }
+.hero-title { font-family: 'Anton', var(--f-disp); font-weight: 400; font-size: clamp(3.4rem, 7.6vw, 7.2rem); line-height: 1.1; letter-spacing: -.005em; }
+.hero-title .squig { text-underline-offset: .07em; }
 .hero-title .fact { text-align: left; }
 .hero-title .ln { display: block; white-space: nowrap; }
 .squig { text-decoration: underline wavy var(--lemon); text-decoration-thickness: .04em; text-underline-offset: .09em; text-decoration-skip-ink: none; -webkit-text-decoration: underline wavy var(--lemon); }
@@ -531,7 +532,7 @@ html:not(.pt) .pt-veil > * { animation-play-state: paused; }
   .hero-stack { max-width: 300px; }
   .selected .big-head { flex-wrap: wrap; gap: 12px 24px; }
   .selected .big-head h2, .selected .big-head .link { white-space: nowrap; }
-  .hero-title { font-size: 10.4vw; }
+  .hero-title { font-size: 15vw; }
   /* small card on the right, so the page stays in view */
   .menu { position: absolute; top: calc(100% + 4px); right: calc(var(--pad) - 6px); width: 176px; flex-direction: column; align-items: stretch; gap: 0; padding: 8px; background: var(--bg2); border: 1px solid var(--line); border-radius: 20px; box-shadow: 0 24px 50px -18px rgba(0, 0, 0, .7); font-size: 1.05rem; z-index: 30; opacity: 0; visibility: hidden; transform: translateY(-8px) scale(.96); transform-origin: 100% 0; transition: opacity .2s, transform .25s cubic-bezier(.2,.8,.2,1), visibility 0s .25s; }
   .menu.open { opacity: 1; visibility: visible; transform: none; transition: opacity .2s, transform .25s cubic-bezier(.2,.8,.2,1); }
