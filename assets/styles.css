@@ -251,7 +251,7 @@ html:not(.pt) .pt-veil > * { animation-play-state: paused; }
 .count { font: italic 400 clamp(1.8rem, 4vw, 3.4rem)/1 var(--f-serif); color: var(--acc); }
 .tally { flex: none; display: flex; align-items: center; gap: 14px; margin: 0 8px 8px 0; padding: 10px 18px 10px 16px; background: var(--lemon); color: #0C0A09; border: 3px solid #0C0A09; outline: 2px solid var(--lemon); box-shadow: 8px 8px 0 2px #DF4E17; }
 .tally b { font: 700 clamp(2rem, 3.6vw, 3.2rem)/.9 var(--f-disp); letter-spacing: -.03em; }
-.tally span { padding-left: 14px; border-left: 3px solid #0C0A09; font: 700 .72rem/1.25 var(--f-sans); letter-spacing: .08em; text-transform: uppercase; }
+.tally span { align-self: stretch; display: grid; align-content: center; padding-left: 14px; border-left: 3px solid #0C0A09; font: 700 .72rem/1.25 var(--f-sans); letter-spacing: .08em; text-transform: uppercase; }
 .tally.pop b { animation: tally .32s cubic-bezier(.2,1.6,.4,1); }
 @keyframes tally { from { transform: translateY(40%) scale(.7); opacity: 0; } }
 .sec-head .count { font-size: clamp(1.4rem, 2.5vw, 2rem); }
@@ -547,7 +547,7 @@ html:not(.pt) .pt-veil > * { animation-play-state: paused; }
   .menu a:not(.btn):active { background: var(--line); }
   .menu .btn { margin: 6px 4px 4px; padding: 11px 15px; }
   .menu-btn { display: grid; }
-  .big-head { align-items: center; gap: 14px; } .big-head h1 { white-space: nowrap; }
+  .big-head { align-items: center; gap: 14px; } .big-head h1 { white-space: nowrap; font-size: min(2.8rem, 11.4vw); }
   .tally { gap: 9px; padding: 8px 11px; margin: 0 7px 0 0; border-width: 2px; box-shadow: 6px 6px 0 2px #DF4E17; } .tally b { font-size: 1.6rem; } .tally span { padding-left: 9px; border-left-width: 2px; font-size: .62rem; }
   .menu-btn[aria-expanded='true'] span:first-child { transform: translateY(4px) rotate(45deg); }
   .menu-btn[aria-expanded='true'] span:last-child { transform: translateY(-4px) rotate(-45deg); }
