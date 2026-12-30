@@ -86,15 +86,12 @@ ${site.lightMode ? `<button class="icon-btn" id="theme" type="button" aria-label
 </div></header>`;
 }
 
-function cta(root) {
-  return `<section class="cta reveal"><div class="wrap">
+// one closing block: the big invitation and the footer bar share a background. Contact skips the invitation, it is already the page title.
+function foot(root, loud = true) {
+  return `<footer class="site-footer">${loud ? `<div class="wrap loud reveal">
 <h2 class="display">Let’s make something loud.</h2>
-<div class="row"><a class="btn btn-dark" href="mailto:${site.email}">Say hello ${I.plane}</a><a class="btn btn-outline-dark" href="${site.behance}" target="_blank" rel="noopener">${site.behance.replace('https://www.', '')} ${I.ext}</a></div>
-</div></section>`;
-}
-
-function foot(root) {
-  return `<footer class="site-footer"><div class="wrap bar">
+<div class="row"><a class="btn btn-white" href="mailto:${site.email}">Say hello ${I.plane}</a><a class="btn btn-ghost" href="${site.behance}" target="_blank" rel="noopener">${site.behance.replace('https://www.', '')} ${I.ext}</a></div>
+</div>` : ''}<div class="wrap bar">
 ${logo(root)}
 <ul class="socials">${site.socials.map(([n, u]) => `<li><a href="${u}" target="_blank" rel="noopener">${n}</a></li>`).join('')}<li><a href="${root}${site.cv}">CV</a></li></ul>
 <p>© ${new Date().getFullYear()} ${site.name}</p>
@@ -156,7 +153,7 @@ ${featured.map(row).join('')}
 <p class="fact-tag">Fun facts</p>
 <h2 class="display hero-title" id="heroTitle">${site.funFacts.map((lines, i) => `<span class="fact${i === 0 ? ' on' : ''}"${i === 0 ? '' : ' aria-hidden="true"'}>${lines.map((l) => `<span class="ln">${esc(l).replace(/\*(.+?)\*/, '<span class="squig">$1</span>')}</span>`).join('')}</span>`).join('')}</h2>
 </div></section>
-</main>` + cta(root) + foot(root);
+</main>` + foot(root);
 }
 
 // ---------- Work index ----------
@@ -188,7 +185,7 @@ ${p.bus ? workBus(p) : p.tv ? workTv(p) : p.billboard ? workBoard(p) : p.saw ? w
 <div class="filters" role="group" aria-label="Filter projects">${site.filters.map((f, i) => `<button type="button" class="chip" data-filter="${esc(f)}" aria-pressed="${i === 0}">${esc(f)}</button>`).join('')}</div>
 </div></section>
 <section class="wrap work-wrap"><div class="grid" id="grid">${projects.map(card).join('')}</div><p class="empty" id="empty" hidden>Nothing here yet.</p></section>
-</main>` + cta(root) + foot(root);
+</main>` + foot(root);
 }
 
 // ---------- About ----------
@@ -210,7 +207,7 @@ ${site.deck.map((d, i) => `<div class="dcard c${i + 1}" role="group" tabindex="0
 </div></section>
 <section class="wrap reveal collabs">${sectionHead('Worked with', `(${pad(about.collabs.length)})`)}
 <ul class="index">${about.collabs.map(([n, r, s]) => s ? `<li><a href="work/${s}.html"><span class="display name">${esc(n)}</span><span class="eyebrow">${esc(r)}</span>${ARROW}</a></li>` : `<li><div class="static"><span class="display name">${esc(n)}</span><span class="eyebrow">${esc(r)}</span></div></li>`).join('')}</ul></section>
-</main>` + cta(root) + foot(root);
+</main>` + foot(root);
 }
 
 // ---------- Contact ----------
@@ -233,7 +230,7 @@ function contactPage() {
 <p class="serif mail"><a href="mailto:${site.email}">${site.email}</a></p>
 <ul class="index slim">${site.socials.map(([n, u]) => `<li><a href="${u}" target="_blank" rel="noopener"><span class="display name">${n}</span>${ARROW}</a></li>`).join('')}</ul></aside>
 </section>
-</main>` + foot(root);
+</main>` + foot(root, false);
 }
 
 // ---------- Case study ----------
@@ -270,7 +267,7 @@ ${stamp(root, `${p.slug}/cover`, `${p.name} / Cover`, p.shape === 'phone' ? '9/1
 <section class="wrap overview reveal">${sectionHead('Overview', '')}<div class="cards">${p.meta.map(([k, v]) => `<div class="mcard"><span class="eyebrow">${esc(k)}</span><b>${esc(v)}</b></div>`).join('')}</div></section>
 ${brief}${note}${quote}${decisions}${principles}${gallery}${refl}${team}${band}
 <section class="wrap reveal"><a class="next" href="${next.slug}.html"><span class="eyebrow">Next project / ${next.n}</span><span class="row2"><span class="display">${esc(next.name)}</span>${ARROW}</span></a></section>
-</main>` + cta(root) + foot(root);
+</main>` + foot(root);
 }
 
 function write(file, html) {
