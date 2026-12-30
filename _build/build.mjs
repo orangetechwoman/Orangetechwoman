@@ -56,6 +56,13 @@ function head({ title, desc, root, page }) {
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="theorange techwoman">
+<meta property="og:image" content="${site.home}/assets/share.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="theorange techwoman logo">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0C0A09">
 <link rel="icon" href="${FAV}">
 <link rel="preconnect" href="https://fonts.googleapis.com">

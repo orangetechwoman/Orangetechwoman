@@ -1,5 +1,6 @@
 // All site content lives here. Edit it, then run:  node _build/build.mjs
 export const site = {
+  home: 'https://orangetechwoman.com', // full address, needed for the picture shown when a link is shared (assets/share.png)
   lightMode: false, // light version is parked, not deleted: set to true and rebuild to bring back the sun button and the white theme
   name: 'Adedoyin Akinsanya',
   handle: 'Orange',
