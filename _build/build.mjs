@@ -194,8 +194,7 @@ ${p.bus ? workBus(p) : p.tv ? workTv(p) : p.billboard ? workBoard(p) : p.saw ? w
   return head({ title: `Work — ${site.name}`, desc: 'All work: retro posters, editorial series, brand identity, packaging and product design by Adedoyin Akinsanya.', root, page: 'work' }) + nav(root, 'work') + `
 <main id="main">
 <section class="page-head glow"><div class="wrap">
-<div class="sec-head big-head"><h1 class="serif">All work</h1><span class="count" id="count">(${pad(projects.length)})</span></div>
-<p class="lede">Retro posters, editorial series and brand work, drawn in vector and finished with a little grain.</p>
+<div class="sec-head big-head"><h1 class="serif">All work</h1><p class="tally" id="count"><b>${pad(projects.length)}</b><span>Projects</span></p></div>
 <div class="filters" role="group" aria-label="Filter projects">${site.filters.map((f, i) => `<button type="button" class="chip" data-filter="${esc(f)}" aria-pressed="${i === 0}">${esc(f)}</button>`).join('')}</div>
 </div></section>
 <section class="wrap work-wrap"><div class="grid" id="grid">${projects.map(card).join('')}</div><p class="empty" id="empty" hidden>Nothing here yet.</p></section>

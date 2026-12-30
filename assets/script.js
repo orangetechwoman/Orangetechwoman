@@ -254,7 +254,7 @@
           card.hidden = !show; if (show) { n++; card.classList.add('in'); }
         });
         stagger();
-        if (count) count.textContent = '(' + String(n).padStart(2, '0') + ')';
+        if (count) { count.querySelector('b').textContent = String(n).padStart(2, '0'); count.querySelector('span').textContent = n === 1 ? 'Project' : 'Projects'; count.classList.remove('pop'); void count.offsetWidth; count.classList.add('pop'); }
         if (empty) empty.hidden = n > 0;
       });
     });
