@@ -287,7 +287,7 @@ html:not(.pt) .pt-veil > * { animation-play-state: paused; }
 
 /* cta */
 .about-hero .sub { margin-top: 12px; font-size: 1rem; color: var(--acc); }
-.cta { background: var(--red); color: var(--ink); padding-block: clamp(64px, 9vw, 120px); }
+.cta { background: #FF6500; color: var(--ink); padding-block: clamp(64px, 9vw, 120px); }
 .cta .display { font-size: clamp(3rem, 10vw, 9.5rem); line-height: .94; max-width: 9em; margin-bottom: 40px; }
 
 /* light version: the closing section and the footer under it are black */
@@ -307,7 +307,11 @@ html:not(.pt) .pt-veil > * { animation-play-state: paused; }
 
 /* footer */
 .site-footer { background: var(--bg2); }
-.site-footer .bar { flex-wrap: wrap; padding-block: 32px; }
+/* the footer always ends the screen: short pages stretch, and pulling past the end shows the footer colour */
+html { background: var(--bg2); }
+body { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+main { flex: 1 0 auto; width: 100%; }
+.site-footer .bar { flex-wrap: wrap; padding-block: 22px; }
 .socials { display: flex; gap: 28px; flex-wrap: wrap; font-weight: 500; font-size: .92rem; margin-inline: auto; }
 .socials a:hover { color: var(--acc); }
 .site-footer p { font-size: .8rem; color: var(--muted); }
