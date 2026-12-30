@@ -52,7 +52,7 @@ function head({ title, desc, root, page }) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
-<meta name="description" content="${esc(desc)}">${page === 'home' ? '\n<meta name="claude:search" content="A multi-page portfolio website for a Nigerian graphic designer and vector illustrator. Visitors browse a Home page, an All work index with filters, twelve project case studies, About and Contact pages. Burgundy, bright red and sand palette with a lemon accent, retro postage-stamp image frames, a fanned card deck and a light or dark theme toggle. Resembles a designer portfolio or personal brand site.">' : ''}
+<meta name="description" content="${esc(desc)}">${page === 'home' ? '\n<meta name="claude:search" content="A multi-page portfolio website for a Nigerian graphic designer and vector illustrator. Visitors browse a Home page, an All work index with filters, twelve project case studies, About and Contact pages. Burgundy, bright red and sand palette with a tangerine accent, retro postage-stamp image frames, a fanned card deck and a light or dark theme toggle. Resembles a designer portfolio or personal brand site.">' : ''}
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:type" content="website">
@@ -60,7 +60,7 @@ function head({ title, desc, root, page }) {
 <link rel="icon" href="${FAV}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?${page === 'home' ? '' : 'family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&'}family=Onest:wght@400;500;600;700;800${page === 'home' ? '&family=Anton&family=DM+Mono' : ''}&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&family=DM+Mono${page === 'home' ? '&family=Anton' : ''}&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="${root}assets/styles.css">
 <script>${site.lightMode ? "try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}" : ''}document.documentElement.classList.add('js');try{var p=+sessionStorage.getItem('pt'),e=Date.now()-p;sessionStorage.removeItem('pt');if(p&&e<20000&&e>=0){document.documentElement.classList.add('pt');document.documentElement.style.setProperty('--pt',-e+'ms');window.__pt=p}}catch(x){}</script>${page === 'home' ? `
 <script>try{var n=(performance.getEntriesByType('navigation')[0]||{}).type,i=document.referrer.indexOf(location.origin+'/')===0;if(/[?&]splash/.test(location.search)||n==='reload'||(n!=='back_forward'&&!i)){document.documentElement.classList.add('splash');setTimeout(function(){document.documentElement.classList.remove('splash')},9000)}}catch(e){}</script>` : ''}
@@ -79,7 +79,7 @@ function nav(root, active) {
 ${logo(root)}
 <nav id="menu" class="menu" aria-label="Main">
 ${l('work.html', 'Work', 'work')}${l('about.html', 'About', 'about')}${l('contact.html', 'Contact', 'contact')}
-<a class="btn btn-lemon btn-sm" href="${root}${site.cv}">My CV ${I.dl}</a>
+<a class="btn btn-tang btn-sm" href="${root}${site.cv}">My CV ${I.dl}</a>
 </nav>
 ${site.lightMode ? `<button class="icon-btn" id="theme" type="button" aria-label="Toggle light and dark theme">${SUN}</button>` : ''}
 <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
@@ -136,7 +136,7 @@ ${p.drum ? `<a class="proj-drum dk-root" data-ry="-32" href="work/${p.slug}.html
 <div>
 <h1 class="sr-only">${esc(site.name)}, visual designer and vector illustrator</h1>
 <div class="hero-intro"><p>I’m Adedoyin, a vector illustrator and designer, retro sucker in love with colors. <span id="typed">People call me Orange.</span></p>
-<div class="row"><a class="btn btn-lemon" href="work.html">View my stuff ${I.arrow}</a><a class="btn btn-sand" href="${site.cv}">My CV ${I.dl}</a></div></div>
+<div class="row"><a class="btn btn-tang" href="work.html">View my stuff ${I.arrow}</a><a class="btn btn-sand" href="${site.cv}">My CV ${I.dl}</a></div></div>
 </div>
 <div class="hero-poster hero-stack dk-root" data-items='${JSON.stringify(site.heroStack.map(([p, l]) => ({ s: root + heroImg(p), l })))}' role="img" aria-label="A 3D collectible case slowly spinning to show illustrations from 100 Days of Illustration">
 <div class="dk-wrap"><div class="dk-floor"></div><div class="dk-stage" tabindex="0"><div class="dk-slab"><div class="dk-face dk-front"><div class="dk-label"><span class="dk-brand"><i></i>theorange<br>techwoman</span><span class="dk-t">${esc(site.heroStack[0][1])}</span><span class="dk-n">01</span></div><div class="dk-card"><div class="slot"><img class="loaded" src="${root}${heroImg(site.heroStack[0][0])}" alt="${esc(site.heroStack[0][1])}" decoding="async"></div></div><span class="dk-sheen"></span></div><div class="dk-face dk-back"><div class="dk-label"><span class="dk-brand"><i></i>theorange<br>techwoman</span><span class="dk-t">${esc(site.heroStack[1][1])}</span><span class="dk-n">02</span></div><div class="dk-card"><div class="slot"><img class="loaded" src="${root}${heroImg(site.heroStack[1][0])}" alt="${esc(site.heroStack[1][1])}" decoding="async"></div></div><span class="dk-sheen"></span></div><i class="dk-side dk-sl"></i><i class="dk-side dk-sr"></i><i class="dk-side dk-st"></i><i class="dk-side dk-sb"></i></div></div></div>
@@ -200,7 +200,7 @@ function aboutPage() {
 <div><h1 class="serif big">${esc(about.heading)}</h1><p class="serif sub">${esc(about.sub)}</p></div>
 ${stamp(root, 'about/portrait', 'Portrait', '4/5', 'tilt', 'Portrait of Adedoyin')}
 </div></section>
-<section class="wrap about-body reveal"><div class="bio">${about.bio.map((p) => `<p>${esc(p)}</p>`).join('')}<p class="avail"><span class="dot"></span>${esc(about.availability)}</p><div class="row"><a class="btn btn-lemon" href="${site.cv}">My CV ${I.dl}</a><a class="btn btn-outline" href="contact.html">Get in touch ${I.plane}</a></div></div>
+<section class="wrap about-body reveal"><div class="bio">${about.bio.map((p) => `<p>${esc(p)}</p>`).join('')}<p class="avail"><span class="dot"></span>${esc(about.availability)}</p><div class="row"><a class="btn btn-tang" href="${site.cv}">My CV ${I.dl}</a><a class="btn btn-outline" href="contact.html">Get in touch ${I.plane}</a></div></div>
 <div><h2 class="eyebrow" style="margin-bottom:14px">Toolbox</h2><ul class="tags big">${about.toolbox.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div></section>
 <section class="deck-sec glow"><div class="wrap">
 <p class="eyebrow">(What I do)</p><h2 class="serif big">Five ways I make noise.</h2>
@@ -226,7 +226,7 @@ function contactPage() {
 <label>Your name<input id="f-name" name="name" autocomplete="name" required></label>
 <label>Your email<input id="f-email" name="email" type="email" autocomplete="email" required></label>
 <label>What are we making?<textarea id="f-msg" name="msg" rows="6" required></textarea></label>
-<button class="btn btn-lemon" type="submit">Send email ${I.plane}</button>
+<button class="btn btn-tang" type="submit">Send email ${I.plane}</button>
 <p class="note" id="formNote" role="status"></p>
 </form>
 <aside><h2 class="eyebrow">Or find me here</h2>
@@ -258,13 +258,13 @@ function caseStudy(p, i) {
   const gallery = `<section class="wrap gallery">${sectionHead(p.galleryTitle, '')}<div class="gal">${cells.map((k) => `<figure class="reveal"${p.pos?.[k] ? ` style="--pos:${p.pos[k]}"` : ''}>${stamp(root, at(k), `${p.name} / ${k === 'cover' ? 'Cover' : pad(k)}`, p.galAr || ar, 'mini')}</figure>`).join('')}</div></section>`;
   const refl = p.reflections ? `<section class="wrap refl reveal">${sectionHead('What I took from it', '')}<div class="three">${p.reflections.map((r, k) => `<div><span class="num">${pad(k + 1)}</span><h3 class="serif">${esc(r[0])}</h3><p>${esc(r[1])}</p></div>`).join('')}</div></section>` : '';
   const team = p.team ? `<section class="wrap team reveal">${sectionHead('The team', `(${pad(p.team.length)})`)}<ul>${p.team.map(([n, r]) => `<li><span class="serif">${esc(n)}</span><span class="eyebrow">${esc(r)}</span></li>`).join('')}</ul></section>` : '';
-  const band = `<section class="wrap reveal"><div class="band"><div><p class="eyebrow">Full project</p><p class="serif">${esc(p.urlLabel)}</p></div><a class="btn btn-lemon" href="${p.url}" target="_blank" rel="noopener">Open on Behance ${I.ext}</a></div></section>`;
+  const band = `<section class="wrap reveal"><div class="band"><div><p class="eyebrow">Full project</p><p class="serif">${esc(p.urlLabel)}</p></div><a class="btn btn-tang" href="${p.url}" target="_blank" rel="noopener">Open on Behance ${I.ext}</a></div></section>`;
   return head({ title: `${p.name} — ${site.name}`, desc: p.intro, root, page: 'case' }) + nav(root, 'work') + `
 <main id="main" class="case">
 <section class="page-head glow case-hero"><div class="wrap hero-grid">
 <div><a class="back" href="../work.html">← Back to work</a><p class="eyebrow acc">Case study ${p.n} / ${pad(projects.length)}</p>
 <h1 class="display case-title">${title}</h1><p class="lede">${esc(p.intro)}</p>
-<div class="row"><a class="btn btn-lemon" href="${p.url}" target="_blank" rel="noopener">View on Behance ${I.ext}</a></div></div>
+<div class="row"><a class="btn btn-tang" href="${p.url}" target="_blank" rel="noopener">View on Behance ${I.ext}</a></div></div>
 ${stamp(root, `${p.slug}/cover`, `${p.name} / Cover`, p.shape === 'phone' ? '9/19' : '4/5', p.shape === 'phone' ? 'narrow' : '', `${p.name} cover`, true)}
 </div></section>
 <section class="wrap overview reveal">${sectionHead('Overview', '')}<div class="cards">${p.meta.map(([k, v]) => `<div class="mcard"><span class="eyebrow">${esc(k)}</span><b>${esc(v)}</b></div>`).join('')}</div></section>

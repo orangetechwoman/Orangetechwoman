@@ -22,13 +22,13 @@ function label(k) {
     g.fillStyle = k.bg; g.fillRect(0, 0, 1024, 420); g.fillStyle = k.ink; g.textBaseline = 'middle';
     for (const o of [0, 512]) { // printed twice round the bottle
       g.save(); g.translate(o + 256, 210); g.rotate(-Math.PI / 2); g.textAlign = 'center';
-      if (k.script) { g.font = 'italic 700 74px "Bodoni Moda", Georgia, serif'; g.fillText(k.n, 0, -26, 390); g.font = 'italic 700 58px "Bodoni Moda", Georgia, serif'; g.fillText('gummies', 0, 36); }
+      if (k.script) { g.font = 'italic 700 74px Georgia, serif'; g.fillText(k.n, 0, -26, 390); g.font = 'italic 700 58px Georgia, serif'; g.fillText('gummies', 0, 36); }
       else { g.font = '700 92px Onest, Arial, sans-serif'; g.fillText(k.n, 0, -42, 392); g.font = '600 25px Onest, Arial, sans-serif'; g.fillText(k.s, 0, 84, 380); for (let i = 0; i < 4; i++) { g.beginPath(); g.arc(-84 + i * 56, 38, 15, 0, 7); g.fill(); } }
       g.restore();
     }
     t.needsUpdate = true;
   };
-  paint(); if (document.fonts) Promise.all(['700 92px Onest', 'italic 700 74px "Bodoni Moda"'].map((f) => document.fonts.load(f))).then(paint, () => {});
+  paint(); if (document.fonts) Promise.all(['700 92px Onest'].map((f) => document.fonts.load(f))).then(paint, () => {});
   return t;
 }
 function bottle(k) {
