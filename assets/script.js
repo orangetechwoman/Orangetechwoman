@@ -338,6 +338,10 @@
     } else go();
   }
 
+  // iPhone Safari: colour behind the floating address bar follows the footer (see .at-end in styles.css)
+  var bar = d.querySelector('.site-footer .bar');
+  if (bar && window.IntersectionObserver) new IntersectionObserver(function (e) { d.documentElement.classList.toggle('at-end', e[e.length - 1].isIntersecting); }).observe(bar);
+
   // Play page
   var play = d.getElementById('game');
   if (play) import('./game.js').then(function (m) { m.default(play); });

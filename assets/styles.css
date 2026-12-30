@@ -19,7 +19,7 @@
 }
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--bg); color: var(--fg); font: 400 clamp(15px, 1.1vw, 18px)/1.6 var(--f-sans); transition: background .3s, color .3s; overflow-x: hidden; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 400 clamp(15px, 1.1vw, 18px)/1.6 var(--f-sans); transition: color .3s; overflow-x: hidden; }
 img { max-width: 100%; display: block; }
 a { color: inherit; text-decoration: none; }
 ul, ol { list-style: none; margin: 0; padding: 0; }
@@ -66,8 +66,8 @@ h1, h2, h3, p, blockquote, figure { margin: 0; }
 .filters { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
 
 /* between pages: the orange takes one slow breath */
-.pt-veil { position: fixed; inset: 0; z-index: 900; display: grid; place-items: center; background: var(--bg); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .22s ease, visibility 0s .22s; }
-.pt .pt-veil { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity .18s ease; }
+.pt-veil { position: fixed; inset: 0; z-index: 900; display: grid; place-items: center; background-color: transparent; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .22s ease, visibility 0s .22s, background-color 0s .22s; }
+.pt .pt-veil { background-color: var(--bg); opacity: 1; visibility: visible; pointer-events: auto; transition: opacity .18s ease; }
 .pt-veil > * { grid-area: 1 / 1; width: clamp(38px, 3.4vw, 46px); aspect-ratio: 1; }
 .pt-veil svg { animation: pt-beat 1.2s ease-in-out var(--pt, 0ms) infinite; }
 html:not(.pt) .pt-veil > * { animation-play-state: paused; }
@@ -311,9 +311,13 @@ html:not(.pt) .pt-veil > * { animation-play-state: paused; }
 .btn-ghost:hover { background: #fff; color: #0C0A09; }
 /* the footer always ends the screen: short pages stretch, and pulling past the end matches its last colour */
 html { background: #2B1206; }
+/* iPhone Safari (iOS 26) paints the area behind its floating address bar with the body background-COLOUR. The page's black is laid over it as an image,
+   so script.js can turn that colour into the footer's last shade when the footer is on screen (.at-end) without anything on the page changing. */
+body { background-color: var(--bg); background-image: linear-gradient(var(--bg), var(--bg)); }
+.at-end body { background-color: #2B1206; }
 body { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
 main { flex: 1 0 auto; width: 100%; }
-.site-footer .bar { flex-wrap: wrap; gap: 12px 24px; padding-block: 14px 10px; }
+.site-footer .bar { flex-wrap: wrap; padding-block: 32px; }
 .socials { display: flex; gap: 28px; flex-wrap: wrap; font-weight: 500; font-size: .92rem; margin-inline: auto; }
 .socials a:hover { color: var(--acc); }
 .site-footer p { font-size: .8rem; color: var(--muted); }
