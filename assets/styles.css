@@ -310,7 +310,7 @@ html:not(.pt) .pt-veil > * { animation-play-state: paused; }
 .btn-ghost { background: transparent; border: 1.5px solid #fff; color: #fff; box-shadow: none; }
 .btn-ghost:hover { background: #fff; color: #0C0A09; }
 /* the footer always ends the screen: short pages stretch, and pulling past the end matches its last colour */
-html { background: #2B1206; }
+html { background: #0C0A09; } html.at-end { background: #2B1206; }
 /* iPhone Safari (iOS 26) paints the area behind its floating address bar with the body background-COLOUR. The page's black is laid over it as an image,
    so script.js can turn that colour into the footer's last shade when the footer is on screen (.at-end) without anything on the page changing. */
 body { background-color: var(--bg); background-image: linear-gradient(var(--bg), var(--bg)); }
