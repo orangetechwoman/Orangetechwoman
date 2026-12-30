@@ -55,7 +55,7 @@ function head({ title, desc, root, page }) {
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Onest:wght@400;500;600;700&family=Ojuju:wght@700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="${root}assets/styles.css">
 <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}document.documentElement.classList.add('js')</script>${page === 'home' ? `
-<script>try{var q=/[?&]splash/.test(location.search);if(q||!sessionStorage.getItem('splash')){sessionStorage.setItem('splash',1);document.documentElement.classList.add('splash');setTimeout(function(){document.documentElement.classList.remove('splash')},12000)}}catch(e){}</script>` : ''}
+<script>try{var n=(performance.getEntriesByType('navigation')[0]||{}).type,i=document.referrer.indexOf(location.origin+'/')===0;if(/[?&]splash/.test(location.search)||n==='reload'||(n!=='back_forward'&&!i)){document.documentElement.classList.add('splash');setTimeout(function(){document.documentElement.classList.remove('splash')},12000)}}catch(e){}</script>` : ''}
 </head>
 <body data-page="${page}">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="lg" viewBox="0 0 174 44"><path id="lgm" fill="#DF4E17" d="${LOGO.mark}"/><path id="lgw" fill="currentColor" d="${LOGO.word}"/></symbol></svg>

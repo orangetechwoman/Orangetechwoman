@@ -1,4 +1,4 @@
-// Opening splash (Home only, once per visit; add ?splash to the address to replay). Drawn on one canvas, no downloads.
+// Opening splash (Home only: on every arrival and every refresh, not when coming back from another page of the site). Drawn on one canvas, no downloads.
 // Logo geometry comes from the header's own <symbol id="lg">.
 (function () {
   var d = document, H = d.documentElement; if (!H.classList.contains('splash')) return;
