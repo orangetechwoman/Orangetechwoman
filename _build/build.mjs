@@ -39,7 +39,7 @@ const stamp = (root, path, label, ar, cls = '', alt = '', first = false) => `<fi
 // Opening splash (Home): every arrival and refresh, not when coming from another page of the site. ?splash replays it. All timing is in styles.css (.sp), 3.5 s in all.
 const C = 'M43.574 21.787A21.787 21.787 0 1 1 0 21.787A21.787 21.787 0 1 1 43.574 21.787Z';
 const SPLASH = `<div class="sp" aria-hidden="true"><svg viewBox="0 0 174 44">
-<g class="sp-o"><circle class="sp-r" cx="21.787" cy="21.787" r="21.787"/><g class="sp-b"><path d="${LOGO.mark}"/><path class="sp-f" d="${C}"/><g class="sp-w"><path d="M43.574 21.787A21.787 21.787 0 0 0 34.829 4.334L23.715 19.207C22.92 20.272 23.679 21.787 25.008 21.787Z"/></g></g></g>
+<g class="sp-o"><g class="sp-b"><path d="${LOGO.mark}"/><path class="sp-f" d="${C}"/><g class="sp-w"><path d="M43.574 21.787A21.787 21.787 0 0 0 34.829 4.334L23.715 19.207C22.92 20.272 23.679 21.787 25.008 21.787Z"/></g></g></g>
 <g class="sp-t"><path d="${LOGO.word}"/></g></svg></div>
 <script>(function(){var h=document.documentElement,s=document.querySelector('.sp');function end(){h.classList.remove('splash');s.remove();removeEventListener('keydown',skip)}function skip(){(s.getAnimations?s.getAnimations({subtree:true}):[]).forEach(function(a){if(/^sp-(out|blur)$/.test(a.animationName)&&a.currentTime<2880)a.currentTime=2880})}
 if(!h.classList.contains('splash'))return s.remove();s.addEventListener('animationend',function(e){if(e.animationName==='sp-out')end()});s.addEventListener('pointerdown',skip);addEventListener('keydown',skip);
@@ -67,7 +67,7 @@ function head({ title, desc, root, page }) {
 </head>
 <body data-page="${page}">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="lg" viewBox="0 0 174 44"><path id="lgm" fill="#DF4E17" d="${LOGO.mark}"/><path id="lgw" fill="currentColor" d="${LOGO.word}"/></symbol></svg>
-<div class="pt-veil" aria-hidden="true"><i></i><i></i><svg viewBox="0 0 43.6 43.6"><path fill="#DF4E17" d="${LOGO.mark}"/></svg></div>
+<div class="pt-veil" aria-hidden="true"><svg viewBox="0 0 43.6 43.6"><path fill="#DF4E17" d="${LOGO.mark}"/></svg></div>
 ${page === 'home' ? SPLASH : ''}<a class="skip" href="#main">Skip to content</a>`;
 }
 
