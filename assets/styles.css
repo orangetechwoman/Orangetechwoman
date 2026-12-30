@@ -82,18 +82,18 @@ html:not(.pt) .pt-veil > * { animation-play-state: paused; }
 @keyframes pt-beat { 0%, 100% { transform: scale(1); } 45% { transform: scale(1.16); } }
 @keyframes pt-ring { 0% { transform: scale(.9); opacity: .3; } 100% { transform: scale(2.1); opacity: 0; } }
 
-/* opening splash (Home), just under 2 s: orange pops in, a piece is cut off, it settles, the name comes in from the right, one pulse, blur into the page */
+/* opening splash (Home), 3.5 s: orange pops in, a piece is cut off, it settles, the name comes in from the right, one pulse, blur into the page */
 .splash, .splash body { overflow: hidden; }
 .sp { display: none; }
-.splash .sp { position: fixed; inset: 0; z-index: 999; display: grid; place-items: center; background: #0C0A09; cursor: pointer; animation: sp-out .36s ease-in-out 1.5s both; }
-.sp svg { width: min(56vw, 400px); height: auto; overflow: visible; fill: #DF4E17; animation: sp-blur .3s ease-in 1.5s both; }
+.splash .sp { position: fixed; inset: 0; z-index: 999; display: grid; place-items: center; background: #0C0A09; cursor: pointer; animation: sp-out .54s ease-in-out 2.88s both; }
+.sp svg { width: min(37vw, 400px); height: auto; overflow: visible; fill: #DF4E17; animation: sp-blur .44s ease-in 2.88s both; }
 .sp-o, .sp-b, .sp-r, .sp-w { transform-box: view-box; transform-origin: 21.787px 21.787px; }
-.sp-o { animation: sp-in .24s cubic-bezier(.2,1.5,.4,1) both, sp-settle .32s cubic-bezier(.6,0,.15,1) .64s forwards; }
-.sp-f { animation: sp-hide .01s linear .3s both; }
-.sp-w { animation: sp-cut .36s cubic-bezier(.3,0,.5,1) .3s both; }
-.sp-t { fill: #fff; animation: sp-name .3s cubic-bezier(.15,.8,.25,1) .96s both; }
-.sp-b { animation: sp-pulse .28s ease-in-out 1.24s both; }
-.sp-r { opacity: 0; animation: sp-ring .36s ease-out 1.27s forwards; }
+.sp-o { animation: sp-in .4s cubic-bezier(.2,1.5,.4,1) both, sp-settle .55s cubic-bezier(.6,0,.15,1) 1.18s forwards; }
+.sp-f { animation: sp-hide .01s linear .55s both; }
+.sp-w { animation: sp-cut .65s cubic-bezier(.3,0,.5,1) .55s both; }
+.sp-t { fill: #fff; animation: sp-name .55s cubic-bezier(.15,.8,.25,1) 1.76s both; }
+.sp-b { animation: sp-pulse .52s ease-in-out 2.34s both; }
+.sp-r { opacity: 0; animation: sp-ring .6s ease-out 2.4s forwards; }
 @keyframes sp-in { from { transform: translate(65.2px, 0) scale(0); } to { transform: translate(65.2px, 0) scale(2.1); } }
 @keyframes sp-settle { from { transform: translate(65.2px, 0) scale(2.1); } to { transform: none; } }
 @keyframes sp-hide { to { opacity: 0; } }
