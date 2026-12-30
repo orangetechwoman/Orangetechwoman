@@ -73,10 +73,22 @@ ${page === 'home' ? SPLASH : ''}<a class="skip" href="#main">Skip to content</a>
 
 const logo = (root) => `<a class="logo" href="${root}index.html" aria-label="theorange techwoman, home"><svg viewBox="0 0 174 44" width="123" height="31" aria-hidden="true"><use href="#lg"/></svg></a>`;
 
+// Home header tag: "Orange Wrapped 2026" as a twisted sweet wrapper
+const WRAPPED = (() => {
+  const Y = [4, 9, 14, 19, 25, 30, 35, 40], X = [6, 1, 6, 1, 1, 6, 1, 6];
+  const fan = Y.map((y, i) => `${X[i]} ${y}`).join('L');
+  const end = `<path d="M30 15L${fan}L30 29Z" fill="#FF8A1F"/>` + [0, 2, 4, 6].map((i) => `<path d="M30 ${15 + i * 1.9}L${X[i]} ${Y[i]}L${X[i + 1]} ${Y[i + 1]}L30 ${17 + i * 1.9}Z" fill="${i % 4 ? '#E8560C' : '#FFB366'}"/>`).join('');
+  return `<span class="wrapped" role="img" aria-label="Orange Wrapped 2026"><svg viewBox="0 0 200 44" aria-hidden="true"><defs><linearGradient id="wrG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFB45E"/><stop offset=".45" stop-color="#FF8A1F"/><stop offset="1" stop-color="#F2620F"/></linearGradient><clipPath id="wrC"><rect x="25" y="5" width="150" height="34" rx="11"/></clipPath></defs>
+<g class="wr-e">${end}</g><g transform="translate(200 0) scale(-1 1)"><g class="wr-e">${end}</g></g>
+<g clip-path="url(#wrC)"><rect x="25" y="5" width="150" height="34" fill="url(#wrG)"/><path d="M29 5q5 17 0 34M171 5q-5 17 0 34" stroke="#C9440A" stroke-width="1.4" fill="none"/><rect class="wr-s" x="-30" y="-6" width="16" height="60" fill="#fff" opacity=".6"/></g>
+<rect x="128" y="11" width="37" height="22" rx="4" fill="#0C0A09"/><g font-family="Anton, Impact, sans-serif" font-size="16"><text x="37" y="28" textLength="85" lengthAdjust="spacingAndGlyphs" fill="#0C0A09">ORANGE WRAPPED</text><text x="133" y="28" textLength="27" lengthAdjust="spacingAndGlyphs" fill="#FF9A3D">2026</text></g></svg></span>`;
+})();
+
 function nav(root, active) {
   const l = (href, label, key) => `<a href="${root}${href}"${active === key ? ' aria-current="page"' : ''}>${label}</a>`;
   return `<header class="site-header"><div class="wrap bar">
 ${logo(root)}
+${active === 'home' ? WRAPPED : ''}
 <nav id="menu" class="menu" aria-label="Main">
 ${l('work.html', 'Work', 'work')}${l('about.html', 'About', 'about')}${l('contact.html', 'Contact', 'contact')}
 <a class="btn btn-tang btn-sm" href="${root}${site.cv}">My CV ${I.dl}</a>

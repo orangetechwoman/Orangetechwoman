@@ -102,6 +102,14 @@ html:not(.pt) .pt-veil > * { animation-play-state: paused; }
 .menu { display: flex; align-items: center; gap: 36px; font-weight: 500; font-size: .95rem; }
 .menu a:not(.btn)[aria-current='page'] { color: var(--acc); }
 .menu a:not(.btn):hover { color: var(--acc); }
+.wrapped { flex: none; display: block; width: 172px; transform-origin: 50% 50%; animation: wr-wig 5s ease-in-out 5s infinite; }
+.wrapped svg { display: block; width: 100%; height: auto; overflow: visible; }
+.wr-e { transform-box: view-box; transform-origin: 30px 22px; animation: wr-twist 5s ease-in-out 5s infinite; }
+.wr-s { transform: skewX(-20deg); animation: wr-shine 5s ease-in-out 5s infinite; }
+/* every 5 s: the ends twist, the sweet gives a shake, a shine runs across the foil */
+@keyframes wr-wig { 0%, 16%, 100% { transform: none; } 4% { transform: rotate(-3deg) scale(1.03); } 8% { transform: rotate(2.5deg) scale(1.03); } 12% { transform: rotate(-1deg); } }
+@keyframes wr-twist { 0%, 18%, 100% { transform: none; } 5% { transform: scaleY(.45); } 10% { transform: scaleY(1.12); } }
+@keyframes wr-shine { 0%, 6% { transform: translateX(0) skewX(-20deg); } 24%, 100% { transform: translateX(250px) skewX(-20deg); } }
 .icon-btn { background: none; border: 0; color: var(--fg); cursor: pointer; padding: 6px; display: grid; place-items: center; }
 .menu-btn { display: none; gap: 6px; }
 .menu-btn span { display: block; width: 26px; height: 2px; background: currentColor; transition: .25s; }
@@ -546,7 +554,8 @@ main { flex: 1 0 auto; width: 100%; }
   .tally { gap: 9px; padding: 8px 11px; margin: 0 7px 0 0; border-width: 2px; box-shadow: 6px 6px 0 2px #DF4E17; } .tally b { font-size: 1.6rem; } .tally span { padding-left: 9px; border-left-width: 2px; font-size: .62rem; }
   .menu-btn[aria-expanded='true'] span:first-child { transform: translateY(4px) rotate(45deg); }
   .menu-btn[aria-expanded='true'] span:last-child { transform: translateY(-4px) rotate(-45deg); }
-  .site-header .bar { gap: 16px; }
+  .site-header .bar { gap: 14px; }
+  .wrapped { width: clamp(112px, 38vw, 152px); }
   .logo svg { width: 98px; height: auto; }
   .grid { grid-template-columns: 1fr; row-gap: 56px; }
   .card.off { margin-top: 0; }
