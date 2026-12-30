@@ -101,12 +101,36 @@
     window.addEventListener('resize', function () { if (box.open) size(); });
   })();
 
-  // reveal on scroll
-  var rev = d.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window) {
-    var ro = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); ro.unobserve(e.target); } }); }, { threshold: .08 });
-    rev.forEach(function (el) { ro.observe(el); });
-  } else rev.forEach(function (el) { el.classList.add('in'); });
+  // the page rises in: every block floats up slowly as it is scrolled to (.rise in styles.css), neighbours one after the other
+  (function () {
+    d.querySelectorAll('.reveal').forEach(function (el) { el.classList.remove('reveal'); });
+    if (!('IntersectionObserver' in window) || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+    var html = d.documentElement, covered = function () { return html.classList.contains('splash') || html.classList.contains('pt'); };
+    var painted = !covered() && window.performance && performance.getEntriesByType && performance.getEntriesByType('paint').length > 0;
+    var list = [].slice.call(d.querySelectorAll('.hero-intro, .hero-poster, .sec-head, .page-head .big, .page-head .lede, .filters, .card, .proj-row, .more-link, .fact-tag, .hero-title, .go-play, .about-hero > *, .about-body > *, .deck-sec .eyebrow, .deck-sec .big, .deck, .index li, .contact > *, .case-hero .hero-grid > *, .mcard, .brief > *, .pull, .decision > *, .gal > *, .three > *, .team li, .principles li, .band, .next, .loud > *'));
+    // one rise at a time: skip anything sitting inside a block that already rises
+    list = list.filter(function (el) { return !list.some(function (o) { return o !== el && o.contains(el); }); });
+    // on a slow line the top of the page may already be showing: leave that part alone rather than blink it out
+    if (painted) list = list.filter(function (el) { return el.getBoundingClientRect().top > window.innerHeight; });
+    list.forEach(function (el) { el.classList.add('rise'); });
+    var tidy = function (el) { el.classList.remove('rise', 'up'); el.style.removeProperty('--late'); };
+    var watch = function () {
+      var io = new IntersectionObserver(function (es) {
+        var n = 0;
+        es.forEach(function (e) {
+          if (!e.isIntersecting && !(e.boundingClientRect.bottom < 0 && e.boundingClientRect.height)) return;
+          var el = e.target; io.unobserve(el);
+          if (!e.isIntersecting) { tidy(el); return; } // already scrolled past
+          var late = Math.min(n++, 6) * 110; el.style.setProperty('--late', late + 'ms'); el.classList.add('up');
+          setTimeout(function () { tidy(el); }, late + 1700);
+        });
+      }, { threshold: .01 });
+      list.forEach(function (el) { io.observe(el); });
+    };
+    if (covered() && window.MutationObserver) {
+      var mo = new MutationObserver(function () { if (!covered()) { mo.disconnect(); watch(); } }); mo.observe(html, { attributes: true, attributeFilter: ['class'] });
+    } else watch();
+  })();
 
 
   // 3D slabs (Home hero + Work cards): spin by themselves, drag to spin. With data-items (hero) the hidden side swaps to the next illustration
@@ -248,7 +272,7 @@
         chips.forEach(function (x) { x.setAttribute('aria-pressed', String(x === c)); });
         grid.querySelectorAll('.card').forEach(function (card) {
           var show = f === 'All' || card.getAttribute('data-filters').split('|').indexOf(f) > -1;
-          card.hidden = !show; if (show) { n++; card.classList.add('in'); }
+          card.hidden = !show; if (show) n++;
         });
         stagger();
         if (count) { count.querySelector('b').textContent = String(n).padStart(2, '0'); count.querySelector('span').textContent = n === 1 ? 'Project' : 'Projects'; count.classList.remove('pop'); void count.offsetWidth; count.classList.add('pop'); }
@@ -263,7 +287,7 @@
       var bar = d.querySelector('.filters');
       if (scroll && bar) setTimeout(function () { bar.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 120);
     };
-    fromHash(true);
+    fromHash(!window.__top); // a refresh always starts at the top (see <head>)
     window.addEventListener('hashchange', function () { fromHash(true); });
   }
 
