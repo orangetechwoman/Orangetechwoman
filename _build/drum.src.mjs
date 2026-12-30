@@ -15,7 +15,7 @@ const canvas = (w, h) => { const c = document.createElement('canvas'); c.width =
 function skin() {
   const S = 1024, [c, g] = canvas(S, S), t = tex(c);
   const arc = (str, size, rad, top) => {
-    g.font = `700 ${size}px Ojuju, Onest, sans-serif`;
+    g.font = `800 ${size}px Onest, sans-serif`;
     const gap = size * .05, w = [...str].map((ch) => g.measureText(ch).width + gap), sum = w.reduce((x, y) => x + y, 0), dir = top ? 1 : -1;
     let ang = -dir * sum / rad / 2;
     [...str].forEach((ch, i) => { ang += dir * w[i] / rad / 2; g.save(); g.rotate(ang); g.translate(0, top ? -rad : rad); g.fillText(ch, 0, 0); g.restore(); ang += dir * w[i] / rad / 2; });
@@ -27,7 +27,7 @@ function skin() {
     t.needsUpdate = true;
   };
   paint();
-  if (document.fonts) document.fonts.load('700 100px Ojuju', 'STUDY').then(paint, () => {});
+  if (document.fonts) document.fonts.load('800 100px Onest', 'STUDY').then(paint, () => {});
   return t;
 }
 
