@@ -314,15 +314,28 @@
     };
     var start = function () { if (!timer && facts.length > 1 && !calm) timer = setInterval(next, 4200); };
     var stop = function () { clearInterval(timer); timer = null; };
-    // on Home the splash covers the first line, so the clock starts once it has cleared
-    var root = d.documentElement, begin = function () {
-      if (!d.hidden) start();
-      d.addEventListener('visibilitychange', function () { d.hidden ? stop() : start(); });
-    };
-    if (root.classList.contains('splash') && window.MutationObserver) {
-      var mo = new MutationObserver(function () { if (!root.classList.contains('splash')) { mo.disconnect(); begin(); } });
-      mo.observe(root, { attributes: true, attributeFilter: ['class'] });
-    } else begin();
+    // only runs while the section is on screen, so the first line is there when you arrive
+    var seen = false, sync = function () { seen && !d.hidden ? start() : stop(); };
+    d.addEventListener('visibilitychange', sync);
+    if (window.IntersectionObserver) new IntersectionObserver(function (e) { seen = e[e.length - 1].isIntersecting; sync(); }, { threshold: .35 }).observe(title);
+    else { seen = true; sync(); }
+  }
+
+  // Home intro: the last sentence types itself out, once the splash has cleared. The space is kept, so nothing jumps.
+  var typed = d.getElementById('typed');
+  if (typed && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+    var words = typed.textContent, html = d.documentElement, n = 0;
+    typed.innerHTML = '<span class="sr-only"></span><span aria-hidden="true"><span></span><i class="caret"></i><span class="ghost"></span></span>';
+    typed.firstChild.textContent = words;
+    var shown = typed.lastChild.firstChild, ghost = typed.lastChild.lastChild;
+    var put = function () { shown.textContent = words.slice(0, n); ghost.textContent = words.slice(n); };
+    var type = function () { n++; put(); if (n < words.length) setTimeout(type, 38); else typed.classList.add('done'); };
+    var go = function () { setTimeout(type, 450); };
+    put();
+    if (html.classList.contains('splash') && window.MutationObserver) {
+      var mo = new MutationObserver(function () { if (!html.classList.contains('splash')) { mo.disconnect(); go(); } });
+      mo.observe(html, { attributes: true, attributeFilter: ['class'] });
+    } else go();
   }
 
   // contact form -> mailto (static site, no backend)
