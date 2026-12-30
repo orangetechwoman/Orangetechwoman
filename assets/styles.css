@@ -84,17 +84,17 @@ html:not(.pt) .pt-veil > * { animation-play-state: paused; }
 .splash .sp { position: fixed; inset: 0; z-index: 999; display: grid; place-items: center; background: #0C0A09; cursor: pointer; animation: sp-out .54s ease-in-out 2.88s both; }
 .sp svg { width: min(37vw, 400px); height: auto; overflow: visible; fill: #DF4E17; animation: sp-blur .44s ease-in 2.88s both; }
 .sp-o, .sp-b, .sp-w { transform-box: view-box; transform-origin: 21.787px 21.787px; }
-.sp-o { animation: sp-in .4s cubic-bezier(.2,1.5,.4,1) both, sp-settle .55s cubic-bezier(.6,0,.15,1) 1.18s forwards; }
-.sp-f { animation: sp-hide .01s linear .55s both; }
-.sp-w { animation: sp-cut .65s cubic-bezier(.3,0,.5,1) .55s both; }
-.sp-t { fill: #fff; animation: sp-name .46s cubic-bezier(.15,.8,.25,1) 1.76s both; }
-.sp-b { animation: sp-pulse .8s ease-in-out 2.16s both; }
+.sp-o { animation: sp-in .24s cubic-bezier(.2,1.5,.4,1) both, sp-settle .36s cubic-bezier(.6,0,.15,1) .62s forwards; }
+.sp-f { animation: sp-hide .01s linear .28s both; }
+.sp-w { animation: sp-cut .36s cubic-bezier(.3,0,.5,1) .28s both; }
+.sp-t { fill: #fff; animation: sp-name .44s cubic-bezier(.15,.8,.25,1) 1s both; }
+.sp-b { animation: sp-pulse 1.4s ease-in-out 1.46s both; }
 @keyframes sp-in { from { transform: translate(65.2px, 0) scale(0); } to { transform: translate(65.2px, 0) scale(2.1); } }
 @keyframes sp-settle { from { transform: translate(65.2px, 0) scale(2.1); } to { transform: none; } }
 @keyframes sp-hide { to { opacity: 0; } }
 @keyframes sp-cut { 0% { transform: none; opacity: 1; } 55% { opacity: 1; } 100% { transform: translate(26px, -13px) rotate(14deg); opacity: 0; } }
 @keyframes sp-name { from { transform: translateX(70px); opacity: 0; } to { transform: none; opacity: 1; } }
-@keyframes sp-pulse { 50% { transform: scale(1.12); } }
+@keyframes sp-pulse { 50% { transform: scale(1.14); } }
 @keyframes sp-blur { to { filter: blur(14px); opacity: 0; transform: scale(1.06); } }
 @keyframes sp-out { 0% { background: rgba(12, 10, 9, 1); -webkit-backdrop-filter: blur(22px); backdrop-filter: blur(22px); } 45% { background: rgba(12, 10, 9, .35); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); } 100% { background: rgba(12, 10, 9, 0); -webkit-backdrop-filter: blur(0); backdrop-filter: blur(0); } }
 
