@@ -255,17 +255,17 @@ html:not(.pt) .pt-veil > * { animation-play-state: paused; }
 .tally.pop b { animation: tally .32s cubic-bezier(.2,1.6,.4,1); }
 @keyframes tally { from { transform: translateY(40%) scale(.7); opacity: 0; } }
 .sec-head .count { font-size: clamp(1rem, 1.6vw, 1.3rem); }
-.proj-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: center; padding-block: 56px; border-top: 1px solid var(--line); }
+.proj-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(16px, 4vw, 56px); align-items: center; padding-block: clamp(22px, 2.6vw, 36px); border-top: 1px solid var(--line); }
 .proj-row.flip .proj-text { order: 2; }
-.proj-text { display: grid; gap: 16px; justify-items: start; max-width: 32em; }
-.proj-text h3 { font-size: clamp(2rem, 4.2vw, 4rem); line-height: 1; }
+.proj-text { display: grid; gap: 14px; justify-items: start; max-width: 32em; }
+.proj-text h3 { font-size: clamp(1.35rem, 3.4vw, 3.2rem); line-height: 1; }
 .proj-media { display: flex; gap: 28px; align-items: flex-end; }
 .proj-media .main { flex: 0 0 56%; } .proj-media .alt { flex: 1; }
 .selected { overflow-x: clip; }
-.proj-drum { display: block; width: min(86%, 440px); justify-self: center; }
+.proj-drum { display: block; width: min(82%, 250px); justify-self: center; }
 .proj-cover { display: grid; justify-items: center; }
 .proj-cover .dk-n { display: none; }
-.proj-cover .tv { width: min(100%, 350px); margin-bottom: 0; } .proj-cover .card-media.feed { margin-bottom: 0; }
+.proj-cover .tv { width: min(100%, 270px); margin-bottom: 0; } .proj-cover .card-media.feed { width: min(92%, 260px); margin-bottom: 0; }
 .proj-drum .dk-wrap { aspect-ratio: 100 / 122; }
 .proj-drum .dk-stage { cursor: pointer; }
 .more-link { display: flex; align-items: center; gap: clamp(14px, 2vw, 28px); padding: 40px 0; border-block: 1px solid var(--line); color: var(--hi); transition: padding .25s, color .25s; }
@@ -305,7 +305,7 @@ html:not(.pt) .pt-veil > * { animation-play-state: paused; }
 html { background: #2B1206; }
 body { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
 main { flex: 1 0 auto; width: 100%; }
-.site-footer .bar { flex-wrap: wrap; padding-block: 22px; }
+.site-footer .bar { flex-wrap: wrap; gap: 12px 24px; padding-block: 14px 10px; }
 .socials { display: flex; gap: 28px; flex-wrap: wrap; font-weight: 500; font-size: .92rem; margin-inline: auto; }
 .socials a:hover { color: var(--acc); }
 .site-footer p { font-size: .8rem; color: var(--muted); }
@@ -511,7 +511,7 @@ main { flex: 1 0 auto; width: 100%; }
 
 /* responsive */
 @media (max-width: 1000px) {
-  .hero-grid, .case-hero .hero-grid, .about-hero, .about-body, .contact, .brief, .decision, .proj-row { grid-template-columns: 1fr; gap: 40px; }
+  .hero-grid, .case-hero .hero-grid, .about-hero, .about-body, .contact, .brief, .decision { grid-template-columns: 1fr; gap: 40px; }
   .hero-poster { justify-self: start; max-width: 380px; }
   /* hero text centred on tablet and mobile */
   .hero-grid { text-align: center; justify-items: center; }
@@ -523,7 +523,7 @@ main { flex: 1 0 auto; width: 100%; }
   .hero-intro { margin-inline: auto; justify-items: center; }
   .hero-grid .row { justify-content: center; }
   .hero-poster, .hero-stack { justify-self: center; margin-left: 0; margin-right: 0; }
-  .proj-row.flip .proj-text, .decision.flip .dmedia { order: 0; }
+  .decision.flip .dmedia { order: 0; }
   .cards { grid-template-columns: repeat(2, 1fr); }
   .gal { grid-template-columns: repeat(4, 1fr); gap: 6px; }
   .case .gal .stamp { border-radius: 8px; }
@@ -551,7 +551,9 @@ main { flex: 1 0 auto; width: 100%; }
   .grid { grid-template-columns: 1fr; row-gap: 56px; }
   .card.off { margin-top: 0; }
   .card-media { width: min(100%, 300px); margin-inline: auto; }
-  .tv, .proj-cover .tv { width: min(100%, 280px); margin-inline: auto; }
+  /* Home: name and artwork stay side by side, so two projects fit on a phone screen */
+  .proj-text { gap: 11px; } .proj-text h3 { font-size: min(1.35rem, 5.4vw); } .proj-text .tags { gap: 5px; } .proj-text .tags li { padding: 4px 9px; font-size: .68rem; } .proj-text .link { font-size: .85rem; }
+  .tv { width: min(100%, 280px); margin-inline: auto; }
   .card-media.feed { width: min(100%, 330px); }
   .deck { height: auto; display: grid; gap: 0; }
   .deck-sec .deck { height: 590px; }
