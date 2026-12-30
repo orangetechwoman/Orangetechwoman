@@ -70,6 +70,18 @@ h1, h2, h3, p, blockquote, figure { margin: 0; }
 [data-theme='light'] .chip[aria-pressed='true'] { background: var(--burg); color: #fff; border-color: var(--burg); }
 .filters { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
 
+/* between pages: the orange pulses for about a second */
+.pt-veil { position: fixed; inset: 0; z-index: 900; display: grid; place-items: center; background: var(--bg); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .22s ease, visibility 0s .22s; }
+.pt .pt-veil { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity .18s ease; }
+.pt-veil > * { grid-area: 1 / 1; width: clamp(64px, 7vw, 92px); aspect-ratio: 1; }
+.pt-veil i { border-radius: 50%; background: #DF4E17; opacity: 0; }
+.pt-veil svg { animation: pt-beat .5s cubic-bezier(.4,0,.3,1) var(--pt, 0ms) infinite; }
+.pt-veil i { animation: pt-ring 1s ease-out var(--pt, 0ms) infinite; }
+.pt-veil i + i { animation-delay: calc(var(--pt, 0ms) - .5s); }
+html:not(.pt) .pt-veil > * { animation-play-state: paused; }
+@keyframes pt-beat { 0%, 100% { transform: scale(1); } 45% { transform: scale(1.2); } }
+@keyframes pt-ring { 0% { transform: scale(.9); opacity: .38; } 100% { transform: scale(2.5); opacity: 0; } }
+
 /* opening splash (Home) */
 .splash, .splash body { overflow: hidden; }
 .splash body::before { content: ''; position: fixed; inset: 0; z-index: 998; background: #0C0A09; }

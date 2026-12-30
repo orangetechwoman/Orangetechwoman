@@ -12,6 +12,25 @@
     try { localStorage.setItem('theme', next); } catch (e) {}
   });
 
+  // between pages: show the pulsing orange, then let the next page finish the beat (about 1 s in all)
+  (function () {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { root.classList.remove('pt'); return; }
+    var ptt; if (window.__pt) ptt = setTimeout(function () { root.classList.remove('pt'); }, Math.max(260, 1000 - (Date.now() - window.__pt)));
+    var clean = function (p) { return p.replace(/index\.html$/, '').replace(/\.html$/, ''); };
+    d.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target === '_blank' || a.hasAttribute('download')) return;
+      var u = new URL(a.href, location.href);
+      if (u.origin !== location.origin || clean(u.pathname) === clean(location.pathname) || /\.(?!html$)\w+$/.test(u.pathname)) return;
+      e.preventDefault(); clearTimeout(ptt); root.style.setProperty('--pt', '0ms');
+      d.querySelectorAll('.pt-veil > *').forEach(function (n) { n.style.animationName = 'none'; void n.offsetWidth; n.style.animationName = ''; });
+      root.classList.add('pt'); try { sessionStorage.setItem('pt', Date.now()); } catch (x) {}
+      setTimeout(function () { location.href = u.href; }, 230);
+      setTimeout(function () { root.classList.remove('pt'); }, 15000);
+    });
+    window.addEventListener('pageshow', function (e) { if (e.persisted) root.classList.remove('pt'); });
+  })();
+
   // mobile menu
   var mb = d.getElementById('menuBtn'), menu = d.getElementById('menu');
   if (mb && menu) {
