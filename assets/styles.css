@@ -518,6 +518,7 @@ h1, h2, h3, p, blockquote, figure { margin: 0; }
   .menu-btn[aria-expanded='true'] span:first-child { transform: translateY(4px) rotate(45deg); }
   .menu-btn[aria-expanded='true'] span:last-child { transform: translateY(-4px) rotate(-45deg); }
   .site-header .bar { gap: 16px; }
+  .logo svg { width: 98px; height: auto; }
   .grid { grid-template-columns: 1fr; row-gap: 56px; }
   .card.off { margin-top: 0; }
   .card-media { width: min(100%, 300px); margin-inline: auto; }
