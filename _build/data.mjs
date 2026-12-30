@@ -39,7 +39,6 @@ export const site = {
   standIns: {
    
   },
-  strengths: ['Vector illustration', 'Brand identity & systems', 'Social & campaign assets', 'Short-form video & motion'],
   marquee: ['Retro posters', 'Vector illustration', 'Brand identity', 'Social campaigns', 'Packaging', 'Product design'],
   homeFeatured: ['afrika', '100-days-of-illustration', 'fresh-cookie-lab-ads'], // projects shown big on Home, in this order
   deck: [

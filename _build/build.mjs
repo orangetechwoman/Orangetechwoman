@@ -147,25 +147,12 @@ ${p.drum ? `<a class="proj-drum dk-root" data-ry="-32" href="work/${p.slug}.html
 </section>
 <div class="marquee" aria-hidden="true"><div class="track">${[0, 1].map(() => `<span>${site.marquee.map((m) => `${esc(m)} <i>•</i> `).join('')}</span>`).join('')}</div></div>
 
-<section class="deck-sec glow"><div class="wrap">
-<p class="eyebrow">(What I do)</p><h2 class="serif big">Five ways I make noise.</h2>
-<div class="deck" id="deck" aria-label="What I do. Click a card to bring it to the front">
-${site.deck.map((d, i) => `<div class="dcard c${i + 1}" role="group" tabindex="0" aria-label="${esc(d[2])}. Click or press Enter to bring this card to the front"><span class="top"><span class="n serif">${d[0]}</span><span class="pill">${esc(d[1])}</span></span><span class="rings" aria-hidden="true"></span><span class="bot"><b class="display">${esc(d[2])}</b><span>${esc(d[3])}</span></span><a class="go" href="work.html${d[4] && d[4] !== 'All' ? '#filter=' + encodeURIComponent(d[4]) : ''}" aria-label="See ${esc(d[2])} work">${ARROW}</a></div>`).join('')}
-</div>
-</div></section>
-
 <section class="wrap selected"><div class="sec-head big-head"><h2 class="serif">Some work</h2></div>
 ${featured.map(row).join('')}
 <a class="more-link" href="work.html"><span class="serif">More work</span>${ARROW}</a>
 </section>
 
 <section class="quote glow reveal"><div class="wrap"><blockquote class="serif">${esc(site.quote[0])}</blockquote><p class="serif who">${esc(site.quote[1])}</p></div></section>
-
-<section class="teaser reveal"><div class="wrap">
-<div><p class="eyebrow">(About)</p><h2 class="serif big">Hi, I’m Adedoyin</h2><p class="serif sub">Visual designer, vector illustrator</p></div>
-<div><p>I always look to push visual boundaries, try stuff out, learn and build sharp brands. Retro posters, brand identity and campaign assets, drawn in vector with a love for local stories.</p>
-<div class="row"><a class="btn btn-outline" href="about.html">More about me ${I.user}</a><a class="btn btn-lemon" href="${site.cv}">My CV ${I.dl}</a></div></div>
-</div></section>
 </main>` + cta(root) + foot(root);
 }
 
@@ -211,8 +198,13 @@ function aboutPage() {
 ${stamp(root, 'about/portrait', 'Portrait', '4/5', 'tilt', 'Portrait of Adedoyin')}
 </div></section>
 <section class="wrap about-body reveal"><div class="bio">${about.bio.map((p) => `<p>${esc(p)}</p>`).join('')}<p class="avail"><span class="dot"></span>${esc(about.availability)}</p><div class="row"><a class="btn btn-lemon" href="${site.cv}">My CV ${I.dl}</a><a class="btn btn-outline" href="contact.html">Get in touch ${I.plane}</a></div></div>
-<div><h2 class="eyebrow">What I do</h2><ol class="strengths solo">${site.strengths.map((s, i) => `<li><span class="serif">${esc(s)}</span><span class="idx">${pad(i + 1)}</span></li>`).join('')}</ol>
-<h2 class="eyebrow" style="margin-top:48px">Toolbox</h2><ul class="tags big">${about.toolbox.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div></section>
+<div><h2 class="eyebrow" style="margin-bottom:14px">Toolbox</h2><ul class="tags big">${about.toolbox.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div></section>
+<section class="deck-sec glow"><div class="wrap">
+<p class="eyebrow">(What I do)</p><h2 class="serif big">Five ways I make noise.</h2>
+<div class="deck" id="deck" aria-label="What I do. Click a card to bring it to the front">
+${site.deck.map((d, i) => `<div class="dcard c${i + 1}" role="group" tabindex="0" aria-label="${esc(d[2])}. Click or press Enter to bring this card to the front"><span class="top"><span class="n serif">${d[0]}</span><span class="pill">${esc(d[1])}</span></span><span class="rings" aria-hidden="true"></span><span class="bot"><b class="display">${esc(d[2])}</b><span>${esc(d[3])}</span></span><a class="go" href="work.html${d[4] && d[4] !== 'All' ? '#filter=' + encodeURIComponent(d[4]) : ''}" aria-label="See ${esc(d[2])} work">${ARROW}</a></div>`).join('')}
+</div>
+</div></section>
 <section class="wrap reveal collabs">${sectionHead('Worked with', `(${pad(about.collabs.length)})`)}
 <ul class="index">${about.collabs.map(([n, r, s]) => s ? `<li><a href="work/${s}.html"><span class="display name">${esc(n)}</span><span class="eyebrow">${esc(r)}</span>${ARROW}</a></li>` : `<li><div class="static"><span class="display name">${esc(n)}</span><span class="eyebrow">${esc(r)}</span></div></li>`).join('')}</ul></section>
 </main>` + cta(root) + foot(root);
