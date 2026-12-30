@@ -75,7 +75,7 @@ export default function box(root) {
   const tuck = new Group(); tuck.position.set(0, 0, D); lid.add(tuck); panel(W - .08, TH * .7, .44, 2, T('tuck.jpg', Math.PI), tuck).position.z = .22;
   const ears = [['earl.webp', 1], ['earr.webp', -1]].map(([f, s]) => { const e = new Group(); e.position.set(s * (W / 2 - .02), 0, D / 2); lid.add(e); const t = T(f, Math.PI), q = .46, a = new Mesh(new PlaneGeometry(q, D - .06), mat({ map: t, transparent: true, alphaTest: .5 })), b = new Mesh(new PlaneGeometry(q, D - .06), mat({ color: IN, alphaMap: null, map: null, transparent: true, side: DoubleSide })); a.material.side = DoubleSide; a.rotation.x = -Math.PI / 2; a.position.x = s * q / 2; e.add(a); b.visible = false; e.userData.s = s; return e; });
 
-  let raf = 0, on = false, ready = false, clock = 0, last = 0, Wd = 0; const LOOP = 7.8;
+  let raf = 0, on = false, ready = false, clock = 0, last = 0, Wd = 0, said = 0; const LOOP = 7.8;
   const draw = () => {
     if (!ready) return; const w = host.clientWidth, h = host.clientHeight; if (w && w !== Wd) { Wd = w; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
     const t = still ? 4 : clock % LOOP, turn = ez((t - 1.3) / 1.6) + ez((t - 5.9) / 1.6), op = ez((t - 2.1) / 1.4) - ez((t - 5.1) / 1.3);
@@ -85,7 +85,7 @@ export default function box(root) {
     bottles.forEach((p) => { p.visible = op > .01; });
     renderer.render(scene, cam);
   };
-  const frame = (n) => { clock += Math.min(.05, (n - last) / 1000); last = n; draw(); raf = on && !document.hidden ? requestAnimationFrame(frame) : 0; };
+  const frame = (n) => { clock += Math.min(.05, (n - last) / 1000); last = n; const c = clock % LOOP, m = c >= 5.1 ? 2 : c >= 2.1 ? 1 : 0; if (m !== said) { if (m) root.dispatchEvent(new CustomEvent('snd', { detail: m > 1 ? 'close' : 'open' })); said = m; } draw(); raf = on && !document.hidden ? requestAnimationFrame(frame) : 0; };
   const go = () => { if (!raf && on && ready && !document.hidden) { if (still) draw(); else { last = performance.now(); raf = requestAnimationFrame(frame); } } };
   Promise.all(jobs).then(() => { ready = true; host.appendChild(renderer.domElement); root.classList.add('on'); draw(); go(); }, () => {});
   document.addEventListener('visibilitychange', go); addEventListener('resize', () => { if (!raf) draw(); });

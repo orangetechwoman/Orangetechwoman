@@ -78,10 +78,10 @@ const WRAPPED = (() => {
   const Y = [4, 9, 14, 19, 25, 30, 35, 40], X = [6, 1, 6, 1, 1, 6, 1, 6];
   const fan = Y.map((y, i) => `${X[i]} ${y}`).join('L');
   const end = `<path d="M30 15L${fan}L30 29Z" fill="#FF8A1F"/>` + [0, 2, 4, 6].map((i) => `<path d="M30 ${15 + i * 1.9}L${X[i]} ${Y[i]}L${X[i + 1]} ${Y[i + 1]}L30 ${17 + i * 1.9}Z" fill="${i % 4 ? '#E8560C' : '#FFB366'}"/>`).join('');
-  return `<span class="wrapped" role="img" aria-label="Orange Wrapped 2026"><svg viewBox="0 0 110 44" aria-hidden="true"><defs><linearGradient id="wrG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFB45E"/><stop offset=".45" stop-color="#FF8A1F"/><stop offset="1" stop-color="#F2620F"/></linearGradient><clipPath id="wrC"><rect x="25" y="4" width="60" height="36" rx="12"/></clipPath></defs>
+  return `<a class="wrapped" href="wrapped.html" aria-label="Orange Wrapped 2026"><svg viewBox="0 0 110 44" aria-hidden="true"><defs><linearGradient id="wrG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFB45E"/><stop offset=".45" stop-color="#FF8A1F"/><stop offset="1" stop-color="#F2620F"/></linearGradient><clipPath id="wrC"><rect x="25" y="4" width="60" height="36" rx="12"/></clipPath></defs>
 <g class="wr-e">${end}</g><g transform="translate(110 0) scale(-1 1)"><g class="wr-e">${end}</g></g>
 <g clip-path="url(#wrC)"><rect x="25" y="4" width="60" height="36" fill="url(#wrG)"/><path d="M29 4q5 18 0 36M81 4q-5 18 0 36" stroke="#C9440A" stroke-width="1.4" fill="none"/><rect class="wr-s" x="-30" y="-6" width="14" height="60" fill="#fff" opacity=".6"/></g>
-<text x="35.500" y="30.500" font-family="Anton, Impact, sans-serif" font-size="22" textLength="39" lengthAdjust="spacingAndGlyphs" fill="#0C0A09">2026</text></svg></span>`;
+<text x="35.500" y="30.500" font-family="Anton, Impact, sans-serif" font-size="22" textLength="39" lengthAdjust="spacingAndGlyphs" fill="#0C0A09">2026</text></svg></a>`;
 })();
 
 function nav(root, active) {
@@ -169,7 +169,7 @@ ${featured.map(row).join('')}
 <section class="facts glow" id="facts"><div class="wrap">
 <p class="fact-tag">Fun facts</p>
 <h2 class="display hero-title" id="heroTitle">${site.funFacts.map((lines, i) => `<span class="fact${i === 0 ? ' on' : ''}"${i === 0 ? '' : ' aria-hidden="true"'}>${lines.map((l) => `<span class="ln">${esc(l).replace(/\*(.+?)\*/, '<span class="squig">$1</span>')}</span>`).join('')}</span>`).join('')}</h2>
-<a class="go-play" href="play.html"><svg viewBox="72 72 256 256" aria-hidden="true"><defs><g id="pF">${FRUIT}</g><clipPath id="pA"><path d="M200 200L${pt(17, 190)}A190 190 0 1 1 ${pt(-53, 190)}Z"/></clipPath><clipPath id="pB"><path d="M200 204L${pt(-54, 190)}A190 190 0 0 1 ${pt(18, 190)}Z"/></clipPath></defs><g clip-path="url(#pA)"><use href="#pF"/></g><g class="gp-cut"><g clip-path="url(#pB)"><use href="#pF"/></g></g></svg><span><small>Think you’re sharp?</small><b>Play orange</b></span></a>
+<a class="go-play" href="play.html"><svg viewBox="72 72 256 256" aria-hidden="true"><defs><g id="pF">${FRUIT}</g><clipPath id="pA"><path d="M200 200L${pt(17, 190)}A190 190 0 1 1 ${pt(-53, 190)}Z"/></clipPath><clipPath id="pB"><path d="M200 204L${pt(-54, 190)}A190 190 0 0 1 ${pt(18, 190)}Z"/></clipPath></defs><g clip-path="url(#pA)"><use href="#pF"/></g><g class="gp-cut"><g clip-path="url(#pB)"><use href="#pF"/></g></g></svg><b>Play orange</b></a>
 </div></section>
 </main>` + foot(root);
 }
@@ -185,7 +185,7 @@ function work() {
   const SPK = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5Z"/><path class="on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="offx" d="m16 9.5 5 5m0-5-5 5"/></svg>';
   // same plate as the others, held at one angle, with a social feed scrolling inside; the set is printed twice so the loop has no seam
   const workBoard = (p) => `<a class="board" data-shows="${p.billboard}" href="work/${p.slug}.html" draggable="false" aria-label="${esc(p.name)}, view case study"><span class="board-glow"></span><img src="assets/billboard.webp" alt="" width="1377" height="1134" decoding="async" draggable="false"></a>`;
-  const workBus = (p) => `<div class="bus"><a class="bus-scene" href="work/${p.slug}.html" draggable="false" aria-label="${esc(p.name)}, view case study"><span class="bus-voom" aria-hidden="true">${[...'KOMA WA OOO'].map((c, i) => `<i style="--i:${i}">${c === ' ' ? '&nbsp;' : c}</i>`).join('')}</span><span class="bus-road"></span><span class="bus-run">${busSvg}<span class="bus-smoke"><i></i><i></i><i></i></span><span class="bus-lines"><i></i><i></i><i></i></span></span></a><button class="bus-sound" type="button" aria-pressed="false" aria-label="Bus sound">${SPK}<span>Sound off</span></button></div>`;
+  const workBus = (p) => `<div class="bus"><a class="bus-scene" href="work/${p.slug}.html" draggable="false" aria-label="${esc(p.name)}, view case study"><span class="bus-voom" aria-hidden="true">${[...'KOMA WA OOO'].map((c, i) => `<i style="--i:${i}">${c === ' ' ? '&nbsp;' : c}</i>`).join('')}</span><span class="bus-road"></span><span class="bus-run">${busSvg}<span class="bus-smoke"><i></i><i></i><i></i></span><span class="bus-lines"><i></i><i></i><i></i></span></span></a></div>`;
   // a real 3D DVD: shiny side, printed side, and a rim built from strips so it has true thickness
   const workDisc = (p) => {
     const pal = [[249, 36, 36], [255, 138, 43], [247, 233, 74], [255, 243, 176], [209, 192, 165], [91, 18, 38]];
@@ -193,9 +193,10 @@ function work() {
     const rim = (n, cls) => Array.from({ length: n }, (_, i) => `<i class="${cls}" style="--a:${(360 / n * i).toFixed(2)}deg;background:${tone((i / n * 2) % 1)}"></i>`).join('');
     return `<div class="dk-wrap cd-wrap"><div class="dk-floor"></div><div class="dk-stage"><div class="cd-tilt"><div class="dk-slab cd"><div class="cd-face cd-shine"><span class="cd-hub"></span></div><div class="cd-face cd-print"><img src="assets/nostalgia-disc.jpg" alt="" width="1200" height="1200" decoding="async" draggable="false"><span class="cd-hub"></span></div>${rim(48, 'cd-o')}${rim(20, 'cd-i')}</div></div></div></div>`;
   };
+  const kit = (p) => p.bus ? 'bus' : p.tv ? 'tv' : p.billboard ? 'board' : p.saw ? 'saw' : p.box ? 'box' : p.drum ? 'drum' : p.disc ? 'gen' : ''; // which sounds in assets/sound.js
   const card = (p) => `<article class="card reveal" data-filters="${esc(p.filters.join('|'))}">
 ${p.bus ? workBus(p) : p.tv ? workTv(p) : p.billboard ? workBoard(p) : p.saw ? workWood(p) : p.box ? workBox(p) : p.feed ? workFeed(p) : `<a class="card-media dk-root"${p.drum ? ' data-ry="-32"' : p.disc ? ' data-ry="150"' : ''} href="work/${p.slug}.html" draggable="false" aria-label="${esc(p.name)}, view case study">${p.disc ? workDisc(p) : p.drum ? workDrum() : workSlab(p)}</a>`}
-<div class="card-text"><span class="num">${p.n}</span><div><h2 class="display">${esc(p.name)}</h2><p class="eyebrow">${esc(p.type)}</p><p>${esc(p.blurb)}</p>${tags(p.tags, p)}<a class="link" href="work/${p.slug}.html">View case study ${ARROW}</a></div></div></article>`;
+<div class="card-text"><span class="num">${p.n}</span>${kit(p) ? `<button class="snd-btn" type="button" data-kit="${kit(p)}" aria-pressed="false" aria-label="Sound for ${esc(p.name)}">${SPK}</button>` : ''}<div><h2 class="display">${esc(p.name)}</h2><p class="eyebrow">${esc(p.type)}</p><p>${esc(p.blurb)}</p>${tags(p.tags, p)}<a class="link" href="work/${p.slug}.html">View case study ${ARROW}</a></div></div></article>`;
   return head({ title: `Work — ${site.name}`, desc: 'All work: retro posters, editorial series, brand identity, packaging and product design by Adedoyin Akinsanya.', root, page: 'work' }) + nav(root, 'work') + `
 <main id="main">
 <section class="page-head glow"><div class="wrap">
@@ -250,6 +251,13 @@ function playPage() {
 <p class="sr-only g-live" role="status"></p>
 </section>
 </main>` + foot(root, false);
+}
+
+// ---------- Wrapped (empty for now: put the content inside <main>) ----------
+function wrappedPage() {
+  const root = '';
+  return head({ title: `Orange Wrapped 2026 — ${site.name}`, desc: 'Orange Wrapped 2026 by theorange techwoman.', root, page: 'wrapped' }) + nav(root, 'wrapped') + `
+<main id="main" class="wrapped-page"><h1 class="sr-only">Orange Wrapped 2026</h1></main>` + foot(root);
 }
 
 // ---------- Contact ----------
@@ -323,10 +331,11 @@ write('work.html', work());
 write('about.html', aboutPage());
 write('contact.html', contactPage());
 write('play.html', playPage());
+write('wrapped.html', wrappedPage());
 projects.forEach((p, i) => { write(`work/${p.slug}.html`, caseStudy(p, i)); mkdirSync(join(OUT, 'images', p.slug), { recursive: true }); });
 mkdirSync(join(OUT, 'images', 'about'), { recursive: true });
 
 // image checklist
 const list = ['# Images to add', '', 'Drop JPG, WebP or PNG files into the folders below using exactly these names (the site tries .jpg, .webp, .png, .jpeg). Export at about 1600px on the long edge. Anything missing shows a labelled placeholder.', '', 'Each project folder needs `cover` plus the numbered gallery images. Images `01` to `03` are also used in the Key decisions rows, and `02` also appears next to the cover on the Home page.', '', '- `images/about/portrait`', ...projects.map((p) => `- **${p.name}**: \`images/${p.slug}/\` → \`cover\`, \`01\` to \`${pad(p.gallery)}\`${p.slug === 'naija-nostalgia' ? ' (cover is also the Home hero poster)' : ''}`)];
 writeFileSync(join(OUT, 'IMAGES.md'), list.join('\n') + '\n');
-console.log('built', 5 + projects.length, 'pages');
+console.log('built', 6 + projects.length, 'pages');

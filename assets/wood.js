@@ -90,8 +90,12 @@ export default function wood(root) {
     const p = cl((clock % LOOP - T0[i]) / SAW[i]), c = CUTS[i], x = mix(c.a[0], c.b[0], p), y = mix(c.a[1], c.b[1], p); if (x < X0 || x > X1 || y < Y0 || y > Y1) return;
     for (let n = 0; n < 5; n++) if (Math.random() < dt * 40) dust.push({ x, y, vx: (Math.random() - .5) * 420 + c.o[0] * 130, vy: -Math.random() * 330 + c.o[1] * 60, r: 3 + Math.random() * 6, l: .55 + Math.random() * .55, c: ['#E2B981', '#C9955A', '#F0D3A4', '#A9713B'][Math.random() * 4 | 0] });
   };
+  const say = (d) => root.dispatchEvent(new CustomEvent('snd', { detail: d })); let lastTurn = -1, lastCur = -1;
   const frame = (t) => {
     const dt = Math.min(.05, (t - last) / 1000); last = t; clock += dt; const cur = draw(); if (cur >= 0) puff(cur, dt);
+    // sound.js: a stroke each time the saw turns round, a knock when an offcut comes away
+    const turn = cur >= 0 ? Math.floor(clock % LOOP * 17 / Math.PI + .5) : -1; if (turn >= 0 && turn !== lastTurn) say(['stroke', turn % 2 === 0]); lastTurn = turn;
+    if (lastCur >= 0 && cur !== lastCur) say('drop'); lastCur = cur;
     dust = dust.filter((d) => (d.l -= dt) > 0); for (const d of dust) { d.vy += 1300 * dt; d.x += d.vx * dt; d.y += d.vy * dt; }
     raf = on && !document.hidden ? requestAnimationFrame(frame) : 0;
   };

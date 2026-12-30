@@ -209,34 +209,31 @@
     new IntersectionObserver(function (es) { f.classList.toggle('go', es[es.length - 1].isIntersecting); }, { threshold: .05 }).observe(f);
   });
 
-  // Koma Wa Ooo bus: drives only while on screen; the engine sound is made here and stays off until asked for (browsers block sound before a click)
+  // Koma Wa Ooo bus: drives only while on screen, and tells sound.js when it roars off
   d.querySelectorAll('.bus').forEach(function (bus) {
-    var btn = bus.querySelector('.bus-sound'), run = bus.querySelector('.bus-run'), ac = null, on = false, vis = false;
-    var voom = function () {
-      if (!on || !ac || !vis || d.hidden) return;
-      var t = ac.currentTime + .02, L = 2.3, out = ac.createGain(), lp = ac.createBiquadFilter(), pan = ac.createStereoPanner ? ac.createStereoPanner() : null;
-      lp.type = 'lowpass'; lp.Q.value = 4; lp.frequency.setValueAtTime(260, t); lp.frequency.exponentialRampToValueAtTime(1500, t + .75); lp.frequency.exponentialRampToValueAtTime(180, t + L);
-      out.gain.setValueAtTime(.0001, t); out.gain.exponentialRampToValueAtTime(.34, t + .5); out.gain.setValueAtTime(.34, t + .8); out.gain.exponentialRampToValueAtTime(.0001, t + L);
-      [[1, 'sawtooth', .5], [1.012, 'sawtooth', .4], [.5, 'square', .35]].forEach(function (v) {
-        var o = ac.createOscillator(), g = ac.createGain(); o.type = v[1]; g.gain.value = v[2];
-        o.frequency.setValueAtTime(58 * v[0], t); o.frequency.exponentialRampToValueAtTime(168 * v[0], t + .8); o.frequency.exponentialRampToValueAtTime(74 * v[0], t + L);
-        o.connect(g); g.connect(lp); o.start(t); o.stop(t + L);
-      });
-      // engine flutter
-      var lfo = ac.createOscillator(), lg = ac.createGain(), am = ac.createGain(); lfo.type = 'sine'; lfo.frequency.setValueAtTime(17, t); lfo.frequency.linearRampToValueAtTime(34, t + .8); lg.gain.value = .3; am.gain.value = .7;
-      lfo.connect(lg); lg.connect(am.gain); lfo.start(t); lfo.stop(t + L); lp.connect(am); am.connect(out);
-      if (pan) { pan.pan.setValueAtTime(.2, t); pan.pan.linearRampToValueAtTime(-.9, t + 1.3); out.connect(pan); pan.connect(ac.destination); } else out.connect(ac.destination);
-    };
-    var timer = 0, arm = function () { clearTimeout(timer); timer = setTimeout(voom, 3050); };
-    run.addEventListener('animationstart', function (e) { if (e.target === run) arm(); });
-    run.addEventListener('animationiteration', function (e) { if (e.target === run) arm(); });
-    btn.addEventListener('click', function () {
-      on = !on; btn.setAttribute('aria-pressed', String(on)); btn.querySelector('span').textContent = on ? 'Sound on' : 'Sound off';
-      if (on) { var A = window.AudioContext || window.webkitAudioContext; if (A && !ac) ac = new A(); if (ac && ac.resume) ac.resume(); voom(); } else if (ac) { ac.close(); ac = null; }
-    });
-    var set = function (v) { vis = v; bus.classList.toggle('go', v); if (!v) clearTimeout(timer); };
+    var run = bus.querySelector('.bus-run'), timer = 0;
+    var arm = function (e) { if (e.target !== run) return; clearTimeout(timer); timer = setTimeout(function () { bus.dispatchEvent(new CustomEvent('snd', { detail: 'voom' })); }, 3050); };
+    run.addEventListener('animationstart', arm); run.addEventListener('animationiteration', arm);
+    var set = function (v) { bus.classList.toggle('go', v); if (!v) clearTimeout(timer); };
     if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { set(es[es.length - 1].isIntersecting); }, { threshold: .15 }).observe(bus); else set(true);
   });
+
+  // Work page speaker buttons: one card plays at a time (the sounds are in sound.js). Sound may only begin inside a tap, so the audio is opened here
+  var talking = null, audio = null;
+  d.querySelectorAll('.snd-btn').forEach(function (b) {
+    var art = b.closest('.card').firstElementChild, stop = null;
+    var off = function () { b.setAttribute('aria-pressed', 'false'); if (stop) stop(); stop = null; if (talking === off) talking = null; };
+    b.addEventListener('click', function () {
+      if (talking === off) { off(); return; }
+      if (talking) talking();
+      var A = window.AudioContext || window.webkitAudioContext; if (!A) return;
+      if (!audio) { audio = new A(); audio.master = audio.createDynamicsCompressor(); audio.master.connect(audio.destination); }
+      if (audio.resume) audio.resume();
+      talking = off; b.setAttribute('aria-pressed', 'true');
+      import('./sound.js').then(function (m) { if (talking === off) stop = m.default(audio, art, b.getAttribute('data-kit')); }).catch(off);
+    });
+  });
+  d.addEventListener('visibilitychange', function () { if (audio) { if (d.hidden) audio.suspend(); else audio.resume(); } });
 
   // work filters
   var grid = d.getElementById('grid');

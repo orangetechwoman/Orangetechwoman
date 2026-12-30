@@ -70,7 +70,9 @@ export default function tv(root) {
     gl.uniform1f(U.p, still ? 0 : Math.max(0, (x - cut) / (1 - cut))); gl.uniform1f(U.boot, still ? 1 : clock / BOOT); gl.uniform1i(U.kind, i % 2); gl.uniform2f(U.px, host.clientWidth, host.clientHeight);
     gl.drawArrays(gl.TRIANGLES, 0, 3); if (!raf || tick++ % 4 === 0) light(); // sampling the picture is slow, so not every frame
   };
-  const frame = (t) => { clock += Math.min(.05, (t - last) / 1000); last = t; draw(); raf = on && !document.hidden ? requestAnimationFrame(frame) : 0; };
+  const say = (d) => root.dispatchEvent(new CustomEvent('snd', { detail: d })); // heard by sound.js
+  let said = -1;
+  const frame = (t) => { clock += Math.min(.05, (t - last) / 1000); last = t; const n = Math.floor((clock - 1.1 + CUT) / HOLD); if (n > said) { if (said >= 0 || n > 0) say(n % 2 ? 'cut' : 'roll'); said = n; } draw(); raf = on && !document.hidden ? requestAnimationFrame(frame) : 0; };
   const go = () => { if (!raf && on && !document.hidden && shows.length) { last = performance.now(); if (still) draw(); else raf = requestAnimationFrame(frame); } };
 
   const fetchShow = ([f, a, b]) => new Promise((ok) => {

@@ -41,7 +41,7 @@ export default function billboard(root) {
   };
   const step = (dt) => side.forEach((s, k) => {
     s.t += dt;
-    if (s.next < 0) { if (s.t < s.hold) return; const n = pick(); if (n < 0) { s.t = s.hold - .5; return; } s.next = n; s.t = 0; }
+    if (s.next < 0) { if (s.t < s.hold) return; const n = pick(); if (n < 0) { s.t = s.hold - .5; return; } s.next = n; s.t = 0; root.dispatchEvent(new CustomEvent('snd', { detail: ['flip', k] })); }
     else if (s.t >= FLIP) { s.now = s.next; s.next = -1; s.t = 0; s.hold = rnd(...HOLD); }
     paint(k);
   });

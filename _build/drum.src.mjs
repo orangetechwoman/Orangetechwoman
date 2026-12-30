@@ -120,12 +120,13 @@ export default function drum(root, host) {
   const HITS = [0, .32, .64, 1.28, 1.6], BAR = 2.24, qz = new Quaternion(), down = new Vector3(), UP = new Vector3(0, 1, 0);
   let W = 0;
   const size = () => { const w = host.clientWidth, h = host.clientHeight; if (w && w !== W) { W = w; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); } };
-  const t0 = performance.now();
+  const t0 = performance.now(); let said = -1;
   return (ry, rx, still) => {
     size();
     const t = still ? 1.1 : (performance.now() - t0) / 1000, b = t % BAR;
     let since = 9, next = 9;
     for (const h of HITS) { if (b >= h) since = Math.min(since, b - h); else since = Math.min(since, b - h + BAR); next = Math.min(next, h >= b ? h - b : h - b + BAR); }
+    const n = HITS.reduce((m, h, i) => b >= h ? i : m, -1); if (!still && n >= 0 && n !== said) root.dispatchEvent(new CustomEvent('snd', { detail: ['hit', n] })); said = n; // heard by sound.js
     const up = Math.min(1, since / .13), dn = Math.min(1, next / .11), lift = still ? .5 : Math.min(up * (2 - up), dn * dn) * .5;
     stick.quaternion.setFromAxisAngle(axis, lift);
     const k = still ? 0 : Math.exp(-since * 9), wob = still ? 0 : Math.exp(-since * 3.2);
