@@ -1,5 +1,6 @@
 // All site content lives here. Edit it, then run:  node _build/build.mjs
 export const site = {
+  lightMode: false, // light version is parked, not deleted: set to true and rebuild to bring back the sun button and the white theme
   name: 'Adedoyin Akinsanya',
   handle: 'Orange',
   brand: 'theorange techwoman',

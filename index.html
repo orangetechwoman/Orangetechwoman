@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Onest:wght@400;500;600;700&family=Ojuju:wght@700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/styles.css">
-<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}document.documentElement.classList.add('js');try{var p=+sessionStorage.getItem('pt'),e=Date.now()-p;sessionStorage.removeItem('pt');if(p&&e<20000&&e>=0){document.documentElement.classList.add('pt');document.documentElement.style.setProperty('--pt',-e+'ms');window.__pt=p}}catch(x){}</script>
+<script>document.documentElement.classList.add('js');try{var p=+sessionStorage.getItem('pt'),e=Date.now()-p;sessionStorage.removeItem('pt');if(p&&e<20000&&e>=0){document.documentElement.classList.add('pt');document.documentElement.style.setProperty('--pt',-e+'ms');window.__pt=p}}catch(x){}</script>
 <script>try{var n=(performance.getEntriesByType('navigation')[0]||{}).type,i=document.referrer.indexOf(location.origin+'/')===0;if(/[?&]splash/.test(location.search)||n==='reload'||(n!=='back_forward'&&!i)){document.documentElement.classList.add('splash');setTimeout(function(){document.documentElement.classList.remove('splash')},12000)}}catch(e){}</script>
 </head>
 <body data-page="home">
@@ -27,7 +27,7 @@
 <a href="work.html">Work</a><a href="about.html">About</a><a href="contact.html">Contact</a>
 <a class="btn btn-lemon btn-sm" href="assets/cv.pdf">My CV <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v11M7.5 10.5 12 15l4.5-4.5M4.5 19.5h15"/></svg></a>
 </nav>
-<button class="icon-btn" id="theme" type="button" aria-label="Toggle light and dark theme"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+
 <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
 </div></header>
 <script>// Opening splash (Home only: on every arrival and every refresh, not when coming back from another page of the site). Drawn on one canvas, no downloads.

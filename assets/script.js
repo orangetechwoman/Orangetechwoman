@@ -12,10 +12,10 @@
     try { localStorage.setItem('theme', next); } catch (e) {}
   });
 
-  // between pages: show the pulsing orange, then let the next page finish the beat (about 1 s in all)
+  // between pages: show the pulsing orange, then let the next page finish the beat (one slow beat, 1.2 s in all)
   (function () {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) { root.classList.remove('pt'); return; }
-    var ptt; if (window.__pt) ptt = setTimeout(function () { root.classList.remove('pt'); }, Math.max(260, 1000 - (Date.now() - window.__pt)));
+    var ptt; if (window.__pt) ptt = setTimeout(function () { root.classList.remove('pt'); }, Math.max(260, 1200 - (Date.now() - window.__pt)));
     var clean = function (p) { return p.replace(/index\.html$/, '').replace(/\.html$/, ''); };
     d.addEventListener('click', function (e) {
       var a = e.target.closest && e.target.closest('a[href]');
@@ -34,12 +34,12 @@
   // mobile menu
   var mb = d.getElementById('menuBtn'), menu = d.getElementById('menu');
   if (mb && menu) {
-    mb.addEventListener('click', function () {
-      var open = menu.classList.toggle('open');
-      mb.setAttribute('aria-expanded', String(open));
-      mb.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-    });
-    menu.addEventListener('click', function (e) { if (e.target.closest('a')) { menu.classList.remove('open'); mb.setAttribute('aria-expanded', 'false'); } });
+    var setMenu = function (open) { menu.classList.toggle('open', open); mb.setAttribute('aria-expanded', String(open)); mb.setAttribute('aria-label', open ? 'Close menu' : 'Open menu'); };
+    mb.addEventListener('click', function () { setMenu(!menu.classList.contains('open')); });
+    menu.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+    // tap anywhere else, or press Esc, to close
+    d.addEventListener('pointerdown', function (e) { if (menu.classList.contains('open') && !menu.contains(e.target) && !mb.contains(e.target)) setMenu(false); });
+    d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu.classList.contains('open')) { setMenu(false); mb.focus(); } });
   }
 
   // images: try .jpg, .webp, .png, .jpeg, keep the labelled placeholder if none exist
