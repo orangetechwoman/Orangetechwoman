@@ -15,6 +15,7 @@ export const site = {
     ['TikTok', 'https://www.tiktok.com/@orangetechwoman'],
   ],
   // Rotating headline on the Home page.
+  heroHeadline: false, // the big switching headline on Home is hidden for now; set to true and rebuild to bring it back
   heroFacts: [
     // Each fact is exactly 4 lines so the headline never changes height. Wrap the squiggled word in *stars*. Keep each line under 14 characters.
     ['I have fun', '*designing*', 'retro', 'posters'],

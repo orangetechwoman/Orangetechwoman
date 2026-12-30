@@ -133,6 +133,7 @@ html:not(.pt) .pt-veil > * { animation-play-state: paused; }
 .narrow { max-width: 300px; justify-self: center; }
 
 /* hero */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .hero-title { display: grid; }
 .hero-title .fact { grid-area: 1 / 1; opacity: 0; transform: translateY(.18em); filter: blur(10px); visibility: hidden; transition: opacity 1.2s cubic-bezier(.4,0,.2,1), transform 1.2s cubic-bezier(.4,0,.2,1), filter 1.2s cubic-bezier(.4,0,.2,1), visibility 0s linear 1.2s; }
 .hero-title .fact.on { opacity: 1; transform: none; filter: none; visibility: visible; transition-delay: 0s; }
