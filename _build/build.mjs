@@ -78,10 +78,10 @@ const WRAPPED = (() => {
   const Y = [4, 9, 14, 19, 25, 30, 35, 40], X = [6, 1, 6, 1, 1, 6, 1, 6];
   const fan = Y.map((y, i) => `${X[i]} ${y}`).join('L');
   const end = `<path d="M30 15L${fan}L30 29Z" fill="#FF8A1F"/>` + [0, 2, 4, 6].map((i) => `<path d="M30 ${15 + i * 1.9}L${X[i]} ${Y[i]}L${X[i + 1]} ${Y[i + 1]}L30 ${17 + i * 1.9}Z" fill="${i % 4 ? '#E8560C' : '#FFB366'}"/>`).join('');
-  return `<span class="wrapped" role="img" aria-label="Orange Wrapped 2026"><svg viewBox="0 0 200 44" aria-hidden="true"><defs><linearGradient id="wrG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFB45E"/><stop offset=".45" stop-color="#FF8A1F"/><stop offset="1" stop-color="#F2620F"/></linearGradient><clipPath id="wrC"><rect x="25" y="5" width="150" height="34" rx="11"/></clipPath></defs>
-<g class="wr-e">${end}</g><g transform="translate(200 0) scale(-1 1)"><g class="wr-e">${end}</g></g>
-<g clip-path="url(#wrC)"><rect x="25" y="5" width="150" height="34" fill="url(#wrG)"/><path d="M29 5q5 17 0 34M171 5q-5 17 0 34" stroke="#C9440A" stroke-width="1.4" fill="none"/><rect class="wr-s" x="-30" y="-6" width="16" height="60" fill="#fff" opacity=".6"/></g>
-<rect x="128" y="11" width="37" height="22" rx="4" fill="#0C0A09"/><g font-family="Anton, Impact, sans-serif" font-size="16"><text x="37" y="28" textLength="85" lengthAdjust="spacingAndGlyphs" fill="#0C0A09">ORANGE WRAPPED</text><text x="133" y="28" textLength="27" lengthAdjust="spacingAndGlyphs" fill="#FF9A3D">2026</text></g></svg></span>`;
+  return `<span class="wrapped" role="img" aria-label="Orange Wrapped 2026"><svg viewBox="0 0 110 44" aria-hidden="true"><defs><linearGradient id="wrG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFB45E"/><stop offset=".45" stop-color="#FF8A1F"/><stop offset="1" stop-color="#F2620F"/></linearGradient><clipPath id="wrC"><rect x="25" y="4" width="60" height="36" rx="12"/></clipPath></defs>
+<g class="wr-e">${end}</g><g transform="translate(110 0) scale(-1 1)"><g class="wr-e">${end}</g></g>
+<g clip-path="url(#wrC)"><rect x="25" y="4" width="60" height="36" fill="url(#wrG)"/><path d="M29 4q5 18 0 36M81 4q-5 18 0 36" stroke="#C9440A" stroke-width="1.4" fill="none"/><rect class="wr-s" x="-30" y="-6" width="14" height="60" fill="#fff" opacity=".6"/></g>
+<text x="35.500" y="30.500" font-family="Anton, Impact, sans-serif" font-size="22" textLength="39" lengthAdjust="spacingAndGlyphs" fill="#0C0A09">2026</text></svg></span>`;
 })();
 
 function nav(root, active) {
@@ -90,7 +90,7 @@ function nav(root, active) {
 ${logo(root)}
 ${active === 'home' ? WRAPPED : ''}
 <nav id="menu" class="menu" aria-label="Main">
-${l('work.html', 'Work', 'work')}${l('about.html', 'About', 'about')}${l('contact.html', 'Contact', 'contact')}${l('play.html', 'Play', 'play')}
+${l('work.html', 'Work', 'work')}${l('about.html', 'About', 'about')}${l('contact.html', 'Contact', 'contact')}${l('play.html', 'Play orange', 'play')}
 <a class="btn btn-tang btn-sm" href="${root}${site.cv}">My CV ${I.dl}</a>
 </nav>
 ${site.lightMode ? `<button class="icon-btn" id="theme" type="button" aria-label="Toggle light and dark theme">${SUN}</button>` : ''}
@@ -128,6 +128,11 @@ const workDrum = () => `<div class="dk-wrap drum-wrap"><div class="dk-floor"></d
   const workWood = (p) => `<a class="wood" href="work/${p.slug}.html" draggable="false" aria-label="${esc(p.name)}, view case study"><span class="wood-host"></span></a>`;
   const workTv = (p) => `<a class="tv" data-tv="${esc(JSON.stringify(p.tv))}" href="work/${p.slug}.html" draggable="false" aria-label="${esc(p.name)}, view case study"><span class="tv-glow"></span><span class="tv-floor"></span><img class="tv-set" src="assets/tv-set.webp" alt="" width="1100" height="1175" decoding="async" draggable="false"><span class="tv-light"></span><span class="tv-screen"></span></a>`;
 
+// the sliced orange, used by the game and its button on Home (400 x 400, centre 200,200, radius 122)
+const pt = (deg, r) => { const a = deg * Math.PI / 180; return `${(200 + Math.sin(a) * r).toFixed(1)} ${(200 - Math.cos(a) * r).toFixed(1)}`; };
+const FLESH = Array.from({ length: 10 }, (_, i) => `<path d="M${pt(i * 36 + 18, 14)}L${pt(i * 36 + 5, 98)}Q${pt(i * 36 + 18, 110)} ${pt(i * 36 + 31, 98)}Z"/>`).join('');
+const FRUIT = `<circle cx="200" cy="200" r="122" fill="#FF6500"/><circle cx="200" cy="200" r="111" fill="#FFE3BD"/><g fill="#FF9A3D" stroke="#FF9A3D" stroke-width="6" stroke-linejoin="round">${FLESH}</g>`;
+
 // ---------- Home ----------
 function home() {
   const root = '';
@@ -164,7 +169,7 @@ ${featured.map(row).join('')}
 <section class="facts glow" id="facts"><div class="wrap">
 <p class="fact-tag">Fun facts</p>
 <h2 class="display hero-title" id="heroTitle">${site.funFacts.map((lines, i) => `<span class="fact${i === 0 ? ' on' : ''}"${i === 0 ? '' : ' aria-hidden="true"'}>${lines.map((l) => `<span class="ln">${esc(l).replace(/\*(.+?)\*/, '<span class="squig">$1</span>')}</span>`).join('')}</span>`).join('')}</h2>
-<a class="btn btn-tang facts-btn" href="play.html">Play the orange game ${I.arrow}</a>
+<a class="go-play" href="play.html"><svg viewBox="72 72 256 256" aria-hidden="true"><defs><g id="pF">${FRUIT}</g><clipPath id="pA"><path d="M200 200L${pt(17, 190)}A190 190 0 1 1 ${pt(-53, 190)}Z"/></clipPath><clipPath id="pB"><path d="M200 204L${pt(-54, 190)}A190 190 0 0 1 ${pt(18, 190)}Z"/></clipPath></defs><g clip-path="url(#pA)"><use href="#pF"/></g><g class="gp-cut"><g clip-path="url(#pB)"><use href="#pF"/></g></g></svg><span><small>Think you’re sharp?</small><b>Play orange</b></span></a>
 </div></section>
 </main>` + foot(root);
 }
@@ -226,9 +231,6 @@ ${site.deck.map((d, i) => `<div class="dcard c${i + 1}" role="group" tabindex="0
 // ---------- Play (the game itself is assets/game.js) ----------
 function playPage() {
   const root = '';
-  const pt = (deg, r) => { const a = deg * Math.PI / 180; return `${(200 + Math.sin(a) * r).toFixed(1)} ${(200 - Math.cos(a) * r).toFixed(1)}`; };
-  const flesh = Array.from({ length: 10 }, (_, i) => `<path d="M${pt(i * 36 + 18, 14)}L${pt(i * 36 + 5, 98)}Q${pt(i * 36 + 18, 110)} ${pt(i * 36 + 31, 98)}Z"/>`).join('');
-  const fruit = `<circle cx="200" cy="200" r="122" fill="#FF6500"/><circle cx="200" cy="200" r="111" fill="#FFE3BD"/><g fill="#FF9A3D" stroke="#FF9A3D" stroke-width="6" stroke-linejoin="round">${flesh}</g>`;
   const mini = '<svg viewBox="0 0 44 44" aria-hidden="true"><path d="' + JSON.parse(readFileSync(new URL('./logo.json', import.meta.url))).mark + '"/></svg>';
   return head({ title: `Slice the orange — ${site.name}`, desc: 'A tiny one-tap game by theorange techwoman: slice the orange when the knife crosses the marked piece.', root, page: 'play' }) + nav(root, 'play') + `
 <main id="main">
@@ -236,7 +238,7 @@ function playPage() {
 <div class="g-top"><h1 class="serif">Slice the orange</h1><div class="g-lives" aria-hidden="true">${mini.repeat(3)}</div></div>
 <div class="g-nums"><p class="tally"><b class="g-score">00</b><span>Points</span></p><p class="g-max">Best <b class="g-best">00</b></p></div>
 <div class="g-stage">
-<svg viewBox="0 0 400 400" role="img" aria-label="An orange with a knife circling it"><defs><g id="gFruit">${fruit}</g><clipPath id="gCut"><path class="g-cut" d=""/></clipPath></defs>
+<svg viewBox="0 0 400 400" role="img" aria-label="An orange with a knife circling it"><defs><g id="gFruit">${FRUIT}</g><clipPath id="gCut"><path class="g-cut" d=""/></clipPath></defs>
 <g class="g-fruit"><use href="#gFruit"/></g><path class="g-hole" d="" fill="#0C0A09"/>
 <path class="g-mark" d="" style="display:none"/>
 <g class="g-piece"><g clip-path="url(#gCut)"><use href="#gFruit"/></g></g>

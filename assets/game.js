@@ -1,9 +1,10 @@
 // Slice the orange: a knife circles the fruit, tap when it crosses the marked slice. Tune the feel with these numbers.
-const SPEED = 1.9, SPEED_UP = .085, SPEED_MAX = 5.6; // knife, radians a second: start, added per slice, limit
-const WIDE = .36, NARROW = .19; // half width of the slice: first one, hardest one
-const PERFECT = .085; // this close to the middle counts double
+const SPEED = 2.9, SPEED_UP = .15, SPEED_MAX = 7; // knife, radians a second: start, added per slice, limit
+const WIDE = .29, NARROW = .16; // half width of the slice: first one, hardest one
+const PERFECT = .07; // this close to the middle counts double
+const DRIFT_FROM = 6, DRIFT = .5, DRIFT_MAX = 1.5; // after this many slices the marked piece starts sliding around the fruit: first pace, limit (radians a second)
 const LIVES = 3;
-const RANKS = [[0, 'Still unripe'], [5, 'Getting juicy'], [12, 'Fresh off the tree'], [22, 'Freshly squeezed'], [35, 'Certified Orange']]; // [points needed, title]
+const RANKS = [[0, 'Still unripe'], [5, 'Getting juicy'], [12, 'Fresh off the tree'], [20, 'Freshly squeezed'], [32, 'Certified Orange']]; // [points needed, title]
 
 const TAU = Math.PI * 2, C = 200, R = 122;
 const at = (a, r) => [C + Math.sin(a) * r, C - Math.cos(a) * r];
@@ -14,7 +15,7 @@ export default function game(root) {
   const fruit = $('.g-fruit'), hole = $('.g-hole'), mark = $('.g-mark'), knife = $('.g-knife'), piece = $('.g-piece'), cut = $('.g-cut');
   const score = $('.g-score'), best = $('.g-best'), lives = $('.g-lives'), say = $('.g-say'), btn = $('.g-btn'), stage = $('.g-stage'), live = $('.g-live');
   let top = 0; try { top = +localStorage.getItem('slice-best') || 0; } catch (e) { /* private mode */ }
-  let on = false, a = 0, dir = 1, v = SPEED, target = 0, half = WIDE, gone = 0, away = 0, pts = 0, hits = 0, left = LIVES, wait = 0, last = 0, lock = 0;
+  let on = false, a = 0, dir = 1, v = SPEED, target = 0, half = WIDE, gone = 0, away = 0, pts = 0, hits = 0, left = LIVES, wait = 0, last = 0, lock = 0, drift = 0;
 
   const show = () => { score.textContent = String(pts).padStart(2, '0'); best.textContent = String(top).padStart(2, '0'); [...lives.children].forEach((o, i) => o.classList.toggle('off', i >= left)); };
   const pose = () => knife.setAttribute('transform', `rotate(${(a * 180 / Math.PI).toFixed(2)} ${C} ${C})`);
@@ -22,9 +23,10 @@ export default function game(root) {
   const word = (t, good) => { say.textContent = t; say.classList.toggle('bad', !good); again(say, 'pop'); };
 
   function place() {
-    half = Math.max(NARROW, WIDE - hits * .009);
-    away = 1.5 + Math.random() * 2.6; gone = 0; // how far ahead of the knife the slice is
+    half = Math.max(NARROW, WIDE - hits * .008);
+    away = 1.7 + Math.random() * 3; gone = 0; // how far ahead of the knife the slice is
     target = a + dir * away;
+    drift = hits < DRIFT_FROM ? 0 : Math.min(DRIFT_MAX, DRIFT + (hits - DRIFT_FROM) * .07) * (Math.random() < .5 ? -1 : 1); // towards or away from the knife
     mark.setAttribute('d', wedge(target, half, R + 7)); mark.style.display = '';
     hole.setAttribute('d', '');
     again(fruit, 'grow');
@@ -66,7 +68,11 @@ export default function game(root) {
     if (!on) return;
     const dt = last ? Math.min(.05, (now - last) / 1000) : 0; last = now;
     a += dir * v * dt * (wait > 0 ? .35 : 1); pose();
-    if (wait > 0) { wait -= dt; if (wait <= 0) place(); } else { gone += v * dt; if (gone > away + half + .12) miss('Missed it'); }
+    if (wait > 0) { wait -= dt; if (wait <= 0) place(); } else {
+      gone += v * dt;
+      if (drift) { away += drift * dt; target = a + dir * (away - gone); mark.setAttribute('d', wedge(target, half, R + 7)); }
+      if (gone > away + half + .12) miss('Missed it');
+    }
     requestAnimationFrame(tick);
   }
 
