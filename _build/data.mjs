@@ -23,6 +23,10 @@ export const site = {
     ['I also design', 'brands,', '*packaging*', 'and apps'],
     ['I turn small', 'generators &', 'drums into', '*legends*'],
     ['I gave myself', '*100 days* to', 'learn to draw', 'in vector'],
+    ['One orange', 'got *sliced*', 'to make my', 'logo'],
+    ['I once put', 'ofada rice on', 'collectible', '*stickers*'],
+    ['There’s a bus', 'on this site', 'and it makes', '*noise*'],
+    ['I turned a', 'food promo', 'into a campus', '*newspaper*'],
   ],
   // Cards shown one at a time in the Home hero (first card shows first). [image path under images/, label]. Swap in any project images.
   heroStack: [
@@ -51,7 +55,6 @@ export const site = {
     ['04', 'Social', 'Social & campaign assets', 'Loud posts built to stop the scroll.', 'Social'],
     ['05', 'Packaging', 'Packaging designs', 'Boxes and labels you want to keep.', 'Packaging'],
   ],
-  quote: ['Good design should feel effortless and look undeniable.', 'Orange'],
   filters: ['All', 'Posters', 'Illustration', 'Branding', 'Packaging', 'UI & Web', 'Social'],
 };
 

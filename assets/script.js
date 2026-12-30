@@ -310,9 +310,9 @@
       var a = facts[cur]; cur = (cur + 1) % facts.length; var b = facts[cur];
       a.classList.remove('on'); a.classList.add('out'); a.setAttribute('aria-hidden', 'true');
       b.classList.remove('out'); b.classList.add('on'); b.removeAttribute('aria-hidden');
-      setTimeout(function () { a.classList.remove('out'); }, 1250);
+      setTimeout(function () { a.classList.remove('out'); }, 850);
     };
-    var start = function () { if (!timer && facts.length > 1 && !calm) timer = setInterval(next, 4200); };
+    var start = function () { if (!timer && facts.length > 1 && !calm) timer = setInterval(next, 2800); };
     var stop = function () { clearInterval(timer); timer = null; };
     // only runs while the section is on screen, so the first line is there when you arrive
     var seen = false, sync = function () { seen && !d.hidden ? start() : stop(); };

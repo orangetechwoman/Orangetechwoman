@@ -60,7 +60,7 @@ function head({ title, desc, root, page }) {
 <link rel="icon" href="${FAV}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Onest:wght@400;500;600;700;800${page === 'home' ? '&family=Anton&family=DM+Mono' : ''}&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?${page === 'home' ? '' : 'family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&'}family=Onest:wght@400;500;600;700;800${page === 'home' ? '&family=Anton&family=DM+Mono' : ''}&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="${root}assets/styles.css">
 <script>${site.lightMode ? "try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}" : ''}document.documentElement.classList.add('js');try{var p=+sessionStorage.getItem('pt'),e=Date.now()-p;sessionStorage.removeItem('pt');if(p&&e<20000&&e>=0){document.documentElement.classList.add('pt');document.documentElement.style.setProperty('--pt',-e+'ms');window.__pt=p}}catch(x){}</script>${page === 'home' ? `
 <script>try{var n=(performance.getEntriesByType('navigation')[0]||{}).type,i=document.referrer.indexOf(location.origin+'/')===0;if(/[?&]splash/.test(location.search)||n==='reload'||(n!=='back_forward'&&!i)){document.documentElement.classList.add('splash');setTimeout(function(){document.documentElement.classList.remove('splash')},9000)}}catch(e){}</script>` : ''}
@@ -125,7 +125,7 @@ function home() {
   const heroImg = (p) => 'images/' + p + (existsSync(join(OUT, 'images', p + '-800.webp')) ? '-800.webp' : '.jpg');
   const featured = site.homeFeatured.map((x) => bySlug[x]);
   const row = (p, i) => `<article class="proj-row reveal${i % 2 ? ' flip' : ''}">
-<div class="proj-text"><h3 class="display">${esc(p.name)}</h3><p class="eyebrow">${esc(p.type)}</p><p>${esc(p.blurb)}</p>${tags(p.tags, p)}<a class="link" href="work/${p.slug}.html">View case study ${ARROW}</a></div>
+<div class="proj-text"><h3 class="display">${esc(p.name)}</h3>${tags(p.tags, p)}<a class="link" href="work/${p.slug}.html">View case study ${ARROW}</a></div>
 ${p.drum ? `<a class="proj-drum dk-root" data-ry="-32" href="work/${p.slug}.html" draggable="false" aria-label="${esc(p.name)}, view case study">${workDrum()}</a>` : p.tv ? `<div class="proj-cover">${workTv(p)}</div>` : p.feed ? `<div class="proj-cover">${workFeed(p)}</div>` : `<a class="proj-media" href="work/${p.slug}.html" aria-label="${esc(p.name)}">${stamp(root, `${p.slug}/cover`, `${p.name} / Cover`, p.ars?.cover || '3/4', 'main')}${stamp(root, `${p.slug}/02`, `${p.name} / 02`, '3/4', 'alt')}</a>`}
 </article>`;
   return head({ title: `${site.name} — Visual designer & vector illustrator`, desc: 'Portfolio of Adedoyin Akinsanya (Orange): retro posters, vector illustration, brand identity, packaging and product design from Nigeria.', root, page: 'home' }) + nav(root, 'home') + `
@@ -145,7 +145,7 @@ ${p.drum ? `<a class="proj-drum dk-root" data-ry="-32" href="work/${p.slug}.html
 </div>
 </div>
 </section>
-<div class="marquee" aria-hidden="true"><div class="track">${[0, 1].map(() => `<span>${site.marquee.map((m) => `${esc(m)} <i>•</i> `).join('')}</span>`).join('')}</div></div>
+<div class="marquee" aria-hidden="true"><div class="track">${[0, 1, 2, 3, 4, 5].map(() => `<span>${site.marquee.map((m) => `${esc(m)} <i>•</i> `).join('')}</span>`).join('')}</div></div>
 
 <section class="wrap selected"><div class="sec-head big-head"><h2 class="serif">Some work</h2></div>
 ${featured.map(row).join('')}
@@ -156,8 +156,6 @@ ${featured.map(row).join('')}
 <p class="fact-tag">Fun facts</p>
 <h2 class="display hero-title" id="heroTitle">${site.funFacts.map((lines, i) => `<span class="fact${i === 0 ? ' on' : ''}"${i === 0 ? '' : ' aria-hidden="true"'}>${lines.map((l) => `<span class="ln">${esc(l).replace(/\*(.+?)\*/, '<span class="squig">$1</span>')}</span>`).join('')}</span>`).join('')}</h2>
 </div></section>
-
-<section class="quote glow reveal"><div class="wrap"><blockquote class="serif">${esc(site.quote[0])}</blockquote><p class="serif who">${esc(site.quote[1])}</p></div></section>
 </main>` + cta(root) + foot(root);
 }
 
