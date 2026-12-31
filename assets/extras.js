@@ -44,3 +44,11 @@ if (st) { const s = all('.xs-s', st), bars = all('.xs-bars b', st), bag = q('.xs
 
 // the full-width moments: the light switch, and the line that turns the right way up
 all('[data-in]').forEach((el) => calm ? el.classList.add('in') : new IntersectionObserver((e) => { const v = e[e.length - 1]; if (v.intersectionRatio > .55) el.classList.add('in'); else if (!v.isIntersecting) el.classList.remove('in'); }, { threshold: [0, .6] }).observe(el));
+
+// Fresh Cookie Lab: posts and the quiz swipe, with arrows for a mouse and dots that follow
+all('[data-swipe]').forEach((t) => { const box = t.closest('.fs-post, .fs-strip'), dots = all('.fs-dots i', box), go = all('[data-go]', box); let raf = 0;
+  const step = () => (t.children[1] ? t.children[1].offsetLeft - t.children[0].offsetLeft : t.clientWidth);
+  const see = () => { raf = 0; const at = Math.round(t.scrollLeft / step()), end = t.scrollLeft + t.clientWidth >= t.scrollWidth - 4; dots.forEach((d, i) => d.classList.toggle('on', i === at)); if (go[0]) { go[0].disabled = t.scrollLeft < 4; go[1].disabled = end; } };
+  go.forEach((b) => b.addEventListener('click', () => t.scrollBy({ left: b.dataset.go * step() * Math.max(1, Math.floor(t.clientWidth / step() - .4)), behavior: 'smooth' })));
+  t.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(see); }, { passive: true }); addEventListener('resize', see); see();
+});

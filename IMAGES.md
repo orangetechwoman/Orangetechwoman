@@ -13,5 +13,5 @@ Each project folder needs `cover` plus the numbered gallery images. Images `01` 
 - **Stemma Events**: `images/stemma-events/` → `cover`, `01` to `07`
 - **AFRIKA**: `images/afrika/` → `cover`, `01` to `07`
 - **Koma Wa Ooo**: `images/koma-wa-ooo/` → `cover`, `01` to `04`
-- **Fresh Cookie Lab**: `images/fresh-cookie-lab-ads/` → `cover`, `01` to `14`
+- **Fresh Cookie Lab**: `images/fresh-cookie-lab-ads/` → `cover`, `01` to `55`
 - **PAKO**: `images/pako/` → `cover`, `01` to `09`

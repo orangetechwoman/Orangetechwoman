@@ -372,7 +372,7 @@ main { position: relative; z-index: 1; background: var(--bg); }
 .feed .dk-sheen { opacity: .45; background-position: 34% 0; }
 .feed .dk-card { padding: 1.8cqw; }
 .feed .slot { background: #fff; }
-.feed-track { position: absolute; left: 0; right: 0; top: 0; will-change: transform; animation: feedup 34s linear infinite paused; }
+.feed-track { position: absolute; left: 0; right: 0; top: 0; will-change: transform; animation: feedup 54s linear infinite paused; }
 .feed.go .feed-track { animation-play-state: running; }
 @media (hover: hover) { .feed.go:hover .feed-track { animation-play-state: paused; } }
 /* Shoplamy: the lemon ad in the Y2K window from its case study, and its pieces hop out, bob about and jump back in */

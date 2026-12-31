@@ -239,14 +239,14 @@ export const projects = [
     url: 'https://www.behance.net/gallery/249435861/Koma-Branding',
   },
   {
-    slug: 'fresh-cookie-lab-ads', feed: ['fcl', 15] /* Work page: scrolling 3-column grid of assets/fcl/01-15.jpg */, n: '09', name: 'Fresh Cookie Lab', type: 'Ads & social media',
+    slug: 'fresh-cookie-lab-ads', feed: ['fcl', 24] /* Work page: scrolling 3-column grid of assets/fcl/01-24.jpg */, n: '09', name: 'Fresh Cookie Lab', type: 'Ads & social media',
     filters: ['Posters', 'Social'], tags: ['Social', 'Posters'],
     blurb: 'Recent ad and social media designs made for Fresh Cookie Lab.',
     title: 'ADS THAT FEEL FRESH.', accent: 'FRESH.',
     intro: 'Recent ad designs and social media designs made for Fresh Cookie Lab.',
     meta: [['My role', 'Graphic designer'], ['Fields', 'Graphic design, advertising, poster design'], ['Tools', 'Photoshop, Figma'], ['Published', 'June 2026']],
     note: 'Below are recent ad designs and social media designs I worked on for Fresh Cookie Lab.',
-    galleryTitle: 'The work', gallery: 14, shape: 'port', ar: '4/5',
+    galleryTitle: 'The work', gallery: 55, shape: 'port', ar: '4/5',
     url: 'https://www.behance.net/gallery/251012787/Fresh-Cookie-lab-Ads-and-social-media-designs',
   },
   {

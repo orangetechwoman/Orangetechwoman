@@ -68,7 +68,7 @@
   } else late.forEach(fill);
 
   // once the page itself is up, fetch the remaining pictures so none are blank when you scroll fast
-  window.addEventListener('load', function () { d.querySelectorAll('.slot img.loaded, .pw-base, .box-host img, .cd-print img, .stc img, .drum-host img, .wood-host img, .board img, .tv img').forEach(function (im) { im.loading = 'eager'; }); });
+  window.addEventListener('load', function () { d.querySelectorAll('.slot img.loaded:not([data-swipe] img), .pw-base, .box-host img, .cd-print img, .stc img, .drum-host img, .wood-host img, .board img, .tv img').forEach(function (im) { im.loading = 'eager'; }); });
 
   // case studies: click a picture to preview it on the same page (arrows, swipe, Esc)
   (function () {

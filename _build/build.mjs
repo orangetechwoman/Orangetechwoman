@@ -29,7 +29,6 @@ const I = {
 const ARROW = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const SUN = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
 const NAME = 'orangetechwoman'; // the name in page titles, search results and link previews
-const FAV = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-2 -2 48 48'%3E%3Cpath fill='%23DF4E17' d='" + JSON.parse(readFileSync(new URL('./logo.json', import.meta.url))).mark + "'/%3E%3C/svg%3E";
 
 // An image slot. If images/<path>.* exists the picture goes straight into the HTML (light -800.webp first, full size for big sharp screens),
 // so it never waits for script.js. If not, a labelled placeholder shows and script.js looks for the file.
@@ -82,7 +81,11 @@ ${share ? `<meta property="og:url" content="${site.home}/work/${share.slug}">
 <meta name="twitter:description" content="${esc(desc)}">
 <meta name="twitter:image" content="${sp.src}">
 <meta name="theme-color" content="${theme}">
-<link rel="icon" href="${FAV}">
+<link rel="icon" href="${root}favicon.ico" sizes="32x32">
+<link rel="icon" href="${root}favicon.svg" type="image/svg+xml">
+<link rel="icon" href="${root}favicon-96.png" sizes="96x96" type="image/png">
+<link rel="apple-touch-icon" href="${root}apple-touch-icon.png">
+<link rel="manifest" href="${root}site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&family=DM+Mono${page === 'home' || page === 'play' ? '&family=Anton' : ''}${fonts}&display=swap" rel="stylesheet">
@@ -333,7 +336,13 @@ function caseStudy(p, i) {
   const juice = !s.juice ? '' : `<section class="wrap juice">${head2('The juice')}${s.juice.map(([k, label, t, l, why], n) => `<article class="decision${n % 2 ? ' flip' : ''}${k ? '' : ' no-pic'}">${k ? `<div class="dmedia">${pic(k)}</div>` : ''}<div class="dtext"><p class="dlabel"><span>${pad(n + 1)}</span>${esc(label)}</p><h3 class="display">${esc(t)}</h3><p>${esc(l)}</p><p class="why"><b>Why?</b> ${esc(why)}</p></div></article>`).join('')}</section>`;
   const dark = (h) => { const [r, g, b] = [1, 3, 5].map((x) => parseInt(h.slice(x, x + 2), 16)); return r * .3 + g * .59 + b * .11 < 140; };
   const colours = !s.colours ? '' : `<section class="wrap colours">${head2('Colour, squeezed', W.shades)}<div class="sw" style="--n:${s.colours.length}">${s.colours.map(([hex, name, job, pct]) => `<div class="swatch" style="--c:${hex};--t:${dark(hex) ? '#fff' : '#0C0A09'}"><i class="art" aria-hidden="true"><b></b></i><div><h3>${esc(name)}</h3><span>${hex}${pct ? ` / ${pct}%` : ''}</span><p>${esc(job)}</p></div></div>`).join('')}</div>${s.colours.some((c) => c[3]) ? '<p class="sw-note">% = how much of the designs that colour really covers. I counted the pixels.</p>' : ''}</section>`;
-  const gallery = s.order ? `<section class="wrap gallery">${sectionHead(p.galleryTitle, '')}<div class="gal" style="--gd:${s.cols[0]};--gm:${s.cols[1]}">${s.order.map((k) => `<figure>${pic(k, { ar: s.galAr || p.galAr || p.ar || '3/4', cls: 'mini' })}<figcaption>${esc(s.caps[k][0])}</figcaption></figure>`).join('')}</div></section>` : '';
+  // a big body of work in chapters: a wall of pictures (the first one larger), a swipe strip, and posts that swipe like the real thing
+  const wall = ([name, ks]) => `${name ? `<h3 class="fs-h">${esc(name)}</h3>` : ''}<div class="gal fs-wall">${ks.map((k, n) => `<figure>${pic(k, { ar: '4/5', cls: 'tile', sizes: n ? '(max-width: 700px) 31vw, 300px' : '(max-width: 700px) 31vw, 620px' })}<figcaption>${esc(s.caps[k][0])}</figcaption></figure>`).join('')}</div>`;
+  const NAV = (n) => `<span class="fs-nav"><button type="button" data-go="-1" aria-label="${esc(n)}, back">${ARROW}</button><button type="button" data-go="1" aria-label="${esc(n)}, next">${ARROW}</button></span>`;
+  const slides = (ks, cls, sizes) => `<div class="${cls}" data-swipe>${ks.map((k) => pic(k, { ar: '4/5', cls: 'tile', sizes })).join('')}</div>`;
+  const sets = (s.sets || []).map((c) => `<section class="wrap fs"><h2 class="fs-head"><img src="${root}assets/fcl-heads/${c.head}.webp" alt="${esc(c.title)}" width="1559" height="744" loading="lazy" decoding="async"></h2>
+${c.strip ? `<div class="fs-strip"><div class="fs-say"><h3 class="fs-h">${esc(c.strip[0])}</h3><p>${esc(c.strip[1])}</p>${NAV(c.strip[0])}</div>${slides(c.strip[2], 'fs-track', '(max-width: 700px) 46vw, 290px')}</div>` : ''}${c.posts ? `<div class="fs-posts">${c.posts.map(([t, l, ks]) => `<article class="fs-post"><header><i aria-hidden="true">fc</i><h3>${esc(t)}</h3>${NAV(t)}</header>${slides(ks, 'fs-slides', '(max-width: 700px) 46vw, 300px')}<p class="fs-dots" aria-hidden="true">${ks.map((_, n) => `<i${n ? '' : ' class="on"'}></i>`).join('')}</p><p class="fs-line">${esc(l)}</p></article>`).join('')}</div>` : ''}${c.walls.map(wall).join('')}</section>`).join('\n');
+  const gallery = s.sets ? sets : s.order ? `<section class="wrap gallery">${sectionHead(p.galleryTitle, '')}<div class="gal" style="--gd:${s.cols[0]};--gm:${s.cols[1]}">${s.order.map((k) => `<figure>${pic(k, { ar: s.galAr || p.galAr || p.ar || '3/4', cls: 'mini' })}<figcaption>${esc(s.caps[k][0])}</figcaption></figure>`).join('')}</div></section>` : '';
   // a project with several products gets a chapter for each: gradient opener, the idea, its two colours, then rows of pictures that share one height
   const chapters = (s.chapters || []).map((c, n) => {
     const rows = (rs) => `<section class="wrap ch-rows">${rs.map((r) => { const all = r.reduce((a, k) => a + DIMS[`${p.slug}/${k}`][0] / DIMS[`${p.slug}/${k}`][1], 0); return `<div class="ch-row">${r.map((k) => { const [w, h] = DIMS[`${p.slug}/${k}`]; return `<figure style="--g:${(w / h).toFixed(3)}">${pic(k, { sizes: `(max-width: 700px) 92vw, ${Math.round(94 * w / h / all)}vw` })}<figcaption><b>${esc(s.caps[k][0])}</b> ${esc(s.caps[k][1])}</figcaption></figure>`; }).join('')}</div>`; }).join('')}</section>`;

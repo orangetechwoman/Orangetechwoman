@@ -26,6 +26,6 @@ if __name__ == '__main__':
     for k, (w, h) in dims.items():
         f = next('images/' + k + e for e in ('.jpg', '.webp', '.png', '.jpeg') if os.path.exists('images/' + k + e))
         jobs += [(f, f'images/{k}-{s}.avif', min(s, w)) for s in (480, 800) + ((1200,) if w > 1200 else ())] + ([(f, f'images/{k}.avif', w)] if w > 800 else [])
-    art = ['assets/' + n for n in ('tv-set.webp', 'billboard.webp', 'drum.png', 'nostalgia-disc.jpg', 'pako-wood.webp', 'fcl-logo.webp')] + sum((glob.glob(f'assets/{d}/*.*') for d in ('gen', 'lamy', 'fcl', 'stemma', 'days/w', 'stills')), []) + glob.glob('assets/days/scene-*.webp')
+    art = ['assets/' + n for n in ('tv-set.webp', 'billboard.webp', 'drum.png', 'nostalgia-disc.jpg', 'pako-wood.webp', 'fcl-logo.webp')] + sum((glob.glob(f'assets/{d}/*.*') for d in ('gen', 'lamy', 'fcl', 'fcl-heads', 'stemma', 'days/w', 'stills')), []) + glob.glob('assets/days/scene-*.webp')
     jobs += [(f, os.path.splitext(f)[0] + '.avif', 0) for f in art if f.endswith(('.webp', '.png', '.jpg'))]
     with Pool(2) as p: p.map(avif, jobs, chunksize=1)
