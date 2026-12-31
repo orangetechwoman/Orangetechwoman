@@ -17,6 +17,10 @@ const chip = (hex, name, ink, job = '', cls = '') => `<button type="button" clas
 const facts = (p, esc) => `<dl class="bk-facts r">${p.meta.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`;
 const HALF = '(max-width: 800px) 100vw, 50vw', THIRD = '(max-width: 800px) 50vw, 33vw', FULL = '100vw';
 
+const T = B.stemma, E = (d) => `<path fill-rule="evenodd" d="${d}"/>`;
+symbols.stemma = `<symbol id="sw" viewBox="10 350 786 300">${E(T.word)}${E(T.events)}</symbol><symbol id="sc" viewBox="296 10 286 382">${E(T.outer)}${E(T.inner)}${E(T.bloom)}${E(T.s)}</symbol>`;
+export const crest = { frame: E(T.outer) + E(T.inner), bloom: E(T.bloom), s: E(T.s), word: E(T.word) + E(T.events) }; // pieces used by the Work card too
+
 export function komaBook({ p, pic, esc, ends, bus }) {
   const K = B.koma, W = '#FFFFF6', D = '#0C0C0C';
   const strip = `<span>${'KOMA WA OOO&nbsp;'.repeat(4)}</span>`;
@@ -121,4 +125,47 @@ ${facts(p, esc)}</section>
 <section class="p-dig pn"><h2 class="p-h r">The Pako app${dot}</h2><p class="p-lede r">Getting a real estimate shouldn’t take a shop visit. Photograph the piece, get an honest answer, follow it from quote to delivery.</p>${pic('11', FULL, 'r')}<div class="p-duo">${pic('12', HALF, 'r')}${pic('19', HALF, 'r')}</div></section>
 
 <section class="p-end grain pn">${team}<h2 class="r">Same wardrobe.<br><em>New everything.</em></h2>${ends}</section>`;
+}
+
+export function stemmaBook({ p, pic, esc, ends, root }) {
+  const W = '#FFFCE5', V = '#550519', R = '#780808';
+  const word = (c) => mark('sw', '0 0 786 300', 'Stemma Events wordmark', c), arms = (c) => mark('sc', '0 0 286 382', 'Stemma crest', c);
+  const both = (c = '') => `<svg class="mk ${c}" viewBox="8 8 790 648" role="img" aria-label="Stemma Events logo">${E(T.outer)}${E(T.inner)}<g class="st-bl">${E(T.bloom)}</g>${E(T.s)}${E(T.word)}${E(T.events)}</svg>`;
+  const h = (t) => `<p class="st-tag">${t}</p>`;
+  const cur = `<img src="${root}assets/stemma/curtain.webp" alt="" width="1280" height="1504" decoding="async">`;
+  const face = (cls, order, name, sample, use) => `<div class="${cls} pn"><div class="r"><p class="st-tag">${order} typeface</p><p class="nm">${name}</p></div><p class="big r">${sample}</p><p class="abc r" aria-hidden="true">Aa Bb Cc Dd Ee Ff Gg Hh Ii Jj Kk Ll Mm Nn Oo Pp Qq Rr Ss Tt Uu Vv Ww Xx Yy Zz 0123456789</p><p class="use r">${use}</p></div>`;
+  return `${defs('stemma')}<main id="main" class="case book stm">
+<section class="st-cover"><div class="st-stage"><h1><span class="sr">Stemma Events, brand identity</span>${both()}</h1><p>Transforming your vision into exceptional experiences</p></div>
+<div class="st-cur l" aria-hidden="true">${cur}</div><div class="st-cur rr" aria-hidden="true">${cur}</div><div class="st-on" aria-hidden="true">${word()}</div>
+<a class="back" href="../work.html">← Back to work</a><p class="st-foot"><span>Brand assets and usage</span><span>Lagos, Abuja, nationwide</span></p></section>
+
+<section class="st-over pn"><h2 class="st-h r">Events,<br>beautifully<br>executed</h2>
+<div class="r"><p>Stemma Events curates premium event experiences, from intimate celebrations to large-scale corporate ones.</p><p>The identity is made of things people dress up for: a velvet curtain, a family crest, a handwritten invitation, a room with the lights turned low.</p></div>
+${facts(p, esc)}</section>
+
+<section class="st-arms pn"><div class="st-big r"><svg class="mk" viewBox="290 4 298 394" role="img" aria-label="The Stemma crest"><g data-p="frame">${E(T.outer)}${E(T.inner)}</g><g data-p="bloom">${E(T.bloom)}</g><g data-p="s">${E(T.s)}</g></svg></div>
+<div><h2 class="st-h r">Stemma is Italian for coat of arms. <em>So it got one.</em></h2>
+<ul class="r"><li><button type="button" data-part="bloom" aria-pressed="false"><b>The bloom</b><span>A small flower opens at the top, right where the frame leaves a gap for it.</span></button></li><li><button type="button" data-part="frame" aria-pressed="false"><b>The frame</b><span>Fine double lines, like the edge of a good invitation. A third one folds in at the bottom to give the shield some weight.</span></button></li><li><button type="button" data-part="s" aria-pressed="false"><b>The S</b><span>One calm capital with plenty of room around it. Centre stage.</span></button></li></ul></div></section>
+
+<section class="st-vars" aria-label="Logo variations"><figure style="background:${R};color:${W}">${both()}<figcaption>Combined logo</figcaption></figure><figure style="background:${V};color:${W}">${arms('ar')}<figcaption>Crest</figcaption></figure><figure style="background:${W};color:${V}">${word()}<figcaption>Wordmark</figcaption></figure></section>
+
+<section class="st-ss pn"><div class="r">${h('One more version')}<h2 class="st-h">Small s or <em>big S?</em></h2><p>There was a lowercase wordmark too. Friendly, but it walked in quietly. The capital comes with a long, looping entrance, and that is the one that stayed.</p></div>
+<div class="st-try r"><svg class="mk" viewBox="20 6 650 236" role="img" aria-label="Lowercase version of the wordmark">${E(T.low)}</svg><i aria-hidden="true"></i>${word()}</div></section>
+
+<section class="st-venue">${pic('cover', HALF)}${pic('01', HALF)}</section>
+
+<section class="st-col"><div class="pn">${h('Colour palette')}<h2 class="st-h r">Burgundy hosts. <em>The rest are guests.</em></h2><p class="r">Tap a colour to copy it.</p></div>
+<div class="st-pal">${chip('#211F20', 'Noir black', W, '', 'a')}${chip(W, 'Warm cream', R, '', 'b')}${chip('#FFC7C7', 'Cute peach', V, '', 'c')}${chip(R, 'Heart red', W, '', 'd')}${chip(V, 'Burgundy', W, '', 'e')}</div></section>
+
+<section class="st-type">${face('t1', 'Primary', 'Cormorant Infant', 'Events, beautifully executed', 'For headlines and invitations.')}${face('t2', 'Secondary', 'Manrope', 'Let’s plan your next celebration', 'For everything that has to be read quickly.')}${face('t3', 'Tertiary', 'Carattere', 'Our latest event', 'For one or two words at a time. It likes attention.')}</section>
+
+<section class="st-card pn"><div class="r">${h('Business card')}<h2 class="st-h">Two sides to <em>every evening.</em></h2><p>Burgundy for the entrance, cream for the details. Tap the card to turn it over.</p></div>
+<button type="button" class="st-flip r" aria-pressed="false" aria-label="Turn the business card over"><span>${['06', '07'].map((k) => `<img src="${root}images/${p.slug}/${k}-800.webp" srcset="${root}images/${p.slug}/${k}-800.webp 800w, ${root}images/${p.slug}/${k}-1200.webp 1200w" sizes="${HALF}" alt="${k === '06' ? 'Front: the logo and the line Transforming your vision into exceptional experiences' : 'Back: contact details and a QR code'}" width="1500" height="1000" loading="lazy" decoding="async">`).join('')}</span></button></section>
+<section class="st-pair">${pic('02', HALF)}${pic('03', HALF)}</section>
+
+<section class="st-paper"><div>${pic('04', HALF)}</div><div class="pn"><p class="st-h r">Curating moments. <em>Creating experiences.</em></p></div></section>
+
+<section class="st-feed pn"><div>${pic('05', HALF, 'r')}</div><div class="r">${h('Social media')}<h2 class="st-h">The page dresses like <em>the party.</em></h2><p>Cream posts for announcements, burgundy and heart red for the highlights, and real rooms in between. The crest sits in the profile picture, where a long wordmark would disappear.</p></div></section>
+
+<section class="st-end pn" style="--cur:url(${root}assets/stemma/curtain.webp)"><h2 class="r">Let’s create something worth remembering</h2>${ends}</section>`;
 }

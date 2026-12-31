@@ -211,6 +211,12 @@ export default {
     caps: { cover: ['i better pass my nebo', 'GRR GRRR.'], '01': ['The fact sheet', 'e don on?'], '02': ['Petrol and oil', 'Refill before you pull.'], '03': ['Who on iron?', 'yeeEE!'] },
   },
 
+  'stemma-events': {
+    title: 'STEMMA EVENTS', accent: 'EVENTS',
+    intro: 'A crest, a script wordmark and a deep burgundy world for an event planner that curates premium event experiences.',
+    caps: { cover: ['On the curtain', 'The wordmark, waiting for the show to start.'], '01': ['At the venue', 'The wordmark over a room full of red chairs.'], '02': ['Business cards', 'Front and back, on cream.'], '03': ['Business cards, after dark', 'The same pair with the band playing behind them.'], '04': ['Letterhead and invitation', 'Cream paper, a peach card and one burgundy corner.'], '05': ['The Instagram page', 'The crest as the profile picture, the palette as the highlights.'], '06': ['Card, front', 'Transforming your vision into exceptional experiences.'], '07': ['Card, back', 'Everything you need, and one QR code.'] },
+  },
+
   pako: {
     title: 'PAKO, FURNITURE RENEWED.', accent: 'RENEWED.',
     intro: 'Pako means rough, raw, unfinished wood. We named a furniture brand after the problem, on purpose.',

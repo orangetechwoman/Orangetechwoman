@@ -190,7 +190,17 @@ export const projects = [
     url: null,
   },
   {
-    slug: 'afrika', drum: true /* Work page shows the 3D talking drum */, n: '06', name: 'AFRIKA', type: 'Poster series',
+    slug: 'stemma-events', book: 'stemma', stage: true /* Work page shows the crest with a velvet curtain inside */, n: '06', name: 'Stemma Events', type: 'Brand identity',
+    filters: ['Branding', 'Social'], tags: ['Branding', 'Stationery'],
+    blurb: 'A crest, a velvet curtain and plenty of burgundy for a premium event planner in Lagos and Abuja.',
+    title: 'STEMMA EVENTS', accent: 'EVENTS',
+    intro: 'A crest, a script wordmark and a deep burgundy world for an event planner that curates premium event experiences.',
+    meta: [['My role', 'Brand designer'], ['Industry', 'Event planning, coordination, hospitality'], ['Where', 'Lagos, Abuja, nationwide'], ['Deliverables', 'Logo suite, colours, typography, stationery, social media']],
+    galleryTitle: 'The work', gallery: 7, shape: 'port',
+    url: 'https://www.pinterest.com/orangetechwoman/_created/', linkText: 'See it on Pinterest',
+  },
+  {
+    slug: 'afrika', drum: true /* Work page shows the 3D talking drum */, n: '07', name: 'AFRIKA', type: 'Poster series',
     filters: ['Posters', 'Illustration'], tags: ['Editorial', 'Poster series'],
     blurb: 'A poster study of African culture: West African talking drums and the Eyo masquerade of Lagos Island.',
     title: 'AFRIKA', accent: '',
@@ -210,7 +220,7 @@ export const projects = [
     url: 'https://www.behance.net/gallery/258483805/Afrika',
   },
   {
-    slug: 'koma-wa-ooo', book: 'koma', bus: true /* Work page shows the danfo driving past */, n: '07', name: 'Koma Wa Ooo', type: 'Brand identity',
+    slug: 'koma-wa-ooo', book: 'koma', bus: true /* Work page shows the danfo driving past */, n: '08', name: 'Koma Wa Ooo', type: 'Brand identity',
     filters: ['Posters', 'Branding'], tags: ['Food & beverage', 'Brand'],
     blurb: 'Hot ofada rice, local but modern. Price-tag posters, stamp borders and a sheet of collectible stickers.',
     title: 'KOMA WA OOO', accent: 'OOO',
@@ -229,7 +239,7 @@ export const projects = [
     url: 'https://www.behance.net/gallery/249435861/Koma-Branding',
   },
   {
-    slug: 'fresh-cookie-lab-ads', feed: ['fcl', 15] /* Work page: scrolling 3-column grid of assets/fcl/01-15.jpg */, n: '08', name: 'Fresh Cookie Lab', type: 'Ads & social media',
+    slug: 'fresh-cookie-lab-ads', feed: ['fcl', 15] /* Work page: scrolling 3-column grid of assets/fcl/01-15.jpg */, n: '09', name: 'Fresh Cookie Lab', type: 'Ads & social media',
     filters: ['Posters', 'Social'], tags: ['Social', 'Posters'],
     blurb: 'Recent ad and social media designs made for Fresh Cookie Lab.',
     title: 'ADS THAT FEEL FRESH.', accent: 'FRESH.',
@@ -240,7 +250,7 @@ export const projects = [
     url: 'https://www.behance.net/gallery/251012787/Fresh-Cookie-lab-Ads-and-social-media-designs',
   },
   {
-    slug: 'pako', book: 'pako', saw: true /* Work page shows the saw trimming the PAKO board (assets/wood.js) */, n: '09', name: 'PAKO', type: 'Brand identity & app',
+    slug: 'pako', book: 'pako', saw: true /* Work page shows the saw trimming the PAKO board (assets/wood.js) */, n: '10', name: 'PAKO', type: 'Brand identity & app',
     filters: ['Branding', 'UI & Web'], tags: ['Branding', 'UI & Web'],
     blurb: 'A Nigerian furniture restoration brand named after the thing it fixes, not the thing it builds.',
     title: 'PAKO, FURNITURE RENEWED.', accent: 'RENEWED.',

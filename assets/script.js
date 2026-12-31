@@ -296,6 +296,23 @@
     new IntersectionObserver(function (es) { p.classList.toggle('go', es[es.length - 1].isIntersecting); }, { threshold: .15 }).observe(p);
   });
 
+  // Stemma crest: the curtain runs only while on screen, and tells sound.js when it opens and closes
+  d.querySelectorAll('.stg').forEach(function (g) {
+    var t = [], c = g.querySelector('.stg-c'), arm = function () { t.forEach(clearTimeout); t = [[1850, 'open'], [8100, 'close']].map(function (x) { return setTimeout(function () { if (g.classList.contains('go')) g.dispatchEvent(new CustomEvent('snd', { detail: x[1] })); }, x[0]); }); };
+    c.addEventListener('animationstart', arm); c.addEventListener('animationiteration', arm);
+    if (!('IntersectionObserver' in window)) { g.classList.add('go'); return; }
+    new IntersectionObserver(function (es) { var v = es[es.length - 1].isIntersecting; g.classList.toggle('go', v); if (!v) t.forEach(clearTimeout); }, { threshold: .15 }).observe(g);
+  });
+
+  // Stemma book: turn the business card, light up one part of the crest
+  d.querySelectorAll('.st-flip').forEach(function (b) { b.addEventListener('click', function () { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); }); });
+  d.querySelectorAll('.st-arms').forEach(function (a) {
+    var big = a.querySelector('.st-big'), bs = a.querySelectorAll('[data-part]'), kept = '';
+    var show = function (p) { big.classList.toggle('pick', !!p); big.querySelectorAll('[data-p]').forEach(function (g) { g.classList.toggle('on', g.dataset.p === p); }); };
+    bs.forEach(function (b) { var p = b.dataset.part; b.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') show(p); }); b.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') show(kept); });
+      b.addEventListener('click', function () { kept = kept === p ? '' : p; bs.forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.part === kept); }); show(kept); }); });
+  });
+
   // Koma Wa Ooo bus: drives only while on screen, and tells sound.js when it roars off
   d.querySelectorAll('.bus').forEach(function (bus) {
     var run = bus.querySelector('.bus-run'), timer = 0;

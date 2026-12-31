@@ -10,6 +10,7 @@ Each project folder needs `cover` plus the numbered gallery images. Images `01` 
 - **Shoplamy**: `images/shoplamy/` → `cover`, `01` to `04`
 - **Fresh Cookie Lab Packaging**: `images/fresh-cookie-lab-packaging/` → `cover`, `01` to `06`
 - **Naija Nostalgia**: `images/naija-nostalgia/` → `cover`, `01` to `04` (cover is also the Home hero poster)
+- **Stemma Events**: `images/stemma-events/` → `cover`, `01` to `07`
 - **AFRIKA**: `images/afrika/` → `cover`, `01` to `07`
 - **Koma Wa Ooo**: `images/koma-wa-ooo/` → `cover`, `01` to `04`
 - **Fresh Cookie Lab**: `images/fresh-cookie-lab-ads/` → `cover`, `01` to `14`

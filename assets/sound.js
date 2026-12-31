@@ -20,7 +20,7 @@ export { hiss, tone }; // also used by assets/extras.js
 const rnd = (a, b) => a + Math.random() * (b - a);
 
 // how loud each card plays, so none of them jumps out
-export const LOUD = { tv: 2.3, board: 2.4, box: 2.2, gen: 1.5, pop: 1.5, drum: .72, bus: 1.35, saw: 3.2 };
+export const LOUD = { tv: 2.3, board: 2.4, box: 2.2, gen: 1.5, pop: 1.5, stage: 1.6, drum: .72, bus: 1.35, saw: 3.2 };
 
 // each card's sounds, by event name. `start` plays when the sound is switched on, `loop` runs for as long as the card is on screen
 export const KITS = {
@@ -63,6 +63,13 @@ export const KITS = {
   pop: {
     start(c, o, t) { this.pop(c, o, t, 0); this.pop(c, o, t + .12, 4); },
     pop(c, o, t, i) { const f = 300 * Math.pow(2, [0, 2, 4, 7, 9, 12, 14, 16, 19, 21][i] / 12); tone(c, o, t, { f: f, f2: f * 2.3, g: .34, a: .003, d: .085 }); tone(c, o, t + .01, { type: 'triangle', f: f * 2, f2: f * 3.4, g: .08, a: .002, d: .05 }); hiss(c, o, t, { f: 3800, q: 2, g: .07, a: .001, d: .012 }); },
+  },
+  // Stemma Events: velvet slides, curtain rings tick along the rail, four soft notes when the crest is complete
+  stage: {
+    start(c, o, t) { [659, 880].forEach((f, i) => { tone(c, o, t + i * .13, { f, g: .1, a: .004, d: .7 }); tone(c, o, t + i * .13, { f: f * 3, g: .015, a: .002, d: .3 }); }); },
+    swish(c, o, t, up) { hiss(c, o, t, { f: up ? 420 : 900, f2: up ? 1100 : 380, q: .7, g: .3, a: .55, d: 1.15 }); hiss(c, o, t, { type: 'highpass', f: 5200, q: .4, g: .035, a: .5, d: 1 }); for (let i = 0; i < 14; i++) hiss(c, o, t + .1 + i * .1 + rnd(-.025, .025), { f: rnd(3200, 5600), q: 9, g: rnd(.06, .16), a: .001, d: .03 }); },
+    open(c, o, t) { this.swish(c, o, t, true); [440, 554, 659, 880].forEach((f, i) => { const w = t + 1.55 + i * .15; tone(c, o, w, { f, g: .13, a: .006, d: 1.5 }); tone(c, o, w, { type: 'triangle', f: f * 2, g: .03, a: .004, d: .7 }); }); },
+    close(c, o, t) { this.swish(c, o, t, false); tone(c, o, t + 1.35, { f: 120, f2: 70, g: .22, a: .01, d: .18 }); },
   },
   // AFRIKA: talking drum. Every beat bends its pitch the way the squeezed cords do, and the brass bells shiver
   drum: {

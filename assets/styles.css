@@ -390,6 +390,17 @@ main { position: relative; z-index: 1; background: var(--bg); }
 .feed-set { display: grid; grid-template-columns: repeat(3, 1fr); gap: .9cqw; padding-bottom: .9cqw; }
 .feed .slot .feed-set img { position: static; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; opacity: 1; display: block; }
 @keyframes feedup { to { transform: translateY(-50%); } }
+/* Stemma Events: a velvet curtain opens inside the crest, the flower blooms and the S completes the logo */
+.card-media.stg { width: min(100%, 420px); position: relative; } .stg-box { position: relative; display: block; width: 100%; aspect-ratio: 286 / 382; container-type: inline-size; } .stg-in { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(circle at 51% 44%, #9b1638, #550519 58%, #2a020c); -webkit-mask: url(stemma/shield.svg) 0 0 / 100% 100% no-repeat; mask: url(stemma/shield.svg) 0 0 / 100% 100% no-repeat; }
+.stg svg { position: absolute; fill: #FFFCE5; } .stg-f, .stg-s { inset: 0; width: 100%; height: 100%; } .stg-f { overflow: visible; } .stg-s { transform-origin: 50% 46%; opacity: 0; } .stg-w { left: 18%; width: 65%; top: 39%; }
+.stg-c { position: absolute; top: 0; bottom: 0; width: 42.5%; overflow: hidden; } .stg-c.l { left: 7.4%; transform-origin: 0 0; } .stg-c.r { left: 49.8%; transform-origin: 100% 0; } .stg-c img { position: absolute; top: 3%; height: 100%; width: auto; max-width: none; } .stg-c.l img { right: 0; transform: translateX(50%); } .stg-c.r img { left: 0; transform: translateX(-50%); }
+.stg-b { transform-box: fill-box; transform-origin: 50% 100%; } .stg-g { position: absolute; left: 14%; right: 14%; bottom: -7%; height: 11%; background: radial-gradient(closest-side, rgba(200, 20, 50, .45), transparent); filter: blur(4px); }
+.stg.go .stg-c { animation: stgc 10s infinite both; } .stg.go .stg-s { animation: stgs 10s infinite both; } .stg.go .stg-w { animation: stgw 10s infinite both; } .stg.go .stg-b { animation: stgb 10s infinite both; }
+@keyframes stgc { 0%, 18% { transform: none; animation-timing-function: cubic-bezier(.6, .02, .2, 1); } 38%, 80% { transform: scaleX(.1); animation-timing-function: cubic-bezier(.5, 0, .3, 1); } 95%, 100% { transform: none; } }
+@keyframes stgs { 0%, 24% { opacity: 0; transform: scale(.86); animation-timing-function: cubic-bezier(.2, .8, .2, 1); } 42% { opacity: 1; transform: none; } 83% { opacity: 1; transform: none; } 89%, 100% { opacity: 0; transform: scale(.95); } }
+@keyframes stgw { 0%, 15% { opacity: 1; } 20%, 94% { opacity: 0; } 99%, 100% { opacity: 1; } }
+@keyframes stgb { 0%, 33% { transform: scale(.3); animation-timing-function: cubic-bezier(.2, 1.9, .4, 1); } 43%, 82% { transform: none; } 90%, 100% { transform: scale(.3); } }
+@media (prefers-reduced-motion: reduce) { .stg-c { transform: scaleX(.1); } .stg-s { opacity: 1; } .stg-w { opacity: 0; } .stg.go * { animation: none !important; } }
 /* Fresh Cookie Lab: 3D box that opens (assets/box.js) */
 .box3d { position: relative; display: block; width: 100%; aspect-ratio: 100 / 90; margin-bottom: 4px; container-type: inline-size; }
 .box-host { position: absolute; inset: -5% -7%; pointer-events: none; }
@@ -670,7 +681,7 @@ main { position: relative; z-index: 1; background: var(--bg); }
   /* Home: name and artwork stay side by side, so two projects fit on a phone screen */
   .proj-text { gap: 11px; } .proj-text h3 { font-size: min(1.35rem, 5.4vw); } .proj-text .tags { gap: 5px; } .proj-text .tags li { padding: 4px 9px; font-size: .68rem; } .proj-text .link { font-size: .85rem; }
   .tv { width: min(100%, 280px); margin-inline: auto; }
-  .card-media.feed { width: min(100%, 330px); } .card-media.pop { width: min(80%, 300px); }
+  .card-media.feed { width: min(100%, 330px); } .card-media.pop { width: min(80%, 300px); } .card-media.stg { width: min(78%, 300px); }
   .deck { height: auto; display: grid; gap: 0; }
   .deck-sec .deck { height: 590px; }
   .dcard { width: min(300px, 80vw); height: 350px; border-radius: 32px; padding: 22px; }
