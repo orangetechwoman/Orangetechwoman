@@ -14,6 +14,7 @@ export const FLAVOURS = {
   orange: ['#D9480F', '#FF9A4D', '#A93208', '#3C0016'], pink: ['#C81E6E', '#FF8DBD', '#940F4C', '#4A0A2C'], purple: ['#4312B0', '#9470F2', '#2A0A78', '#170540'],
   blue: ['#1B4FD6', '#86A8FF', '#0F3399', '#071B52'], green: ['#0E7A46', '#63D39A', '#07542E', '#04291A'], teal: ['#0B7285', '#66CFE0', '#064B59', '#04272F'],
   red: ['#B91528', '#FF7C82', '#7E0817', '#36040B'], plum: ['#7A1F8F', '#D88BEA', '#521062', '#2A0533'], sky: ['#0A76B2', '#8AD4FF', '#064D77', '#03263B'], lime: ['#4A7309', '#B7E05A', '#2F4D02', '#182702'], magenta: ['#B0148F', '#FF93EA', '#770660', '#38032D'], navy: ['#2B3A85', '#93A6FF', '#18225A', '#0A0F2B'],
+  emerald: ['#08786A', '#7FE3D3', '#034E45', '#012B26'], royal: ['#5A1A8A', '#FFC93C', '#C98500', '#1E0633'],
   liquorice: ['#1B1410', '#FF8A1F', '#C9440A', '#B93A0B'],
 };
 
@@ -38,6 +39,7 @@ ${item(6, 520, 236, '<path d="M-8 34C-26 18-22-2-14-10 0 4 0 20-4 34ZM-2 34C-6 8
 export function wrapped({ days, others, zheynar }) {
   const pool = (k, cls = '', st = '') => `<img src="assets/pool/${k}-s.avif" data-alt="assets/pool/${k}.webp" alt="" loading="lazy" decoding="async"${cls ? ` class="${cls}"` : ''}${st ? ` style="${st}"` : ''}>`;
   const big = (p, alt, w, h, cls = '') => `<img src="images/${p}-800.webp" srcset="images/${p}-480.webp 480w, images/${p}-800.webp 800w" sizes="(max-width: 760px) 60vw, 380px" width="${w}" height="${h}" alt="${alt}" loading="lazy" decoding="async"${cls ? ` class="${cls}"` : ''}>`;
+  const ad = (k, alt, w, h) => `<img src="assets/wrapped/ad-${k}.webp" width="${w}" height="${h}" alt="${alt}" loading="lazy" decoding="async">`;
   const FACES = [
     ['orange', 'january', `<div class="wx"><p class="wk">13 January</p><h2 class="wq">“I want to do more good work.”</h2><p class="ws">Me, on X.</p></div>`],
     ['pink', 'clients', `<div class="wx"><p class="wn"><b data-to="30">30</b>+</p><h2 class="wt">clients this year.</h2></div>
@@ -53,8 +55,10 @@ export function wrapped({ days, others, zheynar }) {
     ['magenta', 'people', `<div class="wx"><h2 class="wt say">I met crazy designers and worked with some of them, I made lasting connections.</h2></div>${FRIENDS}`],
     ['navy', 'desk', `<div class="wx"><h2 class="wt xl">I upgraded my workspace.</h2><p class="ws">And got new gadgets.</p></div>${DESK}`],
     ['liquorice', 'home', `<div class="wx"><h2 class="wt xl">Then I gave it all a home.</h2><p class="ws"><a href="index.html">orangetechwoman.com</a></p></div><a class="wsite" href="index.html" aria-label="Go to the Home page"><img src="assets/wrapped/home.webp" width="1100" height="688" alt="The Home page, with a ball made of designs" loading="lazy" decoding="async"></a>`],
+    ['emerald', 'nominated', `<div class="wx"><p class="wk">Active Designers</p><h2 class="wt xl">All of these nominations.</h2><p class="ws">Plus a shoutout for my 100 days.</p></div><ul class="wnoms">${[['illustrator', 'Illustrator of the Year'], ['consistent', 'Most Consistent Designer'], ['popular', 'Most Popular Designer'], ['dynamic', 'Most Dynamic Designer'], ['worldcup', 'World Cup Designer of the Year'], ['breakout', 'Breakout Designer of the Year'], ['shoutout', '100 Days Challenge shoutouts']].map(([k, t], i) => `<li style="--i:${i}">${ad(k, t, 460, 575)}</li>`).join('')}</ul>`],
+    ['royal', 'awards', `<div class="wx"><p class="wk">Active Designers</p><h2 class="wt xl">And I won three.</h2></div><ul class="wwon">${[['won-illustrator', 'Illustrator of the Year'], ['won-designer', 'Designer of the Year'], ['won-duo', 'Best Duo, with PraizDIT']].map(([k, t], i) => `<li style="--i:${i}"><span>${ad(k, '', 760, 950)}</span><b>${t}</b></li>`).join('')}</ul>`, 1],
     ['orange', 'december', `<div class="wx"><p class="wk">31 December</p><h2 class="wq xl">“omo i did.”</h2><div class="wbtns"><button type="button" class="wb solid" data-share>Share</button><a class="wb" href="contact.html">Work with me in 2027</a></div></div>
-<dl class="wsum">${[['30+', 'clients'], ['Can’t say', 'projects'], ['100', 'days of vectors'], ['197K', 'views on X'], ['4,676', 'followers'], ['1', 'copy sold']].map(([a, b], i) => `<div style="--i:${i}"><dt>${b}</dt><dd>${a}</dd></div>`).join('')}</dl>`],
+<dl class="wsum">${[['30+', 'clients'], ['Can’t say', 'projects'], ['100', 'days of vectors'], ['197K', 'views on X'], ['4,676', 'followers'], ['3', 'awards']].map(([a, b], i) => `<div style="--i:${i}"><dt>${b}</dt><dd>${a}</dd></div>`).join('')}</dl>`],
   ];
   const st = (f) => { const [a, b, c, p] = FLAVOURS[f]; return `--a:${a};--l:${b};--d:${c};--p:${p}`; };
   const n = FACES.length;
@@ -63,7 +67,7 @@ export function wrapped({ days, others, zheynar }) {
 <button type="button" class="wz-shut" aria-label="Unwrap Orange Wrapped 2026"><span class="wz-tag"><i class="wte l">${END}</i><i class="wte r">${END}</i><b><em>Orange Wrapped</em>2026</b></span><span class="wz-tip">Unwrap me</span></button>
 <div class="wz-stage"><div class="wz-dots" role="group" aria-label="Sweets">${FACES.map(([f, k], i) => `<button type="button" data-go="${i}" aria-label="Sweet ${i + 1} of ${n}" style="--a:${FLAVOURS[f][0]};--l:${FLAVOURS[f][1]}"><svg viewBox="0 0 40 16" aria-hidden="true"><path d="M11 6 1 1v14l10-5zM29 6l10-5v14l-10-5z" fill="var(--l)"/><rect x="9" y="1" width="22" height="14" rx="6" fill="var(--a)"/></svg></button>`).join('')}</div>
 <div class="wz-sweet"><i class="we l" aria-hidden="true">${END}</i><i class="we r" aria-hidden="true">${END}</i>
-<div class="wz-body">${FACES.map(([f, k, html], i) => `<section class="wf wf-${k}${i ? '' : ' on'}" data-i="${i}" style="${st(f)}" aria-roledescription="sweet" aria-label="${i + 1} of ${n}">${html}</section>`).join('\n')}</div></div>
+<div class="wz-body">${FACES.map(([f, k, html, party], i) => `<section class="wf wf-${k}${i ? '' : ' on'}"${party || i === n - 1 ? ' data-party' : ''} data-i="${i}" style="${st(f)}" aria-roledescription="sweet" aria-label="${i + 1} of ${n}">${html}</section>`).join('\n')}</div></div>
 <div class="wz-nav"><button type="button" data-step="-1" aria-label="Previous sweet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button type="button" data-step="1" aria-label="Next sweet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
 <p class="sr-only" aria-live="polite" data-say></p></div>
 </main>`;

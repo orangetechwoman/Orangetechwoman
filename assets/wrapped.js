@@ -22,7 +22,7 @@
     busy = true; b.classList.add('go'); enter(b); const o = { duration: 520, easing: 'cubic-bezier(.5,.05,.2,1)' };
     a.animate([{ transform: T(0) }, { transform: T(-100 * d) }], o); b.animate([{ transform: T(100 * d) }, { transform: T(0) }], o).finished.then(done, done);
     const S = (v) => (up ? `scaleY(${v})` : `scaleX(${v})`); ends.forEach((e) => e.animate([{ transform: S(1) }, { transform: S(.12), offset: .25 }, { transform: S(1), offset: .5 }, { transform: S(.12), offset: .75 }, { transform: S(1) }], { duration: 560, easing: 'ease-in-out' }));
-    sweet.animate([{ transform: 'none' }, { transform: `scale(.965) rotate(${-1.2 * d}deg)` }, { transform: 'none' }], { duration: 560, easing: 'ease-in-out' }); setTimeout(() => paint(b), 170); if (n === faces.length - 1) setTimeout(() => burst(22), 620);
+    sweet.animate([{ transform: 'none' }, { transform: `scale(.965) rotate(${-1.2 * d}deg)` }, { transform: 'none' }], { duration: 560, easing: 'ease-in-out' }); setTimeout(() => paint(b), 170); if ('party' in b.dataset) setTimeout(() => burst(22), 620);
   }
 
   // a handful of small sweets
