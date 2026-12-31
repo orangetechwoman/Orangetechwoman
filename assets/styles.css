@@ -369,12 +369,17 @@ main { position: relative; z-index: 1; background: var(--bg); }
 .feed-track { position: absolute; left: 0; right: 0; top: 0; will-change: transform; animation: feedup 34s linear infinite paused; }
 .feed.go .feed-track { animation-play-state: running; }
 @media (hover: hover) { .feed.go:hover .feed-track { animation-play-state: paused; } }
-/* Shoplamy: the lemon ad on the same plate, and its pieces hop out, bob about and jump back in */
-.card-media.pop { width: min(100%, 390px); } .pop .dk-wrap { aspect-ratio: 100 / 149; } .pop .dk-slab { --h: 145cqw; transform: rotateX(4deg) rotateY(-20deg); --e: .35; will-change: auto; } .pop .dk-sheen { opacity: .4; background-position: 34% 0; } .pop .dk-card { padding: 1.8cqw; } .pop .slot { background: #EFEF6A; }
-.pop-layer { position: absolute; left: 6.3cqw; top: 22.3cqw; width: 87.4cqw; height: 116.4cqw; transform-style: preserve-3d; transform: translateZ(4.2cqw); pointer-events: none; }
+/* Shoplamy: the lemon ad in the Y2K window from its case study, and its pieces hop out, bob about and jump back in */
+.card-media.pop { width: min(100%, 390px); } .pw-wrap { position: relative; width: 100%; container-type: inline-size; aspect-ratio: 100 / 152; perspective: 1500px; }
+.pw-win, .pw-ghost { position: absolute; left: 0; right: 0; top: 0; bottom: 0; background: #D9DCE6; border: .7cqw solid; border-color: #fff #4b4f5e #4b4f5e #fff; outline: .6cqw solid #111; } .pw-win { display: flex; flex-direction: column; padding: .9cqw; box-shadow: 3.4cqw 3.4cqw 0 #EEEE79; transform-style: preserve-3d; transform: rotateX(3deg) rotateY(-11deg); }
+.pw-ghost { border-top: 9cqw solid #49C6F1; translate: 5cqw -5cqw; opacity: .9; } .pw-ghost.b { border-top-color: #FD5DD5; translate: 10cqw -10cqw; opacity: .75; }
+.pw-bar, .pw-foot { flex: none; display: flex; justify-content: space-between; align-items: center; margin: 0; font: 700 3.8cqw/1 Verdana, Tahoma, sans-serif !important; } .pw-bar { height: 9.4cqw; padding: 0 1.4cqw 0 3cqw; color: #fff !important; background: linear-gradient(90deg, #FD5DD5, #8B5CF6 55%, #49C6F1); text-shadow: .3cqw .3cqw 0 #111; }
+.pw-bar span { display: flex; gap: .9cqw; } .pw-bar i { width: 6.4cqw; height: 6.4cqw; display: grid; place-items: center; font: 700 3.6cqw/1 Verdana, sans-serif; color: #111; text-shadow: none; background: #D9DCE6; border: .5cqw solid; border-color: #fff #4b4f5e #4b4f5e #fff; }
+.pw-pic { position: relative; flex: 1; min-height: 0; margin: .9cqw 0; border: .5cqw solid; border-color: #4b4f5e #fff #fff #4b4f5e; background: #EFEF6A; transform-style: preserve-3d; } .pw-base { display: block; width: 100%; height: 100%; object-fit: cover; } .pw-foot { height: 7cqw; padding: 0 2.4cqw; font-size: 3.2cqw !important; color: #111 !important; }
+.pop-layer { position: absolute; inset: 0; transform-style: preserve-3d; pointer-events: none; }
 .pop-layer img { position: absolute; max-width: none; transform: translate3d(var(--x), var(--y), var(--z)) rotate(var(--r)); filter: drop-shadow(0 2.4cqw 1.6cqw rgba(40, 30, 0, .34)); }
-.pop.go .pop-layer img { animation: popout 9s var(--d) infinite both; } .pop.go .dk-slab { animation: popsway 7s ease-in-out infinite alternate; }
-@keyframes popsway { from { transform: rotateX(5deg) rotateY(-26deg); } to { transform: rotateX(1deg) rotateY(-9deg); } }
+.pop.go .pop-layer img { animation: popout 9s var(--d) infinite both; } .pop.go .pw-win { animation: popsway 7s ease-in-out infinite alternate; }
+@keyframes popsway { from { transform: rotateX(4deg) rotateY(-13deg); } to { transform: rotateX(-1deg) rotateY(9deg); } }
 @keyframes popout {
   0%, 5% { transform: translate3d(0, 0, .2cqw) rotate(0) scale(1); animation-timing-function: ease-in; } 7.5% { transform: translate3d(0, 0, .2cqw) rotate(0) scale(.88, .8); animation-timing-function: cubic-bezier(.2, .7, .3, 1); }
   13% { transform: translate3d(calc(var(--x) * 1.35), calc(var(--y) * 1.35), calc(var(--z) * 1.25)) rotate(calc(var(--r) * 1.7)) scale(1.16); animation-timing-function: ease-in-out; } 18% { transform: translate3d(var(--x), var(--y), var(--z)) rotate(calc(var(--r) * .7)) scale(1.04); animation-timing-function: ease-in-out; }
