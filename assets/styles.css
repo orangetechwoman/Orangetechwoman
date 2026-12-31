@@ -801,3 +801,6 @@ a.card-text { display: grid; grid-template-columns: minmax(0, 1fr); gap: 7px; co
   .dcard.open .top { align-items: flex-start; padding-left: 16px; } .dcard.open .n { font-size: 2rem; } .dcard.open .pill { display: none; }
   .dcard.open .bot, .dcard.open .go { opacity: 1; visibility: visible; transition: opacity .3s .22s; }
 }
+
+/* About: education */
+.edu-h { margin: clamp(32px, 3.6vw, 48px) 0 14px; } .edu { display: grid; gap: 6px; line-height: 1.45; } .edu b { font: 700 clamp(1.4rem, 2vw, 1.8rem)/1.1 var(--f-sans); letter-spacing: -.03em; margin-bottom: 4px; }

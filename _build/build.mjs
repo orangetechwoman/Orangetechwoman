@@ -268,7 +268,8 @@ function aboutPage() {
 ${stamp(root, 'about/portrait', 'Portrait', '4/5', 'tilt', 'Portrait of Adedoyin')}
 </div></section>
 <section class="wrap about-body reveal"><div class="bio">${about.bio.map((p) => `<p>${esc(p)}</p>`).join('')}<p class="avail"><span class="dot"></span>${esc(about.availability)}</p><div class="row"><a class="btn btn-tang" href="${site.cv}">My CV ${I.dl}</a><a class="btn btn-outline" href="contact.html">Get in touch ${I.plane}</a></div></div>
-<div><h2 class="eyebrow" style="margin-bottom:14px">Toolbox</h2><ul class="tags big">${about.toolbox.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div></section>
+<div><h2 class="eyebrow" style="margin-bottom:14px">Toolbox</h2><ul class="tags big">${about.toolbox.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
+<h2 class="eyebrow edu-h">Education</h2><p class="edu"><b>${esc(about.education[0])}</b><span>${esc(about.education[1])}</span><span>${esc(about.education[2])}</span></p></div></section>
 <section class="deck-sec glow"><div class="wrap">
 <p class="eyebrow">(What I do)</p><h2 class="serif big">Five ways I make noise.</h2>
 <div class="deck" id="deck" aria-label="What I do. Choose a card to see more">

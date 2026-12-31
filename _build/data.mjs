@@ -299,6 +299,7 @@ export const about = {
     'I love local stories: the small generator, the Eyo masquerade, the buka down the road. I treat them like legends, with bold type, a little grain and a joke people recognise.',
     'Lately I work across branding, packaging and product design too, often in teams, on everything from furniture restoration to cookie packaging.',
   ],
+  education: ['B.Sc. Anatomy', 'Olabisi Onabanjo University, Ago-Iwoye, Nigeria', 'Graduated January 2024'], // from her CV
   toolbox: ['Figma', 'Photoshop', 'Illustrator', 'Affinity', 'After Effects', 'Canva', 'CorelDRAW'],
   collabs: [
     ['Platter Bistro', 'Graphic designer, promotional posters', 'platter-bistro'],
