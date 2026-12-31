@@ -349,7 +349,7 @@ function contactPage() {
 <p>The budget is <button type="button" data-to="budget" data-b="budget">this much</button> and I need it <button type="button" data-to="when" data-b="when">by then</button>.</p>
 <p>Write me back at <button type="button" data-to="f-email" data-b="email">my email</button>.</p></div></div>
 <button class="btn btn-tang bf-send" type="submit">Send to Orange ${I.plane}</button><p class="note" id="formNote" role="status"></p></aside>
-<div class="bf-done" tabindex="-1" hidden><svg viewBox="70 70 260 260" aria-hidden="true">${FRUIT}</svg><h2 class="serif big"></h2><p class="lede"></p><button type="button" class="btn btn-tang bf-again">Send another one</button></div>
+<div class="bf-done" tabindex="-1" hidden><svg viewBox="70 70 260 260" aria-hidden="true">${FRUIT}</svg><h2 class="serif big"></h2><p class="lede"></p><div class="row"><a class="btn btn-tang bf-copy" href="mailto:${site.email}">Email it to me too ${I.plane}</a><button type="button" class="btn btn-white bf-again">Send another one</button></div></div>
 </section>
 </form>
 <section class="wrap reach reveal"><h2 class="serif big">Not a form person?</h2>

@@ -69,8 +69,9 @@ export default function (form) {
     wall.classList.add('gone');
     setTimeout(() => { wall.classList.add('done'); done.hidden = false; done.querySelector('h2').textContent = h; done.querySelector('p').textContent = p; done.focus({ preventScroll: true }); done.scrollIntoView({ block: 'center' }); }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 750);
   };
+  const link = () => `mailto:${mail}?subject=${encodeURIComponent(`A project from ${form.elements.name.value.trim()}`)}&body=${encodeURIComponent(letter())}`;
   const byMail = () => {
-    location.href = `mailto:${mail}?subject=${encodeURIComponent(`A project from ${form.elements.name.value.trim()}`)}&body=${encodeURIComponent(letter())}`;
+    location.href = link();
     note.textContent = `Your email app should open with this letter in it. Press send there. If nothing opens, write to ${mail}.`;
   };
   form.addEventListener('submit', async (e) => {
@@ -88,8 +89,8 @@ export default function (form) {
     try {
       const r = await fetch(form.getAttribute('action'), { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(form)).toString() });
       if (!r.ok) throw 0;
-      note.textContent = '';
-      finish(`Got it, ${form.elements.name.value.trim()}!`, `I’ll read it and reply to ${form.elements.email.value.trim()}.`);
+      note.textContent = ''; $('.bf-copy').href = link(); // a backup, in case the spam filter holds the form's message
+      finish(`Got it, ${form.elements.name.value.trim()}!`, `I’ll reply to ${form.elements.email.value.trim()}. Want to be extra sure I see it? Email it too.`);
     } catch (x) { byMail(); }
     send.disabled = false;
   });
