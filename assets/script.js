@@ -289,6 +289,13 @@
     new IntersectionObserver(function (es) { f.classList.toggle('go', es[es.length - 1].isIntersecting); }, { threshold: .05 }).observe(f);
   });
 
+  // Shoplamy: the pieces hop out only while on screen, and each hop tells sound.js
+  d.querySelectorAll('.pop').forEach(function (p) {
+    p.querySelectorAll('.pop-layer img').forEach(function (im, n) { var say = function () { setTimeout(function () { if (p.classList.contains('go')) p.dispatchEvent(new CustomEvent('snd', { detail: ['pop', n] })); }, 690); }; im.addEventListener('animationstart', say); im.addEventListener('animationiteration', say); });
+    if (!('IntersectionObserver' in window)) { p.classList.add('go'); return; }
+    new IntersectionObserver(function (es) { p.classList.toggle('go', es[es.length - 1].isIntersecting); }, { threshold: .15 }).observe(p);
+  });
+
   // Koma Wa Ooo bus: drives only while on screen, and tells sound.js when it roars off
   d.querySelectorAll('.bus').forEach(function (bus) {
     var run = bus.querySelector('.bus-run'), timer = 0;

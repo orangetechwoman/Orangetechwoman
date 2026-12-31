@@ -149,7 +149,7 @@ export const projects = [
     url: null,
   },
   {
-    slug: 'shoplamy', n: '03', name: 'Shoplamy', type: 'Ads',
+    slug: 'shoplamy', pop: true /* Work page: the lemon ad, with its pieces floating out (assets/lamy) */, n: '03', name: 'Shoplamy', type: 'Ads',
     filters: ['Posters', 'Social'], tags: ['Ads', 'Y2K'],
     blurb: 'One jewellery sale, two rounds: first clean and white, then full Y2K.',
     title: 'SHOPLAMY', accent: '', intro: '',
