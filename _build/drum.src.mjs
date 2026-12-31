@@ -5,7 +5,7 @@ import {
   QuadraticBezierCurve3, CatmullRomCurve3, HemisphereLight, DirectionalLight, PointLight, DoubleSide,
 } from 'three';
 
-const C = { burg: '#3C0016', burg2: '#5B1226', red: '#F92424', sand: '#D1C0A5', lemon: '#F7E94A', orange: '#FF8A2B', cream: '#FFF6E2', ink: '#1A0A0C', brass: '#D9A441' };
+const C = { burg: '#3C0016', burg2: '#5B1226', red: '#F92424', sand: '#D1C0A5', white: '#FFFFFF', lemon: '#F7E94A', orange: '#FF8A2B', cream: '#FFF6E2', ink: '#1A0A0C', brass: '#D9A441' };
 const TAU = Math.PI * 2, HALF = 1.12, R = 1;
 
 const tex = (c) => { const t = new CanvasTexture(c); t.colorSpace = SRGBColorSpace; t.anisotropy = 8; return t; };
@@ -115,7 +115,7 @@ export default function drum(root, host) {
   const axis = new Vector3().crossVectors(v, new Vector3(0, 0, 1)).normalize();
 
   // sound rings
-  const waves = [C.sand, C.sand, C.sand].map((c) => { const m = add(new RingGeometry(.93, 1, 72), new MeshBasicMaterial({ color: c, transparent: true, side: DoubleSide, depthWrite: false })); m.visible = false; return m; });
+  const waves = [C.white, C.white, C.white].map((c) => { const m = add(new RingGeometry(.93, 1, 72), new MeshBasicMaterial({ color: c, transparent: true, side: DoubleSide, depthWrite: false })); m.visible = false; return m; });
 
   const HITS = [0, .32, .64, 1.28, 1.6], BAR = 2.24, qz = new Quaternion(), down = new Vector3(), UP = new Vector3(0, 1, 0);
   let W = 0;

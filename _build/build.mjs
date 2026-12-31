@@ -4,6 +4,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { site, projects, about } from './data.mjs';
+import stories from './stories.mjs';
 
 const OUT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -28,6 +29,7 @@ const FAV = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBo
 // so it never waits for script.js. If not, a labelled placeholder shows and script.js looks for the file.
 const BLUR = JSON.parse(readFileSync(new URL('./blur.json', import.meta.url)));
 const LOGO = JSON.parse(readFileSync(new URL('./logo.json', import.meta.url))); // Orange's logo: the orange with a slice missing + wordmark
+const DIMS = JSON.parse(readFileSync(new URL('./dims.json', import.meta.url))); // real width and height of every picture
 const EXT = ['.jpg', '.webp', '.png', '.jpeg'];
 const slot = (root, path, label, ar = '3/4', alt = '', first = false, sizes = '(max-width: 1000px) 46vw, 380px') => {
   const ext = EXT.find((e) => existsSync(join(OUT, 'images', path + e))), u = `${root}images/${path}`, lite = existsSync(join(OUT, 'images', `${path}-800.webp`));
@@ -52,7 +54,7 @@ function head({ title, desc, root, page }) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
-<meta name="description" content="${esc(desc)}">${page === 'home' ? '\n<meta name="claude:search" content="A multi-page portfolio website for a Nigerian graphic designer and vector illustrator. Visitors browse a Home page, an All work index with filters, twelve project case studies, About and Contact pages. Burgundy, bright red and sand palette with a tangerine accent, retro postage-stamp image frames, a fanned card deck and a light or dark theme toggle. Resembles a designer portfolio or personal brand site.">' : ''}
+<meta name="description" content="${esc(desc)}">${page === 'home' ? '\n<meta name="claude:search" content="A multi-page portfolio website for a Nigerian graphic designer and vector illustrator. Visitors browse a Home page, an All work index with filters, nine project case studies, About and Contact pages. Black pages, white text and an orange accent, retro postage-stamp image frames, a fanned card deck and a light or dark theme toggle. Resembles a designer portfolio or personal brand site.">' : ''}
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:type" content="website">
@@ -157,7 +159,7 @@ ${p.drum ? `<a class="proj-drum dk-root" data-ry="-32" href="work/${p.slug}.html
 <div>
 <h1 class="sr-only">${esc(site.name)}, visual designer and vector illustrator</h1>
 <div class="hero-intro"><p>I’m Adedoyin, a vector illustrator and designer, retro sucker in love with colors. <span id="typed">People call me Orange.</span></p>
-<div class="row"><a class="btn btn-tang" href="work.html">View my stuff ${I.arrow}</a><a class="btn btn-sand" href="${site.cv}">My CV ${I.dl}</a></div></div>
+<div class="row"><a class="btn btn-tang" href="work.html">View my stuff ${I.arrow}</a><a class="btn btn-light" href="${site.cv}">My CV ${I.dl}</a></div></div>
 </div>
 <div class="hero-poster hero-stack dk-root" data-items='${JSON.stringify(site.heroStack.map(([p, l]) => ({ s: root + heroImg(p), m: root + 'images/' + p + '-480.webp', l })))}' role="img" aria-label="A 3D collectible case slowly spinning to show illustrations, posters and ads from different projects">
 <div class="dk-wrap"><div class="dk-floor"></div><div class="dk-stage" tabindex="0"><div class="dk-slab"><div class="dk-face dk-front"><div class="dk-label"><span class="dk-brand"><i></i>theorange<br>techwoman</span><span class="dk-t">${esc(site.heroStack[0][1])}</span><span class="dk-n">01</span></div><div class="dk-card"><div class="slot"><img class="loaded" src="${root}${heroImg(site.heroStack[0][0])}" alt="${esc(site.heroStack[0][1])}" decoding="async"></div></div><span class="dk-sheen"></span></div><div class="dk-face dk-back"><div class="dk-label"><span class="dk-brand"><i></i>theorange<br>techwoman</span><span class="dk-t">${esc(site.heroStack[1][1])}</span><span class="dk-n">02</span></div><div class="dk-card"><div class="slot"><img class="loaded" src="${root}${heroImg(site.heroStack[1][0])}" alt="${esc(site.heroStack[1][1])}" decoding="async"></div></div><span class="dk-sheen"></span></div><i class="dk-side dk-sl"></i><i class="dk-side dk-sr"></i><i class="dk-side dk-st"></i><i class="dk-side dk-sb"></i></div></div></div>
@@ -195,7 +197,7 @@ function work() {
   const workBus = (p) => `<div class="bus"><a class="bus-scene" href="work/${p.slug}.html" draggable="false" aria-label="${esc(p.name)}, view case study"><span class="bus-voom" aria-hidden="true">${[...'KOMA WA OOO'].map((c, i) => `<i style="--i:${i}">${c === ' ' ? '&nbsp;' : c}</i>`).join('')}</span><span class="bus-road"></span><span class="bus-run">${busSvg}<span class="bus-smoke"><i></i><i></i><i></i></span><span class="bus-lines"><i></i><i></i><i></i></span></span></a></div>`;
   // a real 3D DVD: shiny side, printed side, and a rim built from strips so it has true thickness
   const workDisc = (p) => {
-    const pal = [[249, 36, 36], [255, 138, 43], [247, 233, 74], [255, 243, 176], [209, 192, 165], [91, 18, 38]];
+    const pal = [[249, 36, 36], [255, 138, 43], [247, 233, 74], [255, 243, 176], [255, 255, 255], [91, 18, 38]];
     const tone = (t) => { const x = t * pal.length, i = Math.floor(x) % pal.length, f = x % 1, a = pal[i], b = pal[(i + 1) % pal.length]; return `rgb(${a.map((v, k) => Math.round(v + (b[k] - v) * f)).join(',')})`; };
     const rim = (n, cls) => Array.from({ length: n }, (_, i) => `<i class="${cls}" style="--a:${(360 / n * i).toFixed(2)}deg;background:${tone((i / n * 2) % 1)}"></i>`).join('');
     return `<div class="dk-wrap cd-wrap"><div class="dk-floor"></div><div class="dk-stage"><div class="cd-tilt"><div class="dk-slab cd"><div class="cd-face cd-shine"><span class="cd-hub"></span></div><div class="cd-face cd-print"><img src="assets/nostalgia-disc.jpg" alt="" width="1200" height="1200" decoding="async" draggable="false"><span class="cd-hub"></span></div>${rim(48, 'cd-o')}${rim(20, 'cd-i')}</div></div></div></div>`;
@@ -250,7 +252,7 @@ function playPage() {
 <g class="g-fruit"><use href="#gFruit"/></g><path class="g-hole" d="" fill="#0C0A09"/>
 <path class="g-mark" d="" style="display:none"/>
 <g class="g-piece"><g clip-path="url(#gCut)"><use href="#gFruit"/></g></g>
-<g class="g-knife"><path d="M200 86L193 78V40Q193 34 200 34Q207 36 207 44V78Z" fill="#fff"/><path d="M200 86L193 78V40Q193 34 200 34Z" fill="#D1C0A5"/><rect x="192" y="3" width="16" height="34" rx="6" fill="#5B1226"/><circle cx="200" cy="13" r="2" fill="#FF9A3D"/><circle cx="200" cy="25" r="2" fill="#FF9A3D"/></g></svg>
+<g class="g-knife"><path d="M200 86L193 78V40Q193 34 200 34Q207 36 207 44V78Z" fill="#fff"/><path d="M200 86L193 78V40Q193 34 200 34Z" fill="#DDE1E4"/><rect x="192" y="3" width="16" height="34" rx="6" fill="#5B1226"/><circle cx="200" cy="13" r="2" fill="#FF9A3D"/><circle cx="200" cy="25" r="2" fill="#FF9A3D"/></g></svg>
 <p class="g-say" aria-hidden="true"></p>
 </div>
 <p class="g-hint">Tap when the knife crosses the marked slice. Hit the middle for double.</p>
@@ -290,40 +292,39 @@ function contactPage() {
 </main>` + foot(root, false);
 }
 
-// ---------- Case study ----------
+// ---------- Case study ---------- (words: stories.mjs)
 function caseStudy(p, i) {
-  const root = '../';
-  const next = projects[(i + 1) % projects.length];
-  const ar = p.ar || (p.shape === 'phone' ? '9/19' : '3/4');
-  const accentAt = p.title.indexOf(p.accent);
-  const title = accentAt >= 0 ? `${esc(p.title.slice(0, accentAt))}<em>${esc(p.accent)}</em>${esc(p.title.slice(accentAt + p.accent.length))}` : esc(p.title);
-  const g = (k) => `${p.slug}/${pad(k)}`;
-  const brief = p.brief ? `<section class="wrap brief reveal"><div><h2 class="serif">${esc(p.brief[0])}</h2><p>${esc(p.brief[1])}</p></div>${p.answer ? `<div><h2 class="serif acc">${esc(p.answer[0])}</h2><p>${esc(p.answer[1])}</p></div>` : ''}</section>` : '';
-  const note = p.note ? `<section class="wrap note-sec reveal"><p class="serif">${esc(p.note)}</p></section>` : '';
-  const quote = p.quote ? `<section class="wrap pull reveal"><blockquote class="serif">${esc(p.quote)}</blockquote></section>` : '';
-  const decisions = p.decisions ? `<section class="wrap decisions">${sectionHead('Key decisions', `(${pad(p.decisions.length)})`)}${p.decisions.map((d, k) => `<article class="decision reveal${k % 2 ? ' flip' : ''}"><div class="dmedia">${stamp(root, g(k + 1), `${p.name} / ${pad(k + 1)}`, p.ars?.[k + 1] || ar)}</div><div class="dtext"><span class="num">${pad(k + 1)}</span><h3 class="display">${esc(d[0])}</h3><p>${esc(d[1])}</p></div></article>`).join('')}</section>` : '';
-  const principles = p.principles ? `<section class="wrap principles">${sectionHead('Design principles', `(${pad(p.principles.length)})`)}<ol>${p.principles.map((x, k) => `<li class="reveal"><span class="num">${pad(k + 1)}</span><span class="display">${esc(x)}</span></li>`).join('')}</ol></section>` : '';
-  // Gallery: 5 x 4 grid of small previews (4 x 5 on phones). With 10+ pictures it is filled to 20: gallery first, then cover and key-decision
-  // pictures, then repeats kept well apart. `order` in data.mjs sets the cells by hand. With more than 20 pictures all of them show.
-  const from = p.galleryFrom || 1, own = Array.from({ length: p.gallery - from + 1 }, (_, k) => k + from), at = (k) => (k === 'cover' ? `${p.slug}/cover` : g(k));
-  const has = (k) => EXT.some((e) => existsSync(join(OUT, 'images', at(k) + e)));
-  const real = [...own, 'cover', ...Array.from({ length: from - 1 }, (_, k) => k + 1)].filter(has);
-  const cells = p.order && real.length <= 20 ? p.order : real.length > 20 ? own : real.length >= 10 ? Array.from({ length: 20 }, (_, c) => real[c < real.length ? c : (c - real.length + 2) % real.length]) : own;
-  const gallery = `<section class="wrap gallery">${sectionHead(p.galleryTitle, '')}<div class="gal">${cells.map((k) => `<figure class="reveal"${p.pos?.[k] ? ` style="--pos:${p.pos[k]}"` : ''}>${stamp(root, at(k), `${p.name} / ${k === 'cover' ? 'Cover' : pad(k)}`, p.galAr || ar, 'mini')}</figure>`).join('')}</div></section>`;
-  const refl = p.reflections ? `<section class="wrap refl reveal">${sectionHead('What I took from it', '')}<div class="three">${p.reflections.map((r, k) => `<div><span class="num">${pad(k + 1)}</span><h3 class="serif">${esc(r[0])}</h3><p>${esc(r[1])}</p></div>`).join('')}</div></section>` : '';
-  const team = p.team ? `<section class="wrap team reveal">${sectionHead('The team', `(${pad(p.team.length)})`)}<ul>${p.team.map(([n, r]) => `<li><span class="serif">${esc(n)}</span><span class="eyebrow">${esc(r)}</span></li>`).join('')}</ul></section>` : '';
-  const band = `<section class="wrap reveal"><div class="band"><div><p class="eyebrow">Full project</p><p class="serif">${esc(p.urlLabel)}</p></div><a class="btn btn-tang" href="${p.url}" target="_blank" rel="noopener">Open on Behance ${I.ext}</a></div></section>`;
-  return head({ title: `${p.name} — ${site.name}`, desc: p.intro, root, page: 'case' }) + nav(root, 'work') + `
+  const root = '../', s = stories[p.slug], next = projects[(i + 1) % projects.length];
+  const accentAt = s.title.indexOf(s.accent);
+  const title = `${esc(s.title.slice(0, accentAt))}<em>${esc(s.accent)}</em>${esc(s.title.slice(accentAt + s.accent.length))}`;
+  const ar = (k) => (DIMS[`${p.slug}/${k}`] || [4, 5]).join('/');
+  // one picture: its caption travels with it, so the preview can show it too
+  const pic = (k, o = {}) => { const [t, l] = s.caps?.[k] || [p.name, '']; return stamp(root, `${p.slug}/${k}`, `${p.name}: ${t}`, o.ar || ar(k), o.cls || '', '', o.first).replace('<div class="slot"', `<div class="slot" data-t="${esc(t)}" data-l="${esc(l)}"`); };
+  const head2 = (tag, title) => `<div class="cs-head"><p class="cs-tag">${esc(tag)}</p>${title ? `<h2 class="display">${esc(title)}</h2>` : ''}</div>`;
+  const slip = ([kind, rows, total, st]) => `<div class="slip-wrap"><div class="slip"><p class="slip-top"><b>${esc(kind)}</b><span>No. ${p.n}</span></p><dl>${rows.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}<div class="slip-sum"><dt>${esc(total[0])}</dt><dd>${esc(total[1])}</dd></div></dl><span class="slip-stamp">${esc(st)}</span><i class="slip-bar" aria-hidden="true"></i></div></div>`;
+  const peel = `<section class="wrap peel"><div class="peel-text">${head2('The peel', s.peel[0])}${s.peel[1].map((t) => `<p>${esc(t)}</p>`).join('')}</div>${slip(s.slip)}</section>`;
+  const cmp = s.compare ? (([a, b, la, lb, t, l, small]) => `<section class="wrap cmp-sec${small ? ' cmp-small' : ''}"><div>${head2('Before / after', t)}<p>${esc(l)}</p></div><div class="cmp" style="--ar:${ar(a)}"><img src="${root}images/${p.slug}/${b}-800.webp" alt="${esc(lb)}" loading="lazy" draggable="false"><img class="cmp-a" src="${root}images/${p.slug}/${a}-800.webp" alt="${esc(la)}" loading="lazy" draggable="false"><span class="cmp-l">${esc(la)}</span><span class="cmp-r">${esc(lb)}</span><i class="cmp-bar"></i><input type="range" min="0" max="100" value="50" aria-label="Slide between ${esc(la)} and ${esc(lb)}"></div></section>`)(s.compare) : '';
+  const pins = s.pins ? `<section class="wrap pins">${head2('Under the peel', s.pins[1])}<div class="pins-grid"><div class="pin-pic">${pic(s.pins[0])}${s.pins[2].map(([x, y, t], k) => `<button type="button" class="pin" style="left:${x}%;top:${y}%" data-pin="${k}" aria-label="${k + 1}: ${esc(t)}">${k + 1}</button>`).join('')}</div><ol class="pin-notes">${s.pins[2].map(([, , t, l], k) => `<li data-pin="${k}"><span class="pin-n">${k + 1}</span><div><h3>${esc(t)}</h3><p>${esc(l)}</p></div></li>`).join('')}</ol></div></section>` : '';
+  const juice = `<section class="wrap juice">${head2('The juice')}${s.juice.map(([k, label, t, l, why], n) => `<article class="decision${n % 2 ? ' flip' : ''}${k ? '' : ' no-pic'}">${k ? `<div class="dmedia">${pic(k)}</div>` : ''}<div class="dtext"><p class="dlabel"><span>${pad(n + 1)}</span>${esc(label)}</p><h3 class="display">${esc(t)}</h3><p>${esc(l)}</p><p class="why"><b>Why?</b> ${esc(why)}</p></div></article>`).join('')}</section>`;
+  const dark = (h) => { const [r, g, b] = [1, 3, 5].map((x) => parseInt(h.slice(x, x + 2), 16)); return r * .3 + g * .59 + b * .11 < 140; };
+  const colours = `<section class="wrap colours">${head2('Colour, squeezed')}<div class="sw" style="--n:${s.colours.length}">${s.colours.map(([hex, name, job, pct]) => `<div class="swatch" style="--c:${hex};color:${dark(hex) ? '#fff' : '#0C0A09'}"><span>${pct ? `<b>${pct}%</b>` : ''}<i>${hex}</i></span><div><h3>${esc(name)}</h3><p>${esc(job)}</p></div></div>`).join('')}</div>${s.colours.some((c) => c[3]) ? '<p class="sw-note">% = how much of the designs that colour really covers. I counted the pixels.</p>' : ''}</section>`;
+  const gallery = s.order ? `<section class="wrap gallery">${sectionHead(p.galleryTitle, '')}<div class="gal" style="--gd:${s.cols[0]};--gm:${s.cols[1]}">${s.order.map((k) => `<figure>${pic(k, { ar: s.galAr || p.galAr || p.ar || '3/4', cls: 'mini' })}<figcaption>${esc(s.caps[k][0])}</figcaption></figure>`).join('')}</div></section>` : '';
+  const pips = `<section class="wrap pips">${head2('The pips', 'Small things you probably missed')}<ul>${s.pips.map((t) => `<li><svg viewBox="0 0 24 32" aria-hidden="true"><path d="M12 1C18 9 22 15 22 21a10 10 0 0 1-20 0C2 15 6 9 12 1Z"/></svg><p>${esc(t)}</p></li>`).join('')}</ul></section>`;
+  const stuck = `<section class="wrap refl">${head2('What stuck')}<div class="three">${s.stuck.map((r, k) => `<div><span class="num">${pad(k + 1)}</span><h3>${esc(r[0])}</h3><p>${esc(r[1])}</p></div>`).join('')}</div></section>`;
+  const team = p.team ? `<section class="wrap team">${sectionHead('The team', `(${pad(p.team.length)})`)}<ul>${p.team.map(([n, r]) => `<li><span class="serif">${esc(n)}</span><span class="eyebrow">${esc(r)}</span></li>`).join('')}</ul></section>` : '';
+  const band = `<section class="wrap"><div class="band"><div><p class="eyebrow">Full project</p><p class="serif">${esc(p.urlLabel)}</p></div><a class="btn btn-tang" href="${p.url}" target="_blank" rel="noopener">Open on Behance ${I.ext}</a></div></section>`;
+  const hero = s.hero || 'cover';
+  return head({ title: `${p.name} — ${site.name}`, desc: s.intro, root, page: 'case' }) + nav(root, 'work') + `
 <main id="main" class="case">
 <section class="page-head glow case-hero"><div class="wrap hero-grid">
 <div><a class="back" href="../work.html">← Back to work</a><p class="eyebrow acc">Case study ${p.n} / ${pad(projects.length)}</p>
-<h1 class="display case-title">${title}</h1><p class="lede">${esc(p.intro)}</p>
-<div class="row"><a class="btn btn-tang" href="${p.url}" target="_blank" rel="noopener">View on Behance ${I.ext}</a></div></div>
-${stamp(root, `${p.slug}/cover`, `${p.name} / Cover`, p.shape === 'phone' ? '9/19' : '4/5', p.shape === 'phone' ? 'narrow' : '', `${p.name} cover`, true)}
+<h1 class="display case-title">${title}</h1><p class="lede">${esc(s.intro)}</p>
+<div class="row"><a class="btn btn-tang" href="${p.url}" target="_blank" rel="noopener">${p.urlLabel.startsWith('See more') ? 'More on Behance' : 'View on Behance'} ${I.ext}</a></div></div>
+${pic(hero, { first: true })}
 </div></section>
-<section class="wrap overview reveal">${sectionHead('Overview', '')}<div class="cards">${p.meta.map(([k, v]) => `<div class="mcard"><span class="eyebrow">${esc(k)}</span><b>${esc(v)}</b></div>`).join('')}</div></section>
-${brief}${note}${quote}${decisions}${principles}${gallery}${refl}${team}${band}
-<section class="wrap reveal"><a class="next" href="${next.slug}.html"><span class="eyebrow">Next project / ${next.n}</span><span class="row2"><span class="display">${esc(next.name)}</span>${ARROW}</span></a></section>
+<section class="wrap overview"><div class="cards">${p.meta.map(([k, v]) => `<div class="mcard"><span class="eyebrow">${esc(k)}</span><b>${esc(v)}</b></div>`).join('')}</div></section>
+${peel}${cmp}${pins}${juice}${colours}${gallery}${pips}${stuck}${team}${band}
+<section class="wrap"><a class="next" href="${next.slug}.html"><span class="eyebrow">Next project / ${next.n}</span><span class="row2"><span class="display">${esc(next.name)}</span>${ARROW}</span></a></section>
 </main>` + foot(root);
 }
 

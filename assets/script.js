@@ -72,20 +72,20 @@
     // the gallery comes first, repeats count once
     slots.sort(function (a, b) { return (b.closest('.gal') ? 1 : 0) - (a.closest('.gal') ? 1 : 0); }).forEach(function (s) {
       var im = s.querySelector('img'), k = base(im), i = list.findIndex(function (x) { return x.k === k; });
-      if (i < 0) { i = list.length; var set = im.getAttribute('srcset') || '', big = (set.split(',').pop() || '').trim().split(' ')[0]; list.push({ k: k, im: im, mid: im.getAttribute('src'), big: big || im.getAttribute('src') }); }
+      if (i < 0) { i = list.length; var set = im.getAttribute('srcset') || '', big = (set.split(',').pop() || '').trim().split(' ')[0]; list.push({ k: k, im: im, t: s.dataset.t || '', l: s.dataset.l || '', mid: im.getAttribute('src'), big: big || im.getAttribute('src') }); }
       s.classList.add('zoomable'); s.tabIndex = 0; s.setAttribute('role', 'button'); s.setAttribute('aria-label', 'Preview: ' + im.alt);
       s.addEventListener('click', function () { show(i, im); box.showModal(); d.documentElement.style.overflow = 'hidden'; });
       s.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); s.click(); } });
     });
     box.className = 'lb'; box.setAttribute('aria-label', 'Picture preview');
-    box.innerHTML = '<img alt="" draggable="false"><button type="button" class="lb-x" aria-label="Close preview">' + ic('M6 6l12 12M18 6 6 18') + '</button><button type="button" class="lb-p" aria-label="Previous picture">' + ic('M15 5l-7 7 7 7') + '</button><button type="button" class="lb-n" aria-label="Next picture">' + ic('M9 5l7 7-7 7') + '</button>';
-    d.body.appendChild(box); var pic = box.querySelector('img');
+    box.innerHTML = '<img alt="" draggable="false"><p class="lb-c" aria-live="polite"></p><button type="button" class="lb-x" aria-label="Close preview">' + ic('M6 6l12 12M18 6 6 18') + '</button><button type="button" class="lb-p" aria-label="Previous picture">' + ic('M15 5l-7 7 7 7') + '</button><button type="button" class="lb-n" aria-label="Next picture">' + ic('M9 5l7 7-7 7') + '</button>';
+    d.body.appendChild(box); var pic = box.querySelector('img'), cap = box.querySelector('.lb-c');
     if (list.length < 2) box.querySelectorAll('.lb-p, .lb-n').forEach(function (b) { b.hidden = true; });
     function size() { var r = +pic.dataset.r || .8, small = innerWidth <= 760, w = Math.min(innerWidth * (small ? .92 : .8), (innerHeight - (small ? 170 : 64)) * r, 1100); pic.style.width = w + 'px'; pic.style.height = w / r + 'px'; return w; }
     function show(i, from) {
       now = (i + list.length) % list.length; var it = list[now], im = from || it.im, me = now, tag = function (x) { if (x.naturalWidth) { pic.dataset.r = x.naturalWidth / x.naturalHeight; size(); } };
       // the small picture is already here, so it shows at once and the sharp one replaces it
-      pic.alt = it.im.alt; tag(im); if (!im.naturalWidth) size(); pic.style.background = it.im.style.background; pic.src = im.currentSrc || it.mid;
+      pic.alt = it.im.alt; cap.innerHTML = '<b></b><span></span>'; cap.firstChild.textContent = it.t; cap.lastChild.textContent = it.l; tag(im); if (!im.naturalWidth) size(); pic.style.background = it.im.style.background; pic.src = im.currentSrc || it.mid;
       var url = size() * (devicePixelRatio || 1) > 860 ? it.big : it.mid, hi = new Image(); hi.onload = function () { if (me === now) { tag(hi); pic.src = hi.src; } }; hi.src = url;
       if (list.length > 1) new Image().src = list[(now + 1) % list.length].mid;
     }
@@ -101,6 +101,15 @@
     window.addEventListener('resize', function () { if (box.open) size(); });
   })();
 
+  // case studies: drag between two versions of a design, and pins that light up their note
+  d.querySelectorAll('.cmp').forEach(function (c) { var r = c.querySelector('input'), set = function () { c.style.setProperty('--x', r.value + '%'); c.classList.toggle('at-l', r.value < 38); c.classList.toggle('at-r', r.value > 62); }; r.addEventListener('input', set); set();
+    var to = function (e) { var b = c.getBoundingClientRect(); r.value = Math.max(0, Math.min(100, (e.clientX - b.left) / b.width * 100)); set(); };
+    c.addEventListener('pointerdown', function (e) { c.setPointerCapture(e.pointerId); to(e); }); c.addEventListener('pointermove', function (e) { if (c.hasPointerCapture(e.pointerId)) to(e); }); });
+  d.querySelectorAll('.pins').forEach(function (box) {
+    var all = box.querySelectorAll('[data-pin]'), light = function (n) { all.forEach(function (x) { x.classList.toggle('on', x.dataset.pin === n); }); };
+    all.forEach(function (x) { ['pointerenter', 'focus', 'click'].forEach(function (ev) { x.addEventListener(ev, function () { light(x.dataset.pin); }); }); });
+  });
+
   // the page rises in. What is on screen when a page opens floats up by itself (.rise in styles.css).
   // Everything further down follows the scroll: it rises and brightens as you pull it up, and sinks again when you go back
   (function () {
@@ -109,7 +118,7 @@
     var SPAN = .46, FAR = .17, RIPPLE = .1, EASE = 6.5; // share of the screen a block needs to settle, how far it travels, how much later the right side starts, how tightly it follows the finger
     var html = d.documentElement, covered = function () { return html.classList.contains('splash') || html.classList.contains('pt'); };
     var painted = !covered() && window.performance && performance.getEntriesByType && performance.getEntriesByType('paint').length > 0;
-    var list = [].slice.call(d.querySelectorAll('.hero-intro, .hero-poster, .sec-head, .page-head .big, .page-head .lede, .filters, .card, .proj-row, .more-link, .fact-tag, .hero-title, .go-play, .about-hero > *, .about-body > *, .deck-sec .eyebrow, .deck-sec .big, .deck, .index li, .contact > *, .case-hero .hero-grid > *, .mcard, .brief > *, .pull, .decision > *, .gal > *, .three > *, .team li, .principles li, .band, .next'));
+    var list = [].slice.call(d.querySelectorAll('.hero-intro, .hero-poster, .sec-head, .page-head .big, .page-head .lede, .filters, .card, .proj-row, .more-link, .fact-tag, .hero-title, .go-play, .about-hero > *, .about-body > *, .deck-sec .eyebrow, .deck-sec .big, .deck, .index li, .contact > *, .case-hero .hero-grid > *, .mcard, .cs-head, .peel-text > p, .slip-wrap, .cmp, .cmp-sec > div > p, .pin-pic, .pin-notes li, .decision > *, .swatch, .sw-note, .pips li, .gal > *, .three > *, .team li, .band, .next'));
     // one rise at a time: skip anything sitting inside a block that already rises
     list = list.filter(function (el) { return !list.some(function (o) { return o !== el && o.contains(el); }); });
     var y0 = window.pageYOffset, h0 = window.innerHeight, first = [], items = [];

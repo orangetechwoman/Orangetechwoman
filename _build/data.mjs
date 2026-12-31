@@ -186,7 +186,7 @@ export const projects = [
     blurb: 'A poster study of African culture: West African talking drums and the Eyo masquerade of Lagos Island.',
     title: 'AFRIKA', accent: '',
     intro: 'A self-initiated study of African culture in two parts: the drum that speaks, and the Eyo masquerade who walks the streets of Lagos Island dressed in white.',
-    meta: [['My role', 'Designer & art director'], ['Type', 'Self-initiated poster series'], ['Tools', 'Figma'], ['Deliverables', '7 posters in two parts']],
+    meta: [['My role', 'Designer & art director'], ['Type', 'Self-initiated poster series'], ['Tools', 'Figma'], ['Deliverables', '10 posters in two volumes']],
     brief: ['The brief', 'Explore African culture through dance, music and masquerade festivals. Show that a drum is a language, not just a sound, and respect a living tradition while still making posters people stop for.'],
     answer: ['My answer', 'Let the type perform. For the drum, the headline stretches until it vibrates above a single drum lit like a stage. For Eyo, the letters stand as tall as the figure and the white cloth fills the frame.'],
     quote: 'Where rhythm becomes a language.',
@@ -248,6 +248,15 @@ export const projects = [
     galleryTitle: 'The work', gallery: 9, shape: 'port',
     team: [['Adedoyin Akinsanya', 'Brand & product designer'], ['Emmabryan', 'Brand designer'], ['Boluwatife Adekogba', 'Brand designer'], ['Oaikheana Daniel', 'Poster & social media designer']],
     url: 'https://www.behance.net/gallery/253422925/PAKO-Brand-identity-Case-study',
+  },
+  {
+    slug: 'shoplamy', n: '09', name: 'Shoplamy', type: 'Ads',
+    filters: ['Posters', 'Social'], tags: ['Ads', 'Y2K'],
+    blurb: 'One jewellery sale, two rounds: first clean and white, then full Y2K.',
+    title: 'SHOPLAMY', accent: '', intro: '',
+    meta: [['My role', 'Graphic designer'], ['Type', 'Sale ads'], ['Campaign', 'The big sale, up to 40% off'], ['Deliverables', '4 ads, two directions']],
+    galleryTitle: 'All four', gallery: 4, shape: 'port', ar: '3/4',
+    url: null,
   },
 ];
 

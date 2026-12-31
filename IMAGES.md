@@ -13,3 +13,4 @@ Each project folder needs `cover` plus the numbered gallery images. Images `01` 
 - **Koma Wa Ooo**: `images/koma-wa-ooo/` → `cover`, `01` to `04`
 - **Fresh Cookie Lab**: `images/fresh-cookie-lab-ads/` → `cover`, `01` to `14`
 - **PAKO**: `images/pako/` → `cover`, `01` to `09`
+- **Shoplamy**: `images/shoplamy/` → `cover`, `01` to `04`
