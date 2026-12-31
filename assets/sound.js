@@ -16,6 +16,7 @@ const tone = (c, out, t, { type = 'sine', f = 200, f2 = f, g = .2, a = .004, d =
   o.connect(e); e.connect(out); o.start(t); o.stop(t + a + d + .02);
 };
 const side = (c, out, x) => { if (!c.createStereoPanner) return out; const p = c.createStereoPanner(); p.pan.value = x; p.connect(out); return p; };
+export { hiss, tone }; // also used by assets/extras.js
 const rnd = (a, b) => a + Math.random() * (b - a);
 
 // how loud each card plays, so none of them jumps out

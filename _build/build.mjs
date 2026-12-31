@@ -5,6 +5,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { site, projects, about } from './data.mjs';
 import stories from './stories.mjs';
+import extras from './extras.mjs';
 import { komaBook, pakoBook } from './brandbooks.mjs';
 
 const OUT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -141,7 +142,7 @@ const workDrum = () => `<div class="dk-wrap drum-wrap"><div class="dk-floor"></d
 // the sliced orange, used by the game and its button on Home (400 x 400, centre 200,200, radius 122)
 const pt = (deg, r) => { const a = deg * Math.PI / 180; return `${(200 + Math.sin(a) * r).toFixed(1)} ${(200 - Math.cos(a) * r).toFixed(1)}`; };
 const FLESH = Array.from({ length: 10 }, (_, i) => `<path d="M${pt(i * 36 + 18, 14)}L${pt(i * 36 + 5, 98)}Q${pt(i * 36 + 18, 110)} ${pt(i * 36 + 31, 98)}Z"/>`).join('');
-const FRUIT = `<circle cx="200" cy="200" r="122" fill="#FF6500"/><circle cx="200" cy="200" r="111" fill="#FFE3BD"/><g fill="#FF9A3D" stroke="#FF9A3D" stroke-width="6" stroke-linejoin="round">${FLESH}</g>`;
+const FRUIT = `<circle cx="200" cy="200" r="122" fill="#FF6500"/><circle cx="200" cy="200" r="111" fill="#FFE3BD"/><g fill="#FF6500" stroke="#FF6500" stroke-width="6" stroke-linejoin="round">${FLESH}</g>`;
 
 // ---------- Home ----------
 function home() {
@@ -253,7 +254,7 @@ function playPage() {
 <g class="g-fruit"><use href="#gFruit"/></g><path class="g-hole" d="" fill="#0C0A09"/>
 <path class="g-mark" d="" style="display:none"/>
 <g class="g-piece"><g clip-path="url(#gCut)"><use href="#gFruit"/></g></g>
-<g class="g-knife"><path d="M200 86L193 78V40Q193 34 200 34Q207 36 207 44V78Z" fill="#fff"/><path d="M200 86L193 78V40Q193 34 200 34Z" fill="#DDE1E4"/><rect x="192" y="3" width="16" height="34" rx="6" fill="#5B1226"/><circle cx="200" cy="13" r="2" fill="#FF9A3D"/><circle cx="200" cy="25" r="2" fill="#FF9A3D"/></g></svg>
+<g class="g-knife"><path d="M200 86L193 78V40Q193 34 200 34Q207 36 207 44V78Z" fill="#fff"/><path d="M200 86L193 78V40Q193 34 200 34Z" fill="#DDE1E4"/><rect x="192" y="3" width="16" height="34" rx="6" fill="#5B1226"/><circle cx="200" cy="13" r="2" fill="#FF6500"/><circle cx="200" cy="25" r="2" fill="#FF6500"/></g></svg>
 <p class="g-say" aria-hidden="true"></p>
 </div>
 <p class="g-hint">Tap when the knife crosses the marked slice. Hit the middle for double.</p>
@@ -304,7 +305,7 @@ function caseStudy(p, i) {
   const who = (n, url) => (url ? `<a class="who" href="${url}" target="_blank" rel="noopener">${esc(n)} ${I.ext}</a>` : esc(n));
   const head2 = (tag, title) => `<div class="cs-head"><p class="cs-tag">${esc(tag)}</p>${title ? `<h2 class="display">${esc(title)}</h2>` : ''}</div>`;
   const slip = ([kind, rows, total, st]) => `<div class="slip-wrap"><div class="slip"><p class="slip-top"><b>${esc(kind)}</b><span>No. ${p.n}</span></p><dl>${rows.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}<div class="slip-sum"><dt>${esc(total[0])}</dt><dd>${esc(total[1])}</dd></div></dl><span class="slip-stamp">${esc(st)}</span><i class="slip-bar" aria-hidden="true"></i></div></div>`;
-  const peel = `<section class="wrap peel"><div class="peel-text">${head2('The peel', s.peel[0])}${s.peel[1].map((t) => `<p>${esc(t)}</p>`).join('')}</div>${slip(s.slip)}</section>`;
+  const peel = `<section class="wrap peel"><div class="peel-text">${head2('The peel', s.peel[0])}${s.peel[1].map((t) => `<p>${esc(t)}</p>`).join('')}</div>${s.slip ? slip(s.slip) : (extras[p.slug]?.({ root, esc }) || "")}</section>`;
   const cmp = s.compare ? (([a, b, la, lb, t, l, small]) => `<section class="wrap cmp-sec${small ? ' cmp-small' : ''}"><div>${head2('Before / after', t)}<p>${esc(l)}</p></div><div class="cmp" style="--ar:${ar(a)}"><img src="${root}images/${p.slug}/${b}-800.webp" alt="${esc(lb)}" loading="lazy" draggable="false"><img class="cmp-a" src="${root}images/${p.slug}/${a}-800.webp" alt="${esc(la)}" loading="lazy" draggable="false"><span class="cmp-l">${esc(la)}</span><span class="cmp-r">${esc(lb)}</span><i class="cmp-bar"></i><input type="range" min="0" max="100" value="50" aria-label="Slide between ${esc(la)} and ${esc(lb)}"></div></section>`)(s.compare) : '';
   const pins = s.pins ? `<section class="wrap pins">${head2('Under the peel', s.pins[1])}<div class="pins-grid"><div class="pin-pic">${pic(s.pins[0])}${s.pins[2].map(([x, y, t], k) => `<button type="button" class="pin" style="left:${x}%;top:${y}%" data-pin="${k}" aria-label="${k + 1}: ${esc(t)}">${k + 1}</button>`).join('')}</div><ol class="pin-notes">${s.pins[2].map(([, , t, l], k) => `<li data-pin="${k}"><span class="pin-n">${k + 1}</span><div><h3>${esc(t)}</h3><p>${esc(l)}</p></div></li>`).join('')}</ol></div></section>` : '';
   const juice = `<section class="wrap juice">${head2('The juice')}${s.juice.map(([k, label, t, l, why], n) => `<article class="decision${n % 2 ? ' flip' : ''}${k ? '' : ' no-pic'}">${k ? `<div class="dmedia">${pic(k)}</div>` : ''}<div class="dtext"><p class="dlabel"><span>${pad(n + 1)}</span>${esc(label)}</p><h3 class="display">${esc(t)}</h3><p>${esc(l)}</p><p class="why"><b>Why?</b> ${esc(why)}</p></div></article>`).join('')}</section>`;
@@ -317,7 +318,7 @@ function caseStudy(p, i) {
   const band = `<section class="wrap"><div class="band"><div><p class="eyebrow">Full project</p><p class="serif">${esc(p.urlLabel)}</p></div><a class="btn btn-tang" href="${p.url}" target="_blank" rel="noopener">Open on Behance ${I.ext}</a></div></section>`;
   if (p.book) return brandBook(p, { s, next, root, cmp, who, team });
   const hero = s.hero || 'cover';
-  return head({ title: `${p.name} — ${site.name}`, desc: s.intro, root, page: 'case' }) + nav(root, 'work') + `
+  return head({ title: `${p.name} — ${site.name}`, desc: s.intro, root, page: 'case', css: s.slip ? '' : 'extras.css' }) + nav(root, 'work') + `
 <main id="main" class="case">
 <section class="page-head glow case-hero"><div class="wrap hero-grid">
 <div><a class="back" href="../work.html">← Back to work</a><p class="eyebrow acc">Case study ${p.n} / ${pad(projects.length)}</p>
@@ -328,7 +329,7 @@ ${pic(hero, { first: true })}
 <section class="wrap overview"><div class="cards">${p.meta.map(([k, v, url]) => `<div class="mcard"><span class="eyebrow">${esc(k)}</span><b>${who(v, url)}</b></div>`).join('')}</div></section>
 ${peel}${cmp}${pins}${juice}${colours}${gallery}${pips}${stuck}${team}${band}
 <section class="wrap"><a class="next" href="${next.slug}.html"><span class="eyebrow">Next project / ${next.n}</span><span class="row2"><span class="display">${esc(next.name)}</span>${ARROW}</span></a></section>
-</main>` + foot(root);
+</main>` + foot(root).replace('</body>', s.slip ? '</body>' : `<script type="module" src="${root}assets/extras.js"></script>\n</body>`);
 }
 
 // ---------- Brand identity case studies: a brand book instead of the usual page ----------

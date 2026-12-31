@@ -9,7 +9,6 @@ export default {
     peel: ['I started white. The client wanted Y2K.', [
       'Round one was clean: lots of white, soft green type, two big glassy bangles and a small yellow sticker saying “Your sign to stack up”. Neat. Also far too well behaved, because the client needed more Y2K vibes.',
       'So round two kept the sale and lost the manners. Same headline, same dates, even the same photos, but now there is acid yellow gingham, blue and pink letters with fat black shadows, a denim patch holding the date and a disco ball supervising from the corner.']],
-    slip: ['Sale tag', [['Ads', '4'], ['Rounds', '2'], ['Discount', '40% off'], ['Sale days', '10th to 13th Dec'], ['Disco balls', '1'], ['Denim patches', '1'], ['Chrome cursors', '2']], ['Good manners', '0'], 'Make it Y2K'],
     compare: ['02', '03', 'Round one', 'Round two', 'Drag it', 'Same photos, different attitude.'],
     juice: [
       ['01', 'Round one', 'Let the bangles talk', 'Two giant bangles, one green, one amber, stacked on plain white. The yellow sticker gives the only instruction: “Your sign to stack up”.', 'When the product already looks like candy, you don’t need to decorate the shop.'],
@@ -29,7 +28,6 @@ export default {
     peel: ['How many ways can you say “add to cart”?', [
       'Fresh Cookie Lab makes gummies, supplements and wipes for women. The kind of topics people whisper about. These ads don’t whisper. They are pink, close up and straight to the point.',
       'In this set there is a sale, a free shipping push, product intros, reviews and ingredient explainers. Every one had to stop a thumb on its own and still look like it came from the same house.']],
-    slip: ['Shopping basket', [['Ads', '15'], ['Products with their own ad', '4'], ['Biggest discount', '40%'], ['Free wipes to give away', '1,000'], ['Free shipping from', '₦38,500'], ['Stars used in reviews', '0']], ['Promo codes needed', '0'], 'Add to cart'],
     pins: ['06', 'The 40% one, taken apart.', [
       [10, 21.500, '“Up to”, stuck on', 'A tilted pink label sitting on the shoulder of the 4. The honest bit gets said first.'],
       [33, 38, 'One red squiggle', 'A tiny zigzag inside the zero. A number this pretty needed something to misbehave.'],
@@ -84,7 +82,6 @@ export default {
     peel: ['It started with cubes. It ended with a glowing sword.', [
       'I was comfortable with layouts and type, but drawing was a skill I had barely touched. So the rule was simple: a hundred days in a row, starting with cubes, spheres and a Pen Tool that clearly didn’t like me.',
       'Then the shapes turned into people. People in giant trousers. People in heart sunglasses. A woman sitting on a pill. By day 100 there was a soldier with a glowing sword, standing where the cubes used to be.']],
-    slip: ['Attendance register', [['Days', '100'], ['Finished pieces', '80+'], ['First thing drawn', 'Shapes'], ['Heart sunglasses', '1 pair'], ['Pawns lost', '1'], ['Biggest enemy', 'The Pen Tool']], ['Days I felt ready', '0'], 'Present'],
     pins: ['12', 'A chess poster, move by move.', [
       [66, 45, 'The pawn is the star', 'The cheapest piece on the board gets the biggest spot on the poster.'],
       [80, 22, 'The king, at the back', 'Small, far away, letting other people do the work. Accurate.'],
@@ -111,7 +108,6 @@ export default {
     peel: ['Can a poster make noise?', [
       'No client, no deadline. I made this one for myself: a small exploration of African culture through dance, music and masquerade festivals, almost all of it in posters.',
       'Volume one is sound: the Gangan, the Sekere, the Djembe and the rattles on a dancer’s ankles. Volume two is masquerade: Egúngún, Eyo and Zangbeto. Each one gets its own poster, its own colour and its own weather.']],
-    slip: ['Programme', [['Posters', '10'], ['Volumes', '2'], ['Instruments', '4'], ['Masquerades', '3'], ['Languages on poster one', '2'], ['Times one dancer falls down one page', '4']], ['Volume', 'Up'], 'Turn it up'],
     pins: ['cover', 'Reading the Gangan.', [
       [15, 32, 'Burnt white', 'The drum skin is pushed until it glows. That is where the hand lands, so that is where the light goes.'],
       [48, 51, 'Leopard and wood', 'Everything else keeps its detail: leopard print, rope, red trim. You can nearly feel it.'],
@@ -138,7 +134,6 @@ export default {
     peel: ['“Mama put? Yes, but we’re cooler.”', [
       'That line is on one of the posters and it is basically the brief. Koma takes everyday Lagos food, the buka, the street-side craving, and cleans it up without pretending it came from anywhere else.',
       'So the letters are wide and cheeky, the food is enormous, and the logo goes on the things you would really find in a buka: the plastic chairs, the cooking pots, the broom, the lace tablecloth.']],
-    slip: ['Price list', [['Ofada, sauce, egg & offals', '₦4,000'], ['Semo + cold Coca-Cola', '₦3,400'], ['Amala, ewedu, gbegiri & goat meat', '₦2,400'], ['Ewa agoyin + agege bread', '₦2,200']], ['Everything', '₦12,000'], 'No credit today'],
     pins: ['cover', 'What is on the ofada poster?', [
       [59, 7, '₦4000, top corner', 'The price is bigger than the logo. Hungry people check that first, so I saved them the search.'],
       [43, 25, '“Local but modern”', 'Three words, and the whole brand is explained.'],
@@ -165,7 +160,6 @@ export default {
     peel: ['This box has something to say.', [
       '“This box was made for the woman who gives everything to everyone and forgets to save something for herself.” That is printed under the lid. It is the first thing you read when it opens, and everything else in the kit is built around it.',
       'I worked on this with MILLZ. Inside there are four bottles in four rooms. Then there is One Cookie Wipes, the little sister, who got her own mint and pink outfit.']],
-    slip: ['Packing list', [['Bottles', '4'], ['Rooms in the tray', '4'], ['Gummies per bottle', '15'], ['Wipes per pack', '10'], ['Promises on the lid', 'Energy, balance, desire, rest'], ['Pep talks under the lid', '1']], ['Clinical white boxes', '0'], 'Handle with love'],
     pins: ['01', 'The box, before it is a box.', [
       [70, 14, 'The lid', '“Your First Essential Kit”, with all four bottles standing on little steps like a podium finish.'],
       [26, 25, 'Four promises', 'Energy, balance, desire, rest. One word each, with a line to its bottle.'],
@@ -191,7 +185,6 @@ export default {
     peel: ['“i better pass my nebo”', [
       'If you grew up in Nigeria you know the machine, you know the name and you know the sound. The light goes, somebody shouts, a cord gets pulled, and the whole street finds out who has fuel.',
       'This series treats that little machine like a late uncle everybody loved: noisy, a bit smoky, always there when the light went. Four posters, a set of speech bubbles in pidgin and a fact sheet that reads like an obituary.']],
-    slip: ['In loving memory', [['Name', 'The small generator'], ['Also known as', 'I better pass my neighbour'], ['Last words', 'GRR GRRR'], ['Posters', '4'], ['Survived by', 'The neighbour']], ['Cause of death', 'See fact sheet'], 'Rest in grrr'],
     pins: ['cover', 'Listen to this one.', [
       [18, 38, 'The smoke', 'It leaves the back in soft purple puffs. Prettier than it ever was in real life.'],
       [76, 38, 'GRR GRRR', 'The label is where the brand name would be. Everybody already knows the brand.'],
@@ -215,7 +208,6 @@ export default {
     peel: ['“It’s not vintage. It’s old. Let’s fix it.”', [
       'Pako takes tired furniture and gives it another life, or tells you honestly that it won’t make it. One of the posters offers three outcomes: fixable, refinishable, or let it rest in peace.',
       'That honesty runs through everything the four of us made, from the name to the app: send a photo, hear the truth, follow your chair home. Nothing here pretends to be more polished than it is, except the furniture.']],
-    slip: ['Repair tag', [['Customer', 'Mr Bolu'], ['Item', 'One wardrobe'], ['Complaint', 'Scratches, worn shelves, mismatched handles'], ['Turnaround', '7 days'], ['Cost against buying new', '30%'], ['Kept out of the landfill', '1']], ['Same wardrobe', 'New everything'], 'Duty: revamp'],
     compare: ['13', '14', 'Sanding', 'Done', 'Mr Bolu’s wardrobe', 'He wasn’t ready to replace it. Drag to see why.', 'small'],
     pins: ['cover', 'This wardrobe has seen things.', [
       [50, 32, 'The witness', 'One old wardrobe, alone on orange, photographed like a suspect.'],

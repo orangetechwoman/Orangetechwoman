@@ -149,7 +149,16 @@ export const projects = [
     url: null,
   },
   {
-    slug: 'fresh-cookie-lab-packaging', box: true /* Work page shows the kit box opening (assets/box.js) */, n: '03', name: 'Fresh Cookie Lab Packaging', type: 'Packaging',
+    slug: 'shoplamy', n: '03', name: 'Shoplamy', type: 'Ads',
+    filters: ['Posters', 'Social'], tags: ['Ads', 'Y2K'],
+    blurb: 'One jewellery sale, two rounds: first clean and white, then full Y2K.',
+    title: 'SHOPLAMY', accent: '', intro: '',
+    meta: [['My role', 'Graphic designer'], ['Type', 'Sale ads'], ['Campaign', 'The big sale, up to 40% off'], ['Deliverables', '4 ads, two directions']],
+    galleryTitle: 'All four', gallery: 4, shape: 'port', ar: '3/4',
+    url: null,
+  },
+  {
+    slug: 'fresh-cookie-lab-packaging', box: true /* Work page shows the kit box opening (assets/box.js) */, n: '04', name: 'Fresh Cookie Lab Packaging', type: 'Packaging',
     filters: ['Packaging', 'Branding'], tags: ['Packaging', 'Branding'],
     blurb: 'A modern feminine care brand with a clean, soft and confident identity.',
     title: 'FRESH COOKIE LAB, PACKAGED.', accent: 'PACKAGED.',
@@ -162,7 +171,7 @@ export const projects = [
     url: 'https://www.behance.net/gallery/252609241/FRESH-COOKIE-LAB-PRODUCTS-PACKAGING',
   },
   {
-    slug: 'naija-nostalgia', disc: true /* Work page shows a spinning DVD */, n: '04', name: 'Naija Nostalgia', type: 'Poster series',
+    slug: 'naija-nostalgia', disc: true /* Work page shows a spinning DVD */, n: '05', name: 'Naija Nostalgia', type: 'Poster series',
     filters: ['Posters', 'Illustration'], tags: ['Illustration', 'Poster series'],
     blurb: 'A tongue-in-cheek poster series about the small-generator era, when “I better pass my nebo” was a status symbol.',
     title: 'NAIJA NOSTALGIA, PLUGGED IN.', accent: 'PLUGGED IN.',
@@ -181,7 +190,7 @@ export const projects = [
     url: null,
   },
   {
-    slug: 'afrika', drum: true /* Work page shows the 3D talking drum */, n: '05', name: 'AFRIKA', type: 'Poster series',
+    slug: 'afrika', drum: true /* Work page shows the 3D talking drum */, n: '06', name: 'AFRIKA', type: 'Poster series',
     filters: ['Posters', 'Illustration'], tags: ['Editorial', 'Poster series'],
     blurb: 'A poster study of African culture: West African talking drums and the Eyo masquerade of Lagos Island.',
     title: 'AFRIKA', accent: '',
@@ -201,7 +210,7 @@ export const projects = [
     url: 'https://www.behance.net/gallery/258483805/Afrika',
   },
   {
-    slug: 'koma-wa-ooo', book: 'koma', bus: true /* Work page shows the danfo driving past */, n: '06', name: 'Koma Wa Ooo', type: 'Brand identity',
+    slug: 'koma-wa-ooo', book: 'koma', bus: true /* Work page shows the danfo driving past */, n: '07', name: 'Koma Wa Ooo', type: 'Brand identity',
     filters: ['Posters', 'Branding'], tags: ['Food & beverage', 'Brand'],
     blurb: 'Hot ofada rice, local but modern. Price-tag posters, stamp borders and a sheet of collectible stickers.',
     title: 'KOMA WA OOO', accent: 'OOO',
@@ -220,7 +229,7 @@ export const projects = [
     url: 'https://www.behance.net/gallery/249435861/Koma-Branding',
   },
   {
-    slug: 'fresh-cookie-lab-ads', feed: ['fcl', 15] /* Work page: scrolling 3-column grid of assets/fcl/01-15.jpg */, n: '07', name: 'Fresh Cookie Lab', type: 'Ads & social media',
+    slug: 'fresh-cookie-lab-ads', feed: ['fcl', 15] /* Work page: scrolling 3-column grid of assets/fcl/01-15.jpg */, n: '08', name: 'Fresh Cookie Lab', type: 'Ads & social media',
     filters: ['Posters', 'Social'], tags: ['Social', 'Posters'],
     blurb: 'Recent ad and social media designs made for Fresh Cookie Lab.',
     title: 'ADS THAT FEEL FRESH.', accent: 'FRESH.',
@@ -231,7 +240,7 @@ export const projects = [
     url: 'https://www.behance.net/gallery/251012787/Fresh-Cookie-lab-Ads-and-social-media-designs',
   },
   {
-    slug: 'pako', book: 'pako', saw: true /* Work page shows the saw trimming the PAKO board (assets/wood.js) */, n: '08', name: 'PAKO', type: 'Brand identity & app',
+    slug: 'pako', book: 'pako', saw: true /* Work page shows the saw trimming the PAKO board (assets/wood.js) */, n: '09', name: 'PAKO', type: 'Brand identity & app',
     filters: ['Branding', 'UI & Web'], tags: ['Branding', 'UI & Web'],
     blurb: 'A Nigerian furniture restoration brand named after the thing it fixes, not the thing it builds.',
     title: 'PAKO, FURNITURE RENEWED.', accent: 'RENEWED.',
@@ -248,15 +257,6 @@ export const projects = [
     galleryTitle: 'The work', gallery: 9, shape: 'port',
     team: [['Adedoyin Akinsanya', 'Brand & product designer'], ['Emmabryan', 'Brand designer'], ['Boluwatife Adekogba', 'Brand designer'], ['Oaikheana Daniel', 'Poster & social media designer']],
     url: 'https://www.behance.net/gallery/253422925/PAKO-Brand-identity-Case-study',
-  },
-  {
-    slug: 'shoplamy', n: '09', name: 'Shoplamy', type: 'Ads',
-    filters: ['Posters', 'Social'], tags: ['Ads', 'Y2K'],
-    blurb: 'One jewellery sale, two rounds: first clean and white, then full Y2K.',
-    title: 'SHOPLAMY', accent: '', intro: '',
-    meta: [['My role', 'Graphic designer'], ['Type', 'Sale ads'], ['Campaign', 'The big sale, up to 40% off'], ['Deliverables', '4 ads, two directions']],
-    galleryTitle: 'All four', gallery: 4, shape: 'port', ar: '3/4',
-    url: null,
   },
 ];
 
