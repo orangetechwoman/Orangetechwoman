@@ -392,7 +392,7 @@ main { position: relative; z-index: 1; background: var(--bg); }
 @keyframes feedup { to { transform: translateY(-50%); } }
 /* Stemma Events: business cards on velvet (assets/cards.js). The cloth fades into the page */
 .stc { position: relative; display: block; width: 100%; aspect-ratio: 100 / 84; margin-bottom: 4px; }
-.stc-host { position: absolute; inset: -9% -9% -7%; pointer-events: none; -webkit-mask: radial-gradient(closest-side, #000 66%, transparent 99%); mask: radial-gradient(closest-side, #000 66%, transparent 99%); } .stc canvas { display: block; width: 100% !important; height: 100% !important; }
+.stc-host { position: absolute; inset: -9% -9% -7%; pointer-events: none; -webkit-mask: radial-gradient(closest-side, #000 66%, transparent 99%); mask: radial-gradient(closest-side, #000 66%, transparent 99%); } .stc canvas, .stc img { position: absolute; inset: 0; display: block; width: 100% !important; height: 100% !important; object-fit: cover; } .stc.on img { display: none; }
 /* Fresh Cookie Lab: 3D box that opens (assets/box.js) */
 .box3d { position: relative; display: block; width: 100%; aspect-ratio: 100 / 90; margin-bottom: 4px; container-type: inline-size; }
 .box-host { position: absolute; inset: -5% -7%; pointer-events: none; }
@@ -685,3 +685,7 @@ main { position: relative; z-index: 1; background: var(--bg); }
   .band, .next { padding: 28px 22px; border-radius: 24px; }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } .js .reveal { opacity: 1; transform: none; } }
+
+/* Work page: title and filters sit close together under the header */
+[data-page='work'] .page-head { padding-block: 28px clamp(28px, 5vw, 72px); } [data-page='work'] .page-head h1 { margin-bottom: 0; } [data-page='work'] .page-head .sec-head { margin-bottom: 0; padding-bottom: 0; } [data-page='work'] .filters { margin-top: 24px; }
+@media (max-width: 700px) { [data-page='work'] .page-head { padding-block: 14px 22px; } [data-page='work'] .filters { margin-top: 18px; } }
