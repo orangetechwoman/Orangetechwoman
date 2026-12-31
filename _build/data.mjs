@@ -316,7 +316,7 @@ export const about = {
     'Lately I work across branding, packaging and product design too, often in teams, on everything from furniture restoration to cookie packaging.',
   ],
   education: ['B.Sc. Anatomy', 'Olabisi Onabanjo University, Ago-Iwoye, Nigeria', 'Graduated January 2024'], // from her CV
-  toolbox: ['Figma', 'Photoshop', 'Illustrator', 'Affinity', 'After Effects', 'Canva', 'CorelDRAW'],
+  toolbox: ['Figma', 'Photoshop', 'Illustrator', 'Affinity', 'Canva', 'CapCut'],
   collabs: [
     ['Platter Bistro', 'Graphic designer, promotional posters', 'platter-bistro'],
     ['Fresh Cookie Lab', 'Packaging, ads and social, with MILLZ', 'fresh-cookie-lab-packaging'],
