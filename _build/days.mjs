@@ -1,8 +1,6 @@
 // 100 Days of Illustration: laid out like Adedoyin's own Behance case study (draft of December 2026), in her words, colours and type. Styles: DAYS section in assets/brand.css
-import { readdirSync, readFileSync } from 'node:fs';
-const wall = readdirSync(new URL('../assets/days/w/', import.meta.url)).filter((f) => f.endsWith('.webp')).map((f) => f.slice(0, -5));
-// what each small picture on the wall shows, and its height for a width of 420
-const WALL = { '056': ['Reading on a black couch', 596], '060': ['An orange face with a halo', 407], '062': ['A crescent moon and stars', 491], '067': ['Sun over blue hills', 516], '068': ['An arched window onto the sea', 570], '070': ['A red drum', 480], '071': ['A woman in a cream dress', 630], '076': ['A black sneaker', 405], '080': ['A worried red pot', 420], '084': ['Looking up between two buildings', 675], '085': ['Clouds and a small rainbow', 513], '086': ['A traffic light', 498], '088': ['A dark red umbrella', 498], '091': ['A hanging lamp', 604], '094': ['A purple laptop', 413], '099': ['A cup of tea from above', 439], '104': ['A black iron pot', 439], '107': ['Bluebox the robot', 584], '113': ['A woman in pink, resting', 426], '114': ['A man sitting with his head in his hands', 537], '117': ['A hand holding a phone', 412], '120': ['A treasure chest', 508], '124': ['A woman curled up, head on her knees', 401], '129': ['Thigh-high boots on red', 519], '131': ['A giraffe in the clouds', 560], '138': ['The game of chess', 626], '151': ['A woman in a pink coat holding up a magazine', 630], '156': ['A woman in black on orange', 479], '161': ['A couple with red balloons', 477], '173': ['A round building on green', 560] };
+// the wall: six columns, each starting a little lower or higher (share of a column's width), like her own layout. Pictures: images/100-days-of-illustration/w01-w32
+const WALL = [[0, 1, 6], [26, 7, 12], [8.6, 13, 17], [34.8, 18, 22], [14.3, 23, 27], [43.5, 28, 32]];
 const H = '(max-width: 800px) 46vw, 24vw', T = '(max-width: 800px) 46vw, 30vw', B = '(max-width: 800px) 90vw, 44vw';
 const lab = (t) => `<p class="d-lab r">${t}</p>`;
 const tag = (t, c = '') => `<span class="d-tag ${c}">${t}</span>`;
@@ -48,7 +46,7 @@ export function daysBook({ p, pic, esc, ends, root, cmp }) {
 <section class="d-vs pn"><h2 class="d-xl r">Day 1 vs Day 100</h2><div class="d-duel r"><div>${pic('24', B)}<p>Day 1</p></div><div class="mid">${tag('glow up!', 'cw')}<svg viewBox="0 0 116 42" aria-hidden="true"><path d="M3 21h108M92 3l20 18-20 18" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="sun">${pic('60', B)}<p>Day 100</p></div></div></section>
 
 <section class="d-wall pn"><div class="d-joy"><h2 class="d-l r"><span>${u('Turned up')}</span> <em>every single day.</em></h2>${tag('and counting…')}</div>
-<div class="d-grid">${wall.map((k) => `<img src="${root}assets/days/w/${k}.webp" width="420" height="${WALL[k][1]}" alt="${WALL[k][0]}" loading="lazy" decoding="async">`).join('')}</div></section>
+<div class="d-grid">${WALL.map(([top, a, b]) => `<div style="--top:${top}%">${Array.from({ length: b - a + 1 }, (_, i) => pic(`w${String(a + i).padStart(2, '0')}`, '(max-width: 800px) 16vw, 15vw')).join('')}</div>`).join('')}</div></section>
 
 <section class="d-jewels pn"><div class="d-cols c3 r">${['01', '55', '03', '56', '02', '57'].map((k) => pic(k, H)).join('')}</div><div><h2 class="d-xl r">Some ${u('jewels')}</h2><p class="r">A few pieces I am proudest of.</p>${tag('extremely proud!', 'cw')}</div></section>
 
