@@ -309,25 +309,52 @@ function wrappedPage() {
 }
 
 // ---------- Contact ----------
+// The brief: picking and typing writes a letter to Orange beside the form (assets/brief.js).
+// FORM_LIVE: true once form detection is on in Netlify (then messages land in Netlify and in her email). While false, Send opens the visitor's own email app with the letter written.
+const FORM_LIVE = false;
+const MAKING = [ // label, how it reads in the letter, picture (assets/pool)
+  ['Ads & social', 'ads', 'shoplamy-03'], ['Illustration', 'an illustration', '100-days-of-illustration-05'], ['Packaging', 'packaging', 'fresh-cookie-lab-packaging-19'],
+  ['Branding', 'branding', 'stemma-events-cover'], ['Posters', 'posters', 'koma-wa-ooo-04'], ['Something odd', 'something odd', null],
+];
+const BUDGET = [ // naira, dollars, slices of the orange, what the orange says
+  ['Under ₦150k', 'Under $200', 2, 'A small sweet sip.'], ['₦150k – ₦500k', '$200 – $500', 4, 'A full glass.'], ['₦500k – ₦1m', '$500 – $1,000', 6, 'A jug for the table.'],
+  ['₦1m – ₦3m', '$1,000 – $3,000', 8, 'A whole basket.'], ['₦3m and up', '$3,000 and up', 10, 'The entire farm!'], ['Not sure yet', 'Not sure yet', 0, 'No stress, we’ll work it out.'],
+];
+const WHEN = [['Yesterday, abeg', 'yesterday, abeg'], ['This month', 'this month'], ['In 2 to 3 months', 'in 2 to 3 months'], ['No rush', 'whenever, no rush']];
 function contactPage() {
   const root = '';
-  return head({ title: `Contact — ${NAME}`, desc: 'Get in touch with orangetechwoman for freelance or full-time design work.', root, page: 'contact' }) + nav(root, 'contact') + `
+  const handle = (u) => (/behance/.test(u) ? 'adedoyinzainab1' : 'orangetechwoman');
+  return head({ title: `Contact — ${NAME}`, desc: 'Tell orangetechwoman about your project, your budget and your deadline.', root, page: 'contact' }) + nav(root, 'contact') + `
 <main id="main">
+<form id="form" class="brief" name="brief" method="POST" action="/contact" data-netlify="true" netlify-honeypot="website" novalidate${FORM_LIVE ? ' data-live' : ''}>
+<input type="hidden" name="form-name" value="brief"><input type="hidden" name="making"><p hidden><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></p>
 <section class="page-head glow"><div class="wrap">
-<h1 class="serif big">Let’s make something loud.</h1><p class="lede">${esc(about.availability)} Tell me about your idea and I’ll reply by email.</p>
+<h1 class="serif big">What are we making?</h1><p class="lede">Pick one, or pick them all. ${esc(about.availability)}</p>
 </div></section>
-<section class="wrap contact reveal">
-<form id="form" class="form" novalidate>
-<label>Your name<input id="f-name" name="name" autocomplete="name" required></label>
-<label>Your email<input id="f-email" name="email" type="email" autocomplete="email" required></label>
-<label>What are we making?<textarea id="f-msg" name="msg" rows="6" required></textarea></label>
-<button class="btn btn-tang" type="submit">Send email ${I.plane}</button>
-<p class="note" id="formNote" role="status"></p>
-</form>
-<aside><h2 class="eyebrow">Or find me here</h2>
-<p class="serif mail"><a href="mailto:${site.email}">${site.email}</a></p>
-<ul class="index slim">${site.socials.map(([n, u]) => `<li><a href="${u}" target="_blank" rel="noopener"><span class="display name">${n}</span>${ARROW}</a></li>`).join('')}</ul></aside>
+<div class="wrap"><div class="mk" role="group" aria-label="What are we making?">${MAKING.map(([t, say, pic], i) => `<label class="mk-i"><input type="checkbox" data-say="${say}"${pic ? ` data-pic="assets/pool/${pic}.webp"` : ''} value="${esc(t)}"><span class="mk-pic">${pic ? `<img src="assets/pool/${pic}.webp" alt="" width="460" height="575" decoding="async"${i ? '' : ' fetchpriority="high"'}>` : `<svg viewBox="70 70 260 260" aria-hidden="true">${FRUIT}</svg>`}<i class="mk-tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5.500 12.500 4.200 4.200 8.800-9.400"/></svg></i></span><b>${esc(t)}</b></label>`).join('')}</div></div>
+<section class="wrap bf">
+<div class="bf-q">
+<div class="bf-f"><label class="bf-h" for="f-msg">Tell me about it</label><textarea id="f-msg" name="message" rows="5" placeholder="The idea, who it’s for, any links I should see" required></textarea></div>
+<fieldset class="bf-b"><legend class="bf-h">How juicy is the budget?</legend>
+<div class="bf-fruit" aria-hidden="true"><svg viewBox="70 70 260 260"><circle cx="200" cy="200" r="122" fill="#FF6500"/><circle cx="200" cy="200" r="111" fill="#fff"/><g fill="#FF8200" stroke="#FF8200" stroke-width="6" stroke-linejoin="round">${FLESH}</g></svg></div>
+<div class="bf-money"><div class="bf-cur" role="group" aria-label="Currency"><button type="button" data-cur="0" aria-pressed="true">₦ Naira</button><button type="button" data-cur="1" aria-pressed="false">$ Dollars</button></div>
+<div class="bf-chips">${BUDGET.map(([n, u, k, q]) => `<label><input type="radio" name="budget" value="${n}" data-n="${n}" data-u="${u}" data-k="${k}" data-q="${q}"><span>${n}</span></label>`).join('')}</div></div>
+<p class="bf-quip serif" aria-live="polite">Pick one and watch the orange.</p></fieldset>
+<fieldset class="bf-f"><legend class="bf-h">When do you need it?</legend><div class="bf-chips">${WHEN.map(([t, say]) => `<label><input type="radio" name="when" value="${t}" data-say="${say}"><span>${t}</span></label>`).join('')}</div></fieldset>
+<div class="bf-f"><p class="bf-h">And you are?</p><div class="bf-two"><label><span>Your name or brand</span><input id="f-name" name="name" autocomplete="name" required></label><label><span>Your email</span><input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" required></label></div></div>
+</div>
+<aside class="bf-side"><div class="lt"><div class="lt-stamp" aria-hidden="true"><span><img alt="" width="460" height="575" hidden><svg viewBox="70 70 260 260">${FRUIT}</svg></span></div>
+<div class="lt-txt serif"><p>Hi Orange,</p><p>I’m <button type="button" data-to="f-name" data-b="name">your name</button> and we’re making <button type="button" data-to="making" data-b="making">something loud</button>.</p>
+<p><button type="button" data-to="f-msg" data-b="message">The idea goes here</button></p>
+<p>The budget is <button type="button" data-to="budget" data-b="budget">this much</button> and I need it <button type="button" data-to="when" data-b="when">by then</button>.</p>
+<p>Write me back at <button type="button" data-to="f-email" data-b="email">my email</button>.</p></div></div>
+<button class="btn btn-tang bf-send" type="submit">Send to Orange ${I.plane}</button><p class="note" id="formNote" role="status"></p></aside>
+<div class="bf-done" tabindex="-1" hidden><svg viewBox="70 70 260 260" aria-hidden="true">${FRUIT}</svg><h2 class="serif big"></h2><p class="lede"></p><button type="button" class="btn btn-tang bf-again">Send another one</button></div>
 </section>
+</form>
+<section class="wrap reach reveal"><h2 class="serif big">Not a form person?</h2>
+<p class="serif mail"><a href="mailto:${site.email}">${site.email}</a> <button type="button" class="chip" data-copy="${site.email}">Copy email</button></p>
+<ul class="index slim">${site.socials.map(([n, u]) => `<li><a href="${u}" target="_blank" rel="noopener"><span class="display name">${n}</span><span class="serif at">${handle(u)}</span>${ARROW}</a></li>`).join('')}</ul></section>
 </main>` + foot(root, false);
 }
 

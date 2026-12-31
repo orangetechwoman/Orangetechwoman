@@ -457,15 +457,7 @@
   var play = d.getElementById('game');
   if (play) import('./game.js').then(function (m) { m.default(play); });
 
-  // contact form -> mailto (static site, no backend)
+  // Contact page: the brief that writes a letter
   var form = d.getElementById('form');
-  if (form) form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var f = form.elements, note = d.getElementById('formNote');
-    if (!f.name.value.trim() || !/^\S+@\S+\.\S+$/.test(f.email.value) || !f.msg.value.trim()) { note.textContent = 'Please fill in your name, a valid email and a message.'; return; }
-    var to = d.querySelector('.mail a').textContent.trim();
-    var body = f.msg.value + '\n\n— ' + f.name.value + ' (' + f.email.value + ')';
-    location.href = 'mailto:' + to + '?subject=' + encodeURIComponent('Hello from ' + f.name.value) + '&body=' + encodeURIComponent(body);
-    note.textContent = 'Opening your email app… if nothing opens, write to ' + to + ' directly.';
-  });
+  if (form) import('./brief.js').then(function (m) { m.default(form); });
 })();
