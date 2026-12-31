@@ -54,7 +54,7 @@ if(!h.classList.contains('splash'))return s.remove();s.addEventListener('animati
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)setTimeout(end,700)})()</script>\n`;
 
 // picture and address that show when a link is shared. Case studies have their own picture (made by _build/share.py)
-const sharePic = (slug, name) => { const f = join(OUT, 'assets', 'share', `${slug}.jpg`); if (!slug || !existsSync(f)) return { src: `${site.home}/assets/share.png`, type: 'png', alt: 'theorange techwoman logo' }; return { src: `${site.home}/assets/share/${slug}.jpg?v=${createHash('md5').update(readFileSync(f)).digest('hex').slice(0, 6)}`, type: 'jpeg', alt: `${name}, by ${NAME}` }; };
+const sharePic = (slug, name) => { const f = join(OUT, 'assets', 'share', `${slug}.jpg`); if (!slug || !existsSync(f)) return { src: `${site.home}/assets/share.png`, type: 'png', alt: 'orangetechwoman logo' }; return { src: `${site.home}/assets/share/${slug}.jpg?v=${createHash('md5').update(readFileSync(f)).digest('hex').slice(0, 6)}`, type: 'jpeg', alt: `${name}, by ${NAME}` }; };
 function head({ title, desc, root, page, fonts = '', css = '', theme = '#0C0A09', share = null }) {
   const sp = sharePic(share?.slug, share?.name);
   return `<!doctype html>
