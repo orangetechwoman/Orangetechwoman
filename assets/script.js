@@ -313,21 +313,19 @@
       b.addEventListener('click', function () { kept = kept === p ? '' : p; bs.forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.part === kept); }); show(kept); }); });
   });
 
-  // Koma Wa Ooo bus: drives only while on screen, and tells sound.js when it roars off
+  // Koma Wa Ooo bus: drives only while on screen
   d.querySelectorAll('.bus').forEach(function (bus) {
-    var run = bus.querySelector('.bus-run'), timer = 0, art = bus.querySelector('image[data-href]');
+    var art = bus.querySelector('image[data-href]');
     var dress = function () { if (art) art.setAttribute('href', art.getAttribute('data-href')); art = null; }; // the posters on its side load when it is near
     if ('IntersectionObserver' in window) { var by = new IntersectionObserver(function (es) { if (es[es.length - 1].isIntersecting) { by.disconnect(); dress(); } }, { rootMargin: '900px' }); by.observe(bus); } else dress();
-    var arm = function (e) { if (e.target !== run) return; clearTimeout(timer); timer = setTimeout(function () { bus.dispatchEvent(new CustomEvent('snd', { detail: 'voom' })); }, 3050); };
-    run.addEventListener('animationstart', arm); run.addEventListener('animationiteration', arm);
-    var set = function (v) { bus.classList.toggle('go', v); if (!v) clearTimeout(timer); };
+    var set = function (v) { bus.classList.toggle('go', v); };
     if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { set(es[es.length - 1].isIntersecting); }, { threshold: .15 }).observe(bus); else set(true);
   });
 
   // Work page speaker buttons: one card plays at a time (the sounds are in sound.js). Sound may only begin inside a tap, so the audio is opened here
   var talking = null, audio = null;
   d.querySelectorAll('.snd-btn[data-kit]').forEach(function (b) {
-    var art = b.closest('.card, .k-bus').firstElementChild, stop = null;
+    var art = b.closest('.card').firstElementChild, stop = null;
     var off = function () { b.setAttribute('aria-pressed', 'false'); if (stop) stop(); stop = null; if (talking === off) talking = null; };
     b.addEventListener('click', function () {
       if (talking === off) { off(); return; }

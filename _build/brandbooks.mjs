@@ -61,8 +61,7 @@ ${facts(p, esc)}
 
 <section class="k-title y"><h2 class="oj"><span>application</span><span>appli..mock..</span><span>moCKups</span></h2></section>
 <section class="k-mock">${pic('09', HALF, 'w')}${pic('10', HALF, 'w')}${pic('12', HALF)}${pic('13', HALF)}${pic('11', FULL, 'full')}${pic('08', FULL, 'full')}</section>
-<section class="k-bus" aria-label="The Koma danfo driving past"><div class="bus"><div class="bus-scene"><span class="bus-voom" aria-hidden="true">${[...'KOMA WA OOO'].map((c, i) => `<i style="--i:${i}">${c === ' ' ? '&nbsp;' : c}</i>`).join('')}</span><span class="bus-road"></span><span class="bus-run">${bus}<span class="bus-smoke"><i></i><i></i><i></i></span><span class="bus-lines"><i></i><i></i><i></i></span></span></div></div>
-<button class="snd-btn" type="button" data-kit="bus" aria-pressed="false" aria-label="Sound for the danfo"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.500L12 18.500v-13L7.500 9.500Z"/><path class="on" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="offx" d="m16 9.500 5 5m0-5-5 5"/></svg></button></section>
+<section class="k-bus" aria-label="The Koma danfo driving past"><div class="bus"><div class="bus-scene"><span class="bus-voom" aria-hidden="true">${[...'KOMA WA OOO'].map((c, i) => `<i style="--i:${i}">${c === ' ' ? '&nbsp;' : c}</i>`).join('')}</span><span class="bus-road"></span><span class="bus-run">${bus}<span class="bus-smoke"><i></i><i></i><i></i></span><span class="bus-lines"><i></i><i></i><i></i></span></span></div></div></section>
 
 <section class="k-title red"><h2 class="oj"><span>PoSTeRS</span><span>POsTErS</span><span>PoStERS</span></h2></section>
 <section class="k-stamps">${['cover', '01', '02'].map((k) => pic(k, THIRD)).join('')}</section>
