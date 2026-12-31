@@ -402,6 +402,7 @@ main { position: relative; z-index: 1; background: var(--bg); }
 /* Fresh Cookie Lab: 3D box that opens (assets/box.js) */
 .box3d { position: relative; display: block; width: 100%; aspect-ratio: 100 / 90; margin-bottom: 4px; container-type: inline-size; }
 .box-host { position: absolute; inset: -5% -7%; pointer-events: none; }
+.box-host img, .wood-host img { display: block; width: 100%; height: 100%; object-fit: contain; } .box3d.on img, .wood.on img { display: none; }
 .box-host canvas { display: block; width: 100% !important; height: 100% !important; }
 .box3d .dk-floor { bottom: 3cqw; }
 .box3d + .card-text { position: relative; z-index: 1; }
@@ -414,7 +415,8 @@ main { position: relative; z-index: 1; background: var(--bg); }
 /* 100 Days + The Platter: illustrated TV with a live CRT screen (assets/tv.js). --tv = current picture colour, --lit = its brightness */
 .board { position: relative; display: block; width: 100%; aspect-ratio: 1377 / 1134; margin-bottom: 4px; isolation: isolate; }
 .board > * { position: absolute; display: block; pointer-events: none; }
-.board > img { inset: 0; width: 100%; height: 100%; }
+.board picture, .tv picture { display: contents; } .board img, .tv img { position: absolute; display: block; pointer-events: none; }
+.board img { inset: 0; width: 100%; height: 100%; }
 .board canvas { left: 0; top: 0; transform-origin: 0 0; }
 .board-glow { z-index: -1; left: -6%; right: -4%; top: 0; bottom: 14%; background: radial-gradient(closest-side, rgba(249, 36, 36, .34), transparent); filter: blur(20px); }
 .tv { --tv: #2a1015; --lit: 0; position: relative; display: block; width: min(100%, 380px); aspect-ratio: 1100 / 1175; margin-bottom: 34px; isolation: isolate; }
@@ -422,7 +424,7 @@ main { position: relative; z-index: 1; background: var(--bg); }
 .tv-set { inset: 0; width: 100%; height: 100%; z-index: 1; }
 .tv-glow { left: -22%; right: -14%; top: -4%; bottom: 8%; background: radial-gradient(closest-side at 44% 48%, var(--tv), transparent); opacity: calc(.08 + var(--lit) * .5); filter: blur(18px); }
 .tv-floor { left: -8%; right: -4%; bottom: -6%; height: 17%; background: radial-gradient(closest-side, var(--tv), transparent); opacity: calc(var(--lit) * .5); filter: blur(8px); }
-.tv-light { inset: 0; z-index: 2; mix-blend-mode: screen; opacity: calc(var(--lit) * .55); background: radial-gradient(ellipse 52% 48% at 38% 50%, var(--tv) 34%, transparent 100%); -webkit-mask: url(tv-set.webp) 0 0 / 100% 100%; mask: url(tv-set.webp) 0 0 / 100% 100%; }
+.tv-light { inset: 0; z-index: 2; mix-blend-mode: screen; opacity: calc(var(--lit) * .55); background: radial-gradient(ellipse 52% 48% at 38% 50%, var(--tv) 34%, transparent 100%); -webkit-mask: url(tv-mask.webp) 0 0 / 100% 100%; mask: url(tv-mask.webp) 0 0 / 100% 100%; }
 .tv-screen { z-index: 3; left: 14.102%; top: 30.467%; width: 47.975%; height: 36.980%; -webkit-mask: url(tv-screen.png) 0 0 / 100% 100%; mask: url(tv-screen.png) 0 0 / 100% 100%; }
 .tv-screen canvas { display: block; width: 100%; height: 100%; }
 /* Koma Wa Ooo: danfo driving right to left. One loop = 5.2s: roll in, cruise so the posters can be read, voom out, lettering chases it */
@@ -698,3 +700,5 @@ main { position: relative; z-index: 1; background: var(--bg); }
 @media (max-width: 700px) { .proj-cover .stc { width: 120%; } }
 /* a story with nothing beside it: heading left, words right */
 @media (min-width: 1001px) { .peel.solo { grid-template-columns: 1fr; } .peel.solo .peel-text { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); column-gap: clamp(40px, 7vw, 110px); } .peel.solo .cs-head { grid-row: 1 / span 6; margin: 0; } }
+
+picture { display: contents; } picture > source { display: none; }

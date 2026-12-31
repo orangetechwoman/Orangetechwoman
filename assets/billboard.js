@@ -15,7 +15,9 @@ const warp = (w, h, p) => {
 export default function billboard(root) {
   const count = +root.dataset.shows, still = matchMedia('(prefers-reduced-motion: reduce)').matches, cv = document.createElement('canvas'), g = cv.getContext('2d');
   cv.width = W; cv.height = PH; g.fillStyle = '#0e0a12'; g.fillRect(0, 0, W, PH);
-  const img = Array.from({ length: count }, (_, i) => { const m = new Image(); m.src = new URL(`./billboard/${String(i + 1).padStart(2, '0')}.webp`, import.meta.url).href; return m; });
+  const get = (m, i) => { m.src = new URL(`./billboard/${String(i + 1).padStart(2, '0')}.webp`, import.meta.url).href; return m; };
+  const img = Array.from({ length: count }, (_, i) => { const m = new Image(); return m; });
+  const frame = root.querySelector('img'), up = new Promise((ok) => { if (frame.complete && frame.naturalWidth) ok(); else { frame.addEventListener('load', ok); frame.addEventListener('error', ok); } }); // the empty billboard first, then its posters
   const side = [0, 1, 2].map((i) => ({ now: i, next: -1, t: 0, hold: [2.2, 4.6, 3.3][i] + rnd(0, .8) })), recent = [0, 1, 2];
   let raf = 0, last = 0, on = false, ready = false;
 
@@ -49,7 +51,8 @@ export default function billboard(root) {
   const go = () => { if (on && ready && !still && !raf) { last = performance.now(); raf = requestAnimationFrame(tick); } };
   const fit = () => { const w = root.clientWidth, h = root.clientHeight; cv.style.transform = warp(W, PH, Q.map(([x, y]) => [x * w, y * h])); };
 
-  const done = (m) => m.decode ? m.decode().catch(() => {}) : Promise.resolve();
-  Promise.all(img.slice(0, 3).map(done)).then(() => { if (!img.slice(0, 3).every((m) => m.naturalWidth)) return; [0, 1, 2].forEach(paint); fit(); root.append(cv); new ResizeObserver(fit).observe(root); root.classList.add('on'); ready = true; go(); });
+  const more = (i) => { if (still || i >= count) return; const m = img[i]; m.fetchPriority = 'low'; get(m, i); m.onload = m.onerror = () => more(i + 1); }; // the other posters follow one by one
+  const done = (m, i) => get(m, i).decode ? m.decode().catch(() => {}) : Promise.resolve();
+  up.then(() => Promise.all(img.slice(0, 3).map(done))).then(() => { if (!img.slice(0, 3).every((m) => m.naturalWidth)) return; [0, 1, 2].forEach(paint); fit(); root.append(cv); new ResizeObserver(fit).observe(root); root.classList.add('on'); ready = true; go(); more(3); });
   return { play(v) { on = v; if (v) go(); }, step, side };
 }

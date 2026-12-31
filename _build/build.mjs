@@ -28,6 +28,7 @@ const I = {
 };
 const ARROW = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const SUN = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+const NAME = 'orangetechwoman'; // the name in page titles, search results and link previews
 const FAV = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-2 -2 48 48'%3E%3Cpath fill='%23DF4E17' d='" + JSON.parse(readFileSync(new URL('./logo.json', import.meta.url))).mark + "'/%3E%3C/svg%3E";
 
 // An image slot. If images/<path>.* exists the picture goes straight into the HTML (light -800.webp first, full size for big sharp screens),
@@ -53,7 +54,7 @@ if(!h.classList.contains('splash'))return s.remove();s.addEventListener('animati
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)setTimeout(end,700)})()</script>\n`;
 
 // picture and address that show when a link is shared. Case studies have their own picture (made by _build/share.py)
-const sharePic = (slug, name) => { const f = join(OUT, 'assets', 'share', `${slug}.jpg`); if (!slug || !existsSync(f)) return { src: `${site.home}/assets/share.png`, type: 'png', alt: 'theorange techwoman logo' }; return { src: `${site.home}/assets/share/${slug}.jpg?v=${createHash('md5').update(readFileSync(f)).digest('hex').slice(0, 6)}`, type: 'jpeg', alt: `${name}, by Adedoyin Akinsanya` }; };
+const sharePic = (slug, name) => { const f = join(OUT, 'assets', 'share', `${slug}.jpg`); if (!slug || !existsSync(f)) return { src: `${site.home}/assets/share.png`, type: 'png', alt: 'theorange techwoman logo' }; return { src: `${site.home}/assets/share/${slug}.jpg?v=${createHash('md5').update(readFileSync(f)).digest('hex').slice(0, 6)}`, type: 'jpeg', alt: `${name}, by ${NAME}` }; };
 function head({ title, desc, root, page, fonts = '', css = '', theme = '#0C0A09', share = null }) {
   const sp = sharePic(share?.slug, share?.name);
   return `<!doctype html>
@@ -66,7 +67,9 @@ function head({ title, desc, root, page, fonts = '', css = '', theme = '#0C0A09'
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="theorange techwoman">
+<meta property="og:site_name" content="${NAME}">
+<meta name="application-name" content="${NAME}">
+<meta name="apple-mobile-web-app-title" content="${NAME}">${page === 'home' ? `\n<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebSite', name: NAME, alternateName: site.name, url: site.home + '/' })}</script>` : ''}
 ${share ? `<meta property="og:url" content="${site.home}/work/${share.slug}">
 <link rel="canonical" href="${site.home}/work/${share.slug}">
 ` : ''}<meta property="og:image" content="${sp.src}">
@@ -131,6 +134,7 @@ ${logo(root)}
 <p>© ${new Date().getFullYear()} ${site.name}</p>
 </div></footer>
 <script src="${root}assets/script.js" defer></script>
+<script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
 </body></html>`;
 }
 
@@ -138,21 +142,21 @@ const tags = (arr, p) => `<ul class="tags">${arr.map((t) => `<li>${esc(t)}</li>`
 const sectionHead = (title, count, tag = 'h2') => `<div class="sec-head"><${tag} class="serif">${esc(title)}</${tag}>${count ? `<span class="count">${count}</span>` : ''}</div>`;
 
 // talking drum: drawn by assets/drum.js (source: _build/drum.src.mjs); drum.png shows until it loads or where WebGL is missing
-const workDrum = () => `<div class="dk-wrap drum-wrap"><div class="dk-floor"></div><div class="dk-stage"><div class="dk-slab"></div><div class="drum-host"><img src="assets/drum.png" alt="" draggable="false" decoding="async"></div></div></div>`;
+const workDrum = () => `<div class="dk-wrap drum-wrap"><div class="dk-floor"></div><div class="dk-stage"><div class="dk-slab"></div><div class="drum-host"><img src="assets/drum.png" alt="" loading="lazy" draggable="false" decoding="async"></div></div></div>`;
 
 // covers used on Home and Work
   const label = (p) => `<div class="dk-label"><span class="dk-brand"><i></i>theorange<br>techwoman</span><span class="dk-t">${esc(p.name)}</span></div>`;
   const workFeed = (p) => {
-    const tiles = Array.from({ length: p.feed[1] }, (_, i) => `<img src="assets/${p.feed[0]}/${pad(i + 1)}.jpg" alt="" width="480" height="600" loading="lazy" decoding="async" draggable="false">`).join('');
+    const tiles = Array.from({ length: p.feed[1] }, (_, i) => `<img data-late src="assets/${p.feed[0]}/${pad(i + 1)}.jpg" alt="" width="480" height="600" loading="lazy" decoding="async" draggable="false">`).join('');
     return `<a class="card-media feed" href="work/${p.slug}.html" draggable="false" aria-label="${esc(p.name)}, view case study"><div class="dk-wrap"><div class="dk-floor"></div><div class="dk-stage"><div class="dk-slab"><div class="dk-face dk-front">${label(p)}<div class="dk-card"><div class="slot"><div class="feed-track"><div class="feed-set">${tiles}</div><div class="feed-set">${tiles}</div></div></div></div><span class="dk-sheen"></span></div><i class="dk-side dk-sl"></i><i class="dk-side dk-sr"></i><i class="dk-side dk-st"></i><i class="dk-side dk-sb"></i></div></div></div></a>`;
   };
   const LAMY = [["the", 7.86, 3.57, 27.9, 13.64, -5, -8, 26, -7, 0], ["big", 37.19, 4.75, 23.19, 15.43, 1, -15, 40, 5, 0.14], ["sale", 60.19, 5.21, 29.52, 11.96, 7, -7, 30, 8, 0.28], ["disco", 86.71, 1.79, 10.52, 7.25, 7, -11, 46, 20, 0.9], ["off", 6.19, 17.75, 37.81, 9.36, -6, 5, 34, -9, 0.5], ["denim", 61.76, 18.36, 29.62, 11.71, 9, 5, 38, 9, 0.66], ["star", 3.67, 78.86, 13.67, 11.46, -4, 5, 44, -26, 1.1], ["b1", 43.52, 72.82, 9.81, 4.89, 3, -7, 30, 24, 1.3], ["b2", 43.9, 77.89, 9.76, 4.82, -2, 8, 36, -20, 1.44], ["url", 33.05, 90.11, 33.9, 9.89, 2, 9, 30, -4, 0.78]]; // cut-outs in assets/lamy: name, place in the design (left, top, width, height %), then where it floats to (x, y, depth in cqw, tilt) and its delay
-  const workPop = (p) => `<a class="card-media pop" href="work/${p.slug}.html" draggable="false" aria-label="${esc(p.name)}, view case study"><div class="pw-wrap"><i class="pw-ghost b" aria-hidden="true"></i><i class="pw-ghost" aria-hidden="true"></i><div class="pw-win"><p class="pw-bar" aria-hidden="true"><b>the_big_sale.exe</b><span><i>_</i><i>□</i><i>×</i></span></p><div class="pw-pic"><img class="pw-base" src="assets/lamy/base.webp" alt="" width="820" height="1093" loading="lazy" decoding="async" draggable="false"><div class="pop-layer">${LAMY.map(([n, l, t, w, h, x, y, z, r, d]) => `<img src="assets/lamy/${n}.webp" alt="" loading="lazy" decoding="async" draggable="false" style="left:${l}%;top:${t}%;width:${w}%;height:${h}%;--x:${x}cqw;--y:${y}cqw;--z:${z}cqw;--r:${r}deg;--d:${d}s">`).join('')}</div></div><p class="pw-foot" aria-hidden="true"><span>Round 2 of 2</span><span>40% off</span></p></div></div></a>`;
+  const workPop = (p) => `<a class="card-media pop" href="work/${p.slug}.html" draggable="false" aria-label="${esc(p.name)}, view case study"><div class="pw-wrap"><i class="pw-ghost b" aria-hidden="true"></i><i class="pw-ghost" aria-hidden="true"></i><div class="pw-win"><p class="pw-bar" aria-hidden="true"><b>the_big_sale.exe</b><span><i>_</i><i>□</i><i>×</i></span></p><div class="pw-pic"><img class="pw-base" src="assets/lamy/base.webp" alt="" width="820" height="1093" loading="lazy" decoding="async" draggable="false"><div class="pop-layer">${LAMY.map(([n, l, t, w, h, x, y, z, r, d]) => `<img data-late fetchpriority="low" src="assets/lamy/${n}.webp" alt="" loading="lazy" decoding="async" draggable="false" style="left:${l}%;top:${t}%;width:${w}%;height:${h}%;--x:${x}cqw;--y:${y}cqw;--z:${z}cqw;--r:${r}deg;--d:${d}s">`).join('')}</div></div><p class="pw-foot" aria-hidden="true"><span>Round 2 of 2</span><span>40% off</span></p></div></div></a>`;
   // Stemma: her two business cards, floating (assets/cards.js, source: _build/cards.src.mjs)
   const workCards = (p) => `<a class="stc" href="work/${p.slug}.html" draggable="false" aria-label="${esc(p.name)}, view case study"><span class="dk-floor"></span><span class="stc-host"><img src="assets/stemma/cards.webp" alt="" width="900" height="788" loading="lazy" decoding="async" draggable="false"></span></a>`; // the still shows until the 3D is ready, or where there is none
-  const workBox = (p) => `<a class="box3d" href="work/${p.slug}.html" draggable="false" aria-label="${esc(p.name)}, view case study"><span class="dk-floor"></span><span class="box-host"></span></a>`;
-  const workWood = (p) => `<a class="wood" href="work/${p.slug}.html" draggable="false" aria-label="${esc(p.name)}, view case study"><span class="wood-host"></span></a>`;
-  const workTv = (p) => `<a class="tv" data-tv="${esc(JSON.stringify(p.tv))}" href="work/${p.slug}.html" draggable="false" aria-label="${esc(p.name)}, view case study"><span class="tv-glow"></span><span class="tv-floor"></span><img class="tv-set" src="assets/tv-set.webp" alt="" width="1100" height="1175" decoding="async" draggable="false"><span class="tv-light"></span><span class="tv-screen"></span></a>`;
+  const workBox = (p) => `<a class="box3d" href="work/${p.slug}.html" draggable="false" aria-label="${esc(p.name)}, view case study"><span class="dk-floor"></span><span class="box-host"><img src="assets/stills/box.webp" alt="" loading="lazy" decoding="async" draggable="false"></span></a>`;
+  const workWood = (p) => `<a class="wood" href="work/${p.slug}.html" draggable="false" aria-label="${esc(p.name)}, view case study"><span class="wood-host"><img src="assets/stills/wood.webp" alt="" loading="lazy" decoding="async" draggable="false"></span></a>`;
+  const workTv = (p, first) => `<a class="tv" data-tv="${esc(JSON.stringify(p.tv))}" href="work/${p.slug}.html" draggable="false" aria-label="${esc(p.name)}, view case study"><span class="tv-glow"></span><span class="tv-floor"></span><img class="tv-set" src="assets/tv-set.webp" alt="" width="1100" height="1175"${first ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async" draggable="false"><span class="tv-light"></span><span class="tv-screen"></span></a>`;
 
 // the sliced orange, used by the game and its button on Home (400 x 400, centre 200,200, radius 122)
 const pt = (deg, r) => { const a = deg * Math.PI / 180; return `${(200 + Math.sin(a) * r).toFixed(1)} ${(200 - Math.cos(a) * r).toFixed(1)}`; };
@@ -163,12 +167,13 @@ const FRUIT = `<circle cx="200" cy="200" r="122" fill="#FF6500"/><circle cx="200
 function home() {
   const root = '';
   const heroImg = (p) => 'images/' + p + (existsSync(join(OUT, 'images', p + '-800.webp')) ? '-800.webp' : '.jpg');
+  const heroSet = (p) => (existsSync(join(OUT, 'images', p + '-800.webp')) ? ` srcset="images/${p}-480.webp 480w, images/${p}-800.webp 800w" sizes="300px"` : '');
   const featured = site.homeFeatured.map((x) => bySlug[x]);
-  const row = (p, i) => `<article class="proj-row reveal${i % 2 ? ' flip' : ''}">
+  const row = (p, i) => `<article class="proj-row reveal${i % 2 ? ' flip' : ''}" data-cover="${p.slug}">
 <div class="proj-text"><h3 class="display">${esc(p.name)}</h3>${tags(p.tags, p)}<a class="link" href="work/${p.slug}.html">View case study ${ARROW}</a></div>
 ${p.drum ? `<a class="proj-drum dk-root" data-ry="-32" href="work/${p.slug}.html" draggable="false" aria-label="${esc(p.name)}, view case study">${workDrum()}</a>` : p.tv ? `<div class="proj-cover">${workTv(p)}</div>` : p.stage ? `<div class="proj-cover">${workCards(p)}</div>` : p.pop ? `<div class="proj-cover">${workPop(p)}</div>` : p.feed ? `<div class="proj-cover">${workFeed(p)}</div>` : `<a class="proj-media" href="work/${p.slug}.html" aria-label="${esc(p.name)}">${stamp(root, `${p.slug}/cover`, `${p.name} / Cover`, p.ars?.cover || '3/4', 'main')}${stamp(root, `${p.slug}/02`, `${p.name} / 02`, '3/4', 'alt')}</a>`}
 </article>`;
-  return head({ title: `${site.name} — Visual designer & vector illustrator`, desc: 'Portfolio of Adedoyin Akinsanya (Orange): retro posters, vector illustration, brand identity, packaging and product design from Nigeria.', root, page: 'home' }) + nav(root, 'home') + `
+  return head({ title: `${NAME} — Visual designer & vector illustrator`, desc: 'Portfolio of orangetechwoman: retro posters, vector illustration, brand identity, packaging and product design from Nigeria.', root, page: 'home' }) + nav(root, 'home') + `
 <main id="main">
 <section class="hero glow">
 <div class="wrap">
@@ -178,8 +183,8 @@ ${p.drum ? `<a class="proj-drum dk-root" data-ry="-32" href="work/${p.slug}.html
 <div class="hero-intro"><p>I’m Adedoyin, a vector illustrator and designer, retro sucker in love with colors. <span id="typed">People call me Orange.</span></p>
 <div class="row"><a class="btn btn-tang" href="work.html">View my stuff ${I.arrow}</a><a class="btn btn-light" href="${site.cv}">My CV ${I.dl}</a></div></div>
 </div>
-<div class="hero-poster hero-stack dk-root" data-items='${JSON.stringify(site.heroStack.map(([p, l]) => ({ s: root + heroImg(p), m: root + 'images/' + p + '-480.webp', l })))}' role="img" aria-label="A 3D collectible case slowly spinning to show illustrations, posters and ads from different projects">
-<div class="dk-wrap"><div class="dk-floor"></div><div class="dk-stage" tabindex="0"><div class="dk-slab"><div class="dk-face dk-front"><div class="dk-label"><span class="dk-brand"><i></i>theorange<br>techwoman</span><span class="dk-t">${esc(site.heroStack[0][1])}</span><span class="dk-n">01</span></div><div class="dk-card"><div class="slot"><img class="loaded" src="${root}${heroImg(site.heroStack[0][0])}" alt="${esc(site.heroStack[0][1])}" decoding="async"></div></div><span class="dk-sheen"></span></div><div class="dk-face dk-back"><div class="dk-label"><span class="dk-brand"><i></i>theorange<br>techwoman</span><span class="dk-t">${esc(site.heroStack[1][1])}</span><span class="dk-n">02</span></div><div class="dk-card"><div class="slot"><img class="loaded" src="${root}${heroImg(site.heroStack[1][0])}" alt="${esc(site.heroStack[1][1])}" decoding="async"></div></div><span class="dk-sheen"></span></div><i class="dk-side dk-sl"></i><i class="dk-side dk-sr"></i><i class="dk-side dk-st"></i><i class="dk-side dk-sb"></i></div></div></div>
+<div class="hero-poster hero-stack dk-root" data-items='${JSON.stringify(site.heroStack.map(([p, l]) => ({ s: root + heroImg(p), m: root + 'images/' + p + '-480.webp', a: existsSync(join(OUT, 'images', p + '-800.avif')) ? 1 : 0, l })))}' role="img" aria-label="A 3D collectible case slowly spinning to show illustrations, posters and ads from different projects">
+<div class="dk-wrap"><div class="dk-floor"></div><div class="dk-stage" tabindex="0"><div class="dk-slab"><div class="dk-face dk-front"><div class="dk-label"><span class="dk-brand"><i></i>theorange<br>techwoman</span><span class="dk-t">${esc(site.heroStack[0][1])}</span><span class="dk-n">01</span></div><div class="dk-card"><div class="slot"><img class="loaded" src="${root}${heroImg(site.heroStack[0][0])}"${heroSet(site.heroStack[0][0])} alt="${esc(site.heroStack[0][1])}" fetchpriority="high" decoding="async"></div></div><span class="dk-sheen"></span></div><div class="dk-face dk-back"><div class="dk-label"><span class="dk-brand"><i></i>theorange<br>techwoman</span><span class="dk-t">${esc(site.heroStack[1][1])}</span><span class="dk-n">02</span></div><div class="dk-card"><div class="slot"><img class="loaded" src="${root}${heroImg(site.heroStack[1][0])}"${heroSet(site.heroStack[1][0])} alt="${esc(site.heroStack[1][1])}" fetchpriority="low" decoding="async"></div></div><span class="dk-sheen"></span></div><i class="dk-side dk-sl"></i><i class="dk-side dk-sr"></i><i class="dk-side dk-st"></i><i class="dk-side dk-sb"></i></div></div></div>
 <p class="dk-hint">Drag to spin</p>
 </div>
 </div>
@@ -210,20 +215,20 @@ function work() {
   };
   const SPK = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5Z"/><path class="on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="offx" d="m16 9.5 5 5m0-5-5 5"/></svg>';
   // same plate as the others, held at one angle, with a social feed scrolling inside; the set is printed twice so the loop has no seam
-  const workBoard = (p) => `<a class="board" data-shows="${p.billboard}" href="work/${p.slug}.html" draggable="false" aria-label="${esc(p.name)}, view case study"><span class="board-glow"></span><img src="assets/billboard.webp" alt="" width="1377" height="1134" decoding="async" draggable="false"></a>`;
-  const workBus = (p) => `<div class="bus"><a class="bus-scene" href="work/${p.slug}.html" draggable="false" aria-label="${esc(p.name)}, view case study"><span class="bus-voom" aria-hidden="true">${[...'KOMA WA OOO'].map((c, i) => `<i style="--i:${i}">${c === ' ' ? '&nbsp;' : c}</i>`).join('')}</span><span class="bus-road"></span><span class="bus-run">${busSvg}<span class="bus-smoke"><i></i><i></i><i></i></span><span class="bus-lines"><i></i><i></i><i></i></span></span></a></div>`;
+  const workBoard = (p) => `<a class="board" data-shows="${p.billboard}" href="work/${p.slug}.html" draggable="false" aria-label="${esc(p.name)}, view case study"><span class="board-glow"></span><img src="assets/billboard.webp" alt="" loading="lazy" width="1377" height="1134" decoding="async" draggable="false"></a>`;
+  const workBus = (p) => `<div class="bus"><a class="bus-scene" href="work/${p.slug}.html" draggable="false" aria-label="${esc(p.name)}, view case study"><span class="bus-voom" aria-hidden="true">${[...'KOMA WA OOO'].map((c, i) => `<i style="--i:${i}">${c === ' ' ? '&nbsp;' : c}</i>`).join('')}</span><span class="bus-road"></span><span class="bus-run">${busSvg.replace('<image href=', '<image data-href=')}<span class="bus-smoke"><i></i><i></i><i></i></span><span class="bus-lines"><i></i><i></i><i></i></span></span></a></div>`;
   // a real 3D DVD: shiny side, printed side, and a rim built from strips so it has true thickness
   const workDisc = (p) => {
     const pal = [[249, 36, 36], [255, 138, 43], [247, 233, 74], [255, 243, 176], [255, 255, 255], [91, 18, 38]];
     const tone = (t) => { const x = t * pal.length, i = Math.floor(x) % pal.length, f = x % 1, a = pal[i], b = pal[(i + 1) % pal.length]; return `rgb(${a.map((v, k) => Math.round(v + (b[k] - v) * f)).join(',')})`; };
     const rim = (n, cls) => Array.from({ length: n }, (_, i) => `<i class="${cls}" style="--a:${(360 / n * i).toFixed(2)}deg;background:${tone((i / n * 2) % 1)}"></i>`).join('');
-    return `<div class="dk-wrap cd-wrap"><div class="dk-floor"></div><div class="dk-stage"><div class="cd-tilt"><div class="dk-slab cd"><div class="cd-face cd-shine"><span class="cd-hub"></span></div><div class="cd-face cd-print"><img src="assets/nostalgia-disc.jpg" alt="" width="1200" height="1200" decoding="async" draggable="false"><span class="cd-hub"></span></div>${rim(48, 'cd-o')}${rim(20, 'cd-i')}</div></div></div></div>`;
+    return `<div class="dk-wrap cd-wrap"><div class="dk-floor"></div><div class="dk-stage"><div class="cd-tilt"><div class="dk-slab cd"><div class="cd-face cd-shine"><span class="cd-hub"></span></div><div class="cd-face cd-print"><img src="assets/nostalgia-disc.jpg" alt="" loading="lazy" width="1200" height="1200" decoding="async" draggable="false"><span class="cd-hub"></span></div>${rim(48, 'cd-o')}${rim(20, 'cd-i')}</div></div></div></div>`;
   };
-  const kit = (p) => p.bus ? 'bus' : p.tv ? 'tv' : p.billboard ? 'board' : p.saw ? 'saw' : p.box ? 'box' : p.stage ? 'stage' : p.drum ? 'drum' : p.disc ? 'gen' : p.pop ? 'pop' : ''; // which sounds in assets/sound.js
-  const card = (p) => `<article class="card reveal" data-filters="${esc(p.filters.join('|'))}">
-${p.bus ? workBus(p) : p.tv ? workTv(p) : p.billboard ? workBoard(p) : p.saw ? workWood(p) : p.box ? workBox(p) : p.stage ? workCards(p) : p.pop ? workPop(p) : p.feed ? workFeed(p) : `<a class="card-media dk-root"${p.drum ? ' data-ry="-32"' : p.disc ? ' data-ry="150"' : ''} href="work/${p.slug}.html" draggable="false" aria-label="${esc(p.name)}, view case study">${p.disc ? workDisc(p) : p.drum ? workDrum() : workSlab(p)}</a>`}
+  const kit = (p) => p.bus ? 'bus' : p.drum ? 'drum' : ''; // only these two cards have sound (assets/sound.js)
+  const card = (p, i) => `<article class="card reveal" data-filters="${esc(p.filters.join('|'))}" data-cover="${p.slug}">
+${p.bus ? workBus(p) : p.tv ? workTv(p, i === 0) : p.billboard ? workBoard(p) : p.saw ? workWood(p) : p.box ? workBox(p) : p.stage ? workCards(p) : p.pop ? workPop(p) : p.feed ? workFeed(p) : `<a class="card-media dk-root"${p.drum ? ' data-ry="-32"' : p.disc ? ' data-ry="150"' : ''} href="work/${p.slug}.html" draggable="false" aria-label="${esc(p.name)}, view case study">${p.disc ? workDisc(p) : p.drum ? workDrum() : workSlab(p)}</a>`}
 <div class="card-text">${kit(p) ? `<button class="snd-btn" type="button" data-kit="${kit(p)}" aria-pressed="false" aria-label="Sound for ${esc(p.name)}">${SPK}</button>` : ''}<div><h2 class="display">${esc(p.name)}</h2><p class="eyebrow">${esc(p.type)}</p><p>${esc(p.blurb)}</p>${tags(p.tags, p)}<a class="link" href="work/${p.slug}.html">View case study ${ARROW}</a></div></div></article>`;
-  return head({ title: `Work — ${site.name}`, desc: 'All work: retro posters, editorial series, brand identity, packaging and product design by Adedoyin Akinsanya.', root, page: 'work' }) + nav(root, 'work') + `
+  return head({ title: `Work — ${NAME}`, desc: 'All work: retro posters, editorial series, brand identity, packaging and product design by orangetechwoman.', root, page: 'work' }) + nav(root, 'work') + `
 <main id="main">
 <section class="page-head glow"><div class="wrap">
 <div class="sec-head big-head"><h1 class="serif">All work</h1></div>
@@ -236,7 +241,7 @@ ${p.bus ? workBus(p) : p.tv ? workTv(p) : p.billboard ? workBoard(p) : p.saw ? w
 // ---------- About ----------
 function aboutPage() {
   const root = '';
-  return head({ title: `About — ${site.name}`, desc: 'About Adedoyin Akinsanya (Orange): graphic and brand designer, vector illustrator and poster designer from Nigeria.', root, page: 'about' }) + nav(root, 'about') + `
+  return head({ title: `About — ${NAME}`, desc: 'About orangetechwoman: graphic and brand designer, vector illustrator and poster designer from Nigeria.', root, page: 'about' }) + nav(root, 'about') + `
 <main id="main">
 <section class="page-head glow"><div class="wrap about-hero">
 <div><h1 class="serif big">${esc(about.heading)}</h1><p class="serif sub">${esc(about.sub)}</p></div>
@@ -259,7 +264,7 @@ ${site.deck.map((d, i) => `<div class="dcard c${i + 1}" role="group" tabindex="0
 function playPage() {
   const root = '';
   const mini = '<svg viewBox="0 0 44 44" aria-hidden="true"><path d="' + JSON.parse(readFileSync(new URL('./logo.json', import.meta.url))).mark + '"/></svg>';
-  return head({ title: `Slice the orange — ${site.name}`, desc: 'A tiny one-tap game by theorange techwoman: slice the orange when the knife crosses the marked piece.', root, page: 'play' }) + nav(root, 'play') + `
+  return head({ title: `Slice the orange — ${NAME}`, desc: 'A tiny one-tap game by orangetechwoman: slice the orange when the knife crosses the marked piece.', root, page: 'play' }) + nav(root, 'play') + `
 <main id="main">
 <section class="wrap game" id="game">
 <div class="g-top"><h1 class="serif">Slice the orange</h1><div class="g-lives" aria-hidden="true">${mini.repeat(3)}</div></div>
@@ -282,14 +287,14 @@ function playPage() {
 // ---------- Wrapped (empty for now: put the content inside <main>) ----------
 function wrappedPage() {
   const root = '';
-  return head({ title: `Orange Wrapped 2026 — ${site.name}`, desc: 'Orange Wrapped 2026 by theorange techwoman.', root, page: 'wrapped' }) + nav(root, 'wrapped') + `
+  return head({ title: `Orange Wrapped 2026 — ${NAME}`, desc: 'Orange Wrapped 2026 by orangetechwoman.', root, page: 'wrapped' }) + nav(root, 'wrapped') + `
 <main id="main" class="wrapped-page"><h1 class="sr-only">Orange Wrapped 2026</h1></main>` + foot(root);
 }
 
 // ---------- Contact ----------
 function contactPage() {
   const root = '';
-  return head({ title: `Contact — ${site.name}`, desc: 'Get in touch with Adedoyin Akinsanya for freelance or full-time design work.', root, page: 'contact' }) + nav(root, 'contact') + `
+  return head({ title: `Contact — ${NAME}`, desc: 'Get in touch with orangetechwoman for freelance or full-time design work.', root, page: 'contact' }) + nav(root, 'contact') + `
 <main id="main">
 <section class="page-head glow"><div class="wrap">
 <h1 class="serif big">Let’s make something loud.</h1><p class="lede">${esc(about.availability)} Tell me about your idea and I’ll reply by email.</p>
@@ -341,7 +346,7 @@ function caseStudy(p, i) {
   const band = p.url === site.behance && p.slug !== '100-days-of-illustration' ? '' : `<section class="wrap"><div class="band"><div><p class="eyebrow">Full project</p><p class="serif">${esc(p.urlLabel)}</p></div><a class="btn btn-tang" href="${p.url}" target="_blank" rel="noopener">Open on Behance ${I.ext}</a></div></section>`;
   if (p.book) return brandBook(p, { s, next, root, cmp, who, team });
   const hero = s.hero || 'cover';
-  return head({ title: `${p.name} — ${site.name}`, desc: s.intro, root, page: 'case', share: p, css: 'extras.css' }) + nav(root, 'work') + `
+  return head({ title: `${p.name} — ${NAME}`, desc: s.intro, root, page: 'case', share: p, css: 'extras.css' }) + nav(root, 'work') + `
 <main id="main" class="case w-${W.key}">
 <section class="page-head glow case-hero"><div class="wrap hero-grid">
 <div><a class="back" href="../work.html">← Back to work</a><p class="eyebrow acc">Case study ${p.n} / ${pad(projects.length)}</p>
@@ -361,22 +366,43 @@ function brandBook(p, { s, next, root, cmp, who, team }) {
   const [book, fonts] = BOOKS[p.book];
   const pic = (k, sizes, cls = '') => { const [t, l] = s.caps[k]; const [w, h] = DIMS[`${p.slug}/${k}`] || [4, 5]; return `<figure class="pic ${cls}" style="--g:${(w / h).toFixed(3)}">${slot(root, `${p.slug}/${k}`, `${p.name}: ${t}`, `${w}/${h}`, '', false, sizes).replace('<div class="slot"', `<div class="slot" data-t="${esc(t)}" data-l="${esc(l)}"`)}</figure>`; };
   const ends = `<div class="bk-links r"><a class="bk-btn" href="${p.url}" target="_blank" rel="noopener">${p.linkText || (p.url === site.behance ? 'See more on Behance' : 'See it on Behance')} ${I.ext}</a><a class="bk-next" href="${next.slug}.html"><span>Next project</span><b>${esc(next.name)} ${ARROW}</b></a></div>`;
-  return head({ title: `${p.name} — ${site.name}`, desc: s.intro, root, page: 'case', share: p, fonts, css: 'brand.css' }) + nav(root, 'work') + '\n' + book({ p, pic, esc, ends, root, bus: busSvg.replace(/href="assets/g, `href="${root}assets`), cmp: cmp.match(/<div class="cmp"[\s\S]*<\/div>/)?.[0] || '', team: `<ul class="p-team r">${(p.team || []).map(([n, r, url]) => `<li><b>${who(n, url)}</b><span>${esc(r)}</span></li>`).join('')}</ul>` }) + '\n</main>' + foot(root);
+  return head({ title: `${p.name} — ${NAME}`, desc: s.intro, root, page: 'case', share: p, fonts, css: 'brand.css' }) + nav(root, 'work') + '\n' + book({ p, pic, esc, ends, root, bus: busSvg.replace(/<image href="assets/g, `<image data-href="${root}assets`), cmp: cmp.match(/<div class="cmp"[\s\S]*<\/div>/)?.[0] || '', team: `<ul class="p-team r">${(p.team || []).map(([n, r, url]) => `<li><b>${who(n, url)}</b><span>${esc(r)}</span></li>`).join('')}</ul>` }) + '\n</main>' + foot(root);
+}
+
+// pictures with an AVIF copy (see images.py) offer it first; the picture marked as most important also starts loading before anything else on the page
+const has = (dir, u) => existsSync(join(OUT, dir, u)), avif = (u) => u.replace(/\.(webp|jpe?g|png)$/, '.avif');
+const attr = (t, n) => t.match(new RegExp(` ${n}="([^"]*)"`))?.[1];
+const COVER = {}; // first picture of each case study, for data-ahead on Home and Work
+function light(file, html) {
+  const dir = dirname(file); let ahead = '', cover = null;
+  html = html.replace(/<img [^>]*>/g, (t) => {
+    const src = attr(t, 'src'), set = attr(t, 'srcset'); if (!src || / data-(img|raw)\b/.test(t) || (!set && !/^(\.\.\/)?(assets|images)\//.test(src))) return t;
+    const list = (set || src).split(', ').map((x) => { const [u, w] = x.split(' '); return [avif(u), w]; }).filter(([u]) => u.endsWith('.avif') && has(dir, u)); if (!list.length || (set && list.length < 2)) return t;
+    const own = list.map((x) => x.filter(Boolean).join(' ')).join(', '), sizes = attr(t, 'sizes');
+    if (/fetchpriority="high"/.test(t)) cover ||= { s: own.replaceAll('../', ''), z: sizes || '100vw', f: src.replace('../', '') };
+    if (/fetchpriority="high"/.test(t)) ahead += `\n<link rel="preload" as="image" type="image/avif" imagesrcset="${own}"${sizes ? ` imagesizes="${sizes}"` : ''} fetchpriority="high">`;
+    if (/ data-late\b/.test(t)) return `<picture><source type="image/avif" data-srcset="${own}">${t.replace(' src=', ' data-src=')}</picture>`; // script.js fills these in when they are near or the page is done
+    return `<picture><source type="image/avif" srcset="${own}"${sizes ? ` sizes="${sizes}"` : ''}>${t}</picture>`;
+  });
+  const c = file.match(/^work\/(.+)\.html$/)?.[1]; if (c && cover) COVER[c] = cover;
+  html = html.replace(/ data-cover="([^"]+)"/g, (_, k) => (COVER[k] ? ` data-ahead="${esc(JSON.stringify(COVER[k]))}"` : ''));
+  return ahead ? html.replace(/(<meta name="viewport"[^>]*>)/, `$1${ahead}`) : html;
 }
 
 function write(file, html) {
+  html = light(file, html);
   const path = join(OUT, file);
   mkdirSync(dirname(path), { recursive: true });
   writeFileSync(path, html);
 }
 
-write('index.html', home());
-write('work.html', work());
 write('about.html', aboutPage());
 write('contact.html', contactPage());
 write('play.html', playPage());
 write('wrapped.html', wrappedPage());
 projects.forEach((p, i) => { write(`work/${p.slug}.html`, caseStudy(p, i)); mkdirSync(join(OUT, 'images', p.slug), { recursive: true }); });
+write('index.html', home()); // after the case studies, because Home and Work get their covers ready
+write('work.html', work());
 mkdirSync(join(OUT, 'images', 'about'), { recursive: true });
 
 // image checklist

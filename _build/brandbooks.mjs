@@ -131,7 +131,7 @@ export function stemmaBook({ p, pic, esc, ends, root }) {
   const word = (c) => mark('sw', '0 0 786 300', 'Stemma Events wordmark', c), arms = (c) => mark('sc', '0 0 286 382', 'Stemma crest', c);
   const both = (c = '') => `<svg class="mk ${c}" viewBox="8 8 790 648" role="img" aria-label="Stemma Events logo">${E(T.outer)}${E(T.inner)}<g class="st-bl">${E(T.bloom)}</g>${E(T.s)}${E(T.word)}${E(T.events)}</svg>`;
   const h = (t) => `<p class="st-tag">${t}</p>`;
-  const cur = `<img src="${root}assets/stemma/curtain.webp" alt="" width="1280" height="1504" decoding="async">`;
+  const cur = `<img src="${root}assets/stemma/curtain.webp" alt="" width="1280" height="1504" fetchpriority="high" decoding="async">`;
   const face = (cls, order, name, sample, use) => `<div class="${cls} pn"><div class="r"><p class="st-tag">${order} typeface</p><p class="nm">${name}</p></div><p class="big r">${sample}</p><p class="abc r" aria-hidden="true">Aa Bb Cc Dd Ee Ff Gg Hh Ii Jj Kk Ll Mm Nn Oo Pp Qq Rr Ss Tt Uu Vv Ww Xx Yy Zz 0123456789</p><p class="use r">${use}</p></div>`;
   return `${defs('stemma')}<main id="main" class="case book stm">
 <section class="st-cover"><div class="st-stage"><h1><span class="sr">Stemma Events, brand identity</span>${both()}</h1><p>Transforming your vision into exceptional experiences</p></div>
@@ -156,7 +156,7 @@ ${facts(p, esc)}</section>
 <section class="st-type">${face('t1', 'Primary', 'Cormorant Infant', 'Events, beautifully executed', 'For headlines and invitations.')}${face('t2', 'Secondary', 'Manrope', 'Let’s plan your next celebration', 'For everything that has to be read quickly.')}${face('t3', 'Tertiary', 'Carattere', 'Our latest event', 'For one or two words at a time. It likes attention.')}</section>
 
 <section class="st-card pn"><div class="r">${h('Business card')}<h2 class="st-h">Two sides to <em>every evening.</em></h2><p>Burgundy for the entrance, cream for the details. Tap the card to turn it over.</p></div>
-<button type="button" class="st-flip r" aria-pressed="false" aria-label="Turn the business card over"><span>${['06', '07'].map((k) => `<img src="${root}images/${p.slug}/${k}-800.webp" srcset="${root}images/${p.slug}/${k}-800.webp 800w, ${root}images/${p.slug}/${k}-1200.webp 1200w" sizes="${HALF}" alt="${k === '06' ? 'Front: the logo and the line Transforming your vision into exceptional experiences' : 'Back: contact details and a QR code'}" width="1500" height="1000" loading="lazy" decoding="async">`).join('')}</span></button></section>
+<button type="button" class="st-flip r" aria-pressed="false" aria-label="Turn the business card over"><span>${['06', '07'].map((k) => `<img${k === '07' ? ' class="bk"' : ''} src="${root}images/${p.slug}/${k}-800.webp" srcset="${root}images/${p.slug}/${k}-800.webp 800w, ${root}images/${p.slug}/${k}-1200.webp 1200w" sizes="${HALF}" alt="${k === '06' ? 'Front: the logo and the line Transforming your vision into exceptional experiences' : 'Back: contact details and a QR code'}" width="1500" height="1000" loading="lazy" decoding="async">`).join('')}</span></button></section>
 <section class="st-pair">${pic('02', HALF)}${pic('03', HALF)}</section>
 
 <section class="st-paper"><div>${pic('04', HALF)}</div><div class="pn"><p class="st-h r">Curating moments. <em>Creating experiences.</em></p></div></section>

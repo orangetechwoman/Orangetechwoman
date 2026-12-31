@@ -76,20 +76,21 @@ export default function tv(root) {
   const go = () => { if (!raf && on && !document.hidden && shows.length) { last = performance.now(); if (still) draw(); else raf = requestAnimationFrame(frame); } };
 
   const fetchShow = ([f, a, b]) => new Promise((ok) => {
-    const im = new Image(); im.onload = () => {
+    const im = new Image(); if (shows.length) im.fetchPriority = 'low'; im.onload = () => {
       const s = { im, a, b, iw: im.width, ih: im.height };
       if (gl) {
         s.tex = gl.createTexture(); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, s.tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, im);
         [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]].forEach((q) => gl.texParameteri(gl.TEXTURE_2D, q[0], q[1]));
       }
       ok(s);
-    }; im.onerror = () => ok(null); im.src = base + f + '.jpg';
+    }; im.onerror = () => ok(null); im.src = base + 'tv' + f + '.webp';
   });
   // switch on as soon as two pictures are here, then slip the rest in without a jump
   (async () => {
     shows = (await Promise.all(cfg.shows.slice(0, 2).map(fetchShow))).filter(Boolean);
     const start = () => { host.appendChild(cv); root.classList.add('on'); go(); };
     if (shows.length) start();
+    if (document.readyState !== 'complete') await new Promise((ok) => addEventListener('load', ok, { once: true })); // the other channels wait for the page's covers
     const rest = (await Promise.all(cfg.shows.slice(2).map(fetchShow))).filter(Boolean); if (!rest.length) return;
     const was = shows.length, i = Math.floor(Math.max(0, clock - 1.1) / HOLD), all = shows.concat(rest);
     if (was) { const cur = i % was, n = all.length; if (cur === was - 1 && was > 1 && (Math.max(0, clock - 1.1) / HOLD) % 1 > 1 - CUT / HOLD) await new Promise((r) => setTimeout(r, CUT * 1000 + 60)); const k = Math.floor(Math.max(0, clock - 1.1) / HOLD); shift = (((k % was) - k) % n + n) % n; }

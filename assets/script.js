@@ -60,6 +60,13 @@
     imgs.forEach(function (im) { io.observe(im); });
   } else imgs.forEach(loadImg);
 
+  // small moving parts wait for the covers: they load when near the screen, or once everything else is in
+  var late = [].slice.call(d.querySelectorAll('img[data-late]')), fill = function (im) { var so = im.previousElementSibling; if (so && so.dataset.srcset) { so.srcset = so.dataset.srcset; so.removeAttribute('data-srcset'); } if (im.dataset.src) { im.src = im.dataset.src; im.removeAttribute('data-src'); } };
+  if (late.length && 'IntersectionObserver' in window) {
+    var lio = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { fill(e.target); lio.unobserve(e.target); } }); }, { rootMargin: '500px' });
+    late.forEach(function (im) { lio.observe(im); }); window.addEventListener('load', function () { late.forEach(fill); });
+  } else late.forEach(fill);
+
   // once the page itself is up, fetch the remaining pictures so none are blank when you scroll fast
   window.addEventListener('load', function () { d.querySelectorAll('.slot img.loaded').forEach(function (im) { im.loading = 'eager'; }); });
 
@@ -72,7 +79,7 @@
     // the gallery comes first, repeats count once
     slots.sort(function (a, b) { return (b.closest('.gal') ? 1 : 0) - (a.closest('.gal') ? 1 : 0); }).forEach(function (s) {
       var im = s.querySelector('img'), k = base(im), i = list.findIndex(function (x) { return x.k === k; });
-      if (i < 0) { i = list.length; var set = im.getAttribute('srcset') || '', big = (set.split(',').pop() || '').trim().split(' ')[0]; list.push({ k: k, im: im, t: s.dataset.t || '', l: s.dataset.l || '', mid: im.getAttribute('src'), big: big || im.getAttribute('src') }); }
+      if (i < 0) { i = list.length; var set = im.getAttribute('srcset') || '', big = (set.split(',').pop() || '').trim().split(' ')[0]; var so = im.previousElementSibling; list.push({ k: k, im: im, av: so && so.nodeName === 'SOURCE' ? so.srcset.split(',').pop().trim().split(' ')[0] : '', t: s.dataset.t || '', l: s.dataset.l || '', mid: im.getAttribute('src'), big: big || im.getAttribute('src') }); }
       s.classList.add('zoomable'); s.tabIndex = 0; s.setAttribute('role', 'button'); s.setAttribute('aria-label', 'Preview: ' + im.alt);
       s.addEventListener('click', function () { show(i, im); box.showModal(); d.documentElement.style.overflow = 'hidden'; });
       s.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); s.click(); } });
@@ -83,11 +90,11 @@
     if (list.length < 2) box.querySelectorAll('.lb-p, .lb-n').forEach(function (b) { b.hidden = true; });
     function size() { var r = +pic.dataset.r || .8, small = innerWidth <= 760, w = Math.min(innerWidth * (small ? .92 : .8), (innerHeight - (small ? 170 : 64)) * r, 1100); pic.style.width = w + 'px'; pic.style.height = w / r + 'px'; return w; }
     function show(i, from) {
-      now = (i + list.length) % list.length; var it = list[now], im = from || it.im, me = now, tag = function (x) { if (x.naturalWidth) { pic.dataset.r = x.naturalWidth / x.naturalHeight; size(); } };
+      now = (i + list.length) % list.length; var it = list[now], im = from || it.im, me = now, av = it.av && /\.avif$/.test(slots[0].querySelector('img').currentSrc), mid = av ? it.mid.replace(/\.webp$/, '.avif') : it.mid, tag = function (x) { if (x.naturalWidth) { pic.dataset.r = x.naturalWidth / x.naturalHeight; size(); } };
       // the small picture is already here, so it shows at once and the sharp one replaces it
-      pic.alt = it.im.alt; cap.innerHTML = '<b></b><span></span>'; cap.firstChild.textContent = it.t; cap.lastChild.textContent = it.l; tag(im); if (!im.naturalWidth) size(); pic.style.background = it.im.style.background; pic.src = im.currentSrc || it.mid;
-      var url = size() * (devicePixelRatio || 1) > 860 ? it.big : it.mid, hi = new Image(); hi.onload = function () { if (me === now) { tag(hi); pic.src = hi.src; } }; hi.src = url;
-      if (list.length > 1) new Image().src = list[(now + 1) % list.length].mid;
+      pic.alt = it.im.alt; cap.innerHTML = '<b></b><span></span>'; cap.firstChild.textContent = it.t; cap.lastChild.textContent = it.l; tag(im); if (!im.naturalWidth) size(); pic.style.background = it.im.style.background; pic.src = im.currentSrc || mid;
+      var url = size() * (devicePixelRatio || 1) > 860 ? (av ? it.av : it.big) : mid, hi = new Image(); hi.onload = function () { if (me === now) { tag(hi); pic.src = hi.src; } }; hi.src = url;
+      if (list.length > 1) { var nx = list[(now + 1) % list.length]; new Image().src = av && nx.av ? nx.mid.replace(/\.webp$/, '.avif') : nx.mid; }
     }
     var shut = function () { box.close(); };
     box.addEventListener('close', function () { d.documentElement.style.overflow = ''; });
@@ -200,11 +207,13 @@
     // pictures are fetched four at a time as the case turns, the smaller file on slow lines, and a side only ever gets one that has arrived
     var net = navigator.connection || {}, slow = net.saveData || /2g|3g/.test(net.effectiveType || '') || (net.downlink && net.downlink < 1.5);
     if (N) items.forEach(function (it) { if (it.m && (slow || root.clientWidth * (window.devicePixelRatio || 1) < 560)) it.s = it.m; });
+    if (N && /\.avif$/.test(faces[0].querySelector('img').currentSrc)) items.forEach(function (it) { if (it.a) it.s = it.s.replace(/\.webp$/, '.avif'); });
     var fetchAhead = function (from) { for (var a = 0; a < 5; a++) { var it = items[(from + a) % N]; if (!it.img) { it.img = new Image(); it.img.decoding = 'async'; it.img.src = it.s; } } };
     var arrived = function (n) { var im = items[n].img; return im && im.complete && im.naturalWidth > 0; };
     var nextUp = function (from) { fetchAhead(from + 1); for (var a = 1; a < 6; a++) if (arrived((from + a) % N)) return (from + a) % N; return (from + 1) % N; };
     var paint = function (k) {
       var f = faces[k], it = items[fi[k]], im = f.querySelector('img');
+      if (im.parentNode.nodeName === 'PICTURE') im.parentNode.replaceWith(im); im.removeAttribute('srcset'); // free the first picture from its list of sizes
       im.src = it.s; im.alt = it.l;
       f.querySelector('.dk-t').textContent = it.l; f.querySelector('.dk-n').textContent = pad(fi[k] + 1);
     };
@@ -289,9 +298,8 @@
     new IntersectionObserver(function (es) { f.classList.toggle('go', es[es.length - 1].isIntersecting); }, { threshold: .05 }).observe(f);
   });
 
-  // Shoplamy: the pieces hop out only while on screen, and each hop tells sound.js
+  // Shoplamy: the pieces hop out only while on screen
   d.querySelectorAll('.pop').forEach(function (p) {
-    p.querySelectorAll('.pop-layer img').forEach(function (im, n) { var say = function () { setTimeout(function () { if (p.classList.contains('go')) p.dispatchEvent(new CustomEvent('snd', { detail: ['pop', n] })); }, 690); }; im.addEventListener('animationstart', say); im.addEventListener('animationiteration', say); });
     if (!('IntersectionObserver' in window)) { p.classList.add('go'); return; }
     new IntersectionObserver(function (es) { p.classList.toggle('go', es[es.length - 1].isIntersecting); }, { threshold: .15 }).observe(p);
   });
@@ -307,7 +315,9 @@
 
   // Koma Wa Ooo bus: drives only while on screen, and tells sound.js when it roars off
   d.querySelectorAll('.bus').forEach(function (bus) {
-    var run = bus.querySelector('.bus-run'), timer = 0;
+    var run = bus.querySelector('.bus-run'), timer = 0, art = bus.querySelector('image[data-href]');
+    var dress = function () { if (art) art.setAttribute('href', art.getAttribute('data-href')); art = null; }; // the posters on its side load when it is near
+    if ('IntersectionObserver' in window) { var by = new IntersectionObserver(function (es) { if (es[es.length - 1].isIntersecting) { by.disconnect(); dress(); } }, { rootMargin: '900px' }); by.observe(bus); } else dress();
     var arm = function (e) { if (e.target !== run) return; clearTimeout(timer); timer = setTimeout(function () { bus.dispatchEvent(new CustomEvent('snd', { detail: 'voom' })); }, 3050); };
     run.addEventListener('animationstart', arm); run.addEventListener('animationiteration', arm);
     var set = function (v) { bus.classList.toggle('go', v); if (!v) clearTimeout(timer); };
@@ -330,6 +340,18 @@
     });
   });
   d.addEventListener('visibilitychange', function () { if (audio) { if (d.hidden) audio.suspend(); else audio.resume(); } });
+
+  // get the next page's cover ready: once a project has been on screen for a moment, or as soon as it is touched or pointed at
+  var lean = (navigator.connection || {}).saveData, warm = function (el) {
+    if (el.warm || lean) return; el.warm = 1; var a = JSON.parse(el.getAttribute('data-ahead')), p = d.createElement('picture'), so = d.createElement('source'), im = new Image();
+    so.type = 'image/avif'; so.sizes = a.z; so.srcset = a.s; p.appendChild(so); p.appendChild(im); im.sizes = a.z; im.src = a.f;
+  };
+  var ahead = d.querySelectorAll('[data-ahead]');
+  ahead.forEach(function (el) { ['pointerdown', 'pointerenter', 'focusin'].forEach(function (n) { el.addEventListener(n, function () { warm(el); }, { passive: true }); }); });
+  if (ahead.length && 'IntersectionObserver' in window) window.addEventListener('load', function () {
+    var io2 = new IntersectionObserver(function (es) { es.forEach(function (e) { clearTimeout(e.target.dwell); if (e.isIntersecting && !e.target.warm) e.target.dwell = setTimeout(function () { warm(e.target); io2.unobserve(e.target); }, 1200); }); }, { threshold: .5 });
+    ahead.forEach(function (el) { io2.observe(el); });
+  });
 
   // work filters
   var grid = d.getElementById('grid');

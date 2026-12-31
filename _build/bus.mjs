@@ -23,7 +23,7 @@ ${win(608, 146)}<g clip-path="url(#busW3)"><path d="M650 158Q650 136 672 131Q696
 <rect x="284" y="194" width="32" height="7" rx="3.5" fill="#2b2527"/>
 <path d="M178 326Q180 246 246 244Q312 246 322 326H312Q302 258 246 256Q192 258 190 326Z" fill="#F4EEE2"/><path d="M190 332Q190 257 246 256Q304 257 304 332Z" fill="#0c0a09"/>
 <path d="M636 332Q636 257 692 256Q750 257 750 332Z" fill="#0c0a09"/>
-<image href="assets/koma-bus-posters.jpg" x="328" y="165" width="266" height="163" preserveAspectRatio="none"/><path d="M461 165V328" stroke="#000" opacity=".25"/>
+<image href="assets/koma-bus-posters.webp" x="328" y="165" width="266" height="163" preserveAspectRatio="none"/><path d="M461 165V328" stroke="#000" opacity=".25"/>
 <path d="M328 212H594M328 262H594" stroke="#fff" opacity=".14" stroke-width="2"/>
 <g stroke="#8a6400" stroke-width="3" opacity=".7"><path d="M768 100V146M776 100V146M784 100V146"/></g>
 <rect x="794" y="236" width="12" height="42" rx="4" fill="#F92424"/><rect x="82" y="254" width="17" height="25" rx="5" fill="#FF8A2B"/><rect x="82" y="226" width="12" height="22" rx="6" fill="#FFF6D0"/>

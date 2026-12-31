@@ -15,7 +15,7 @@ const cl = (x) => Math.max(0, Math.min(1, x)), ez = (x) => { x = cl(x); return x
 
 export default function wood(root) {
   const host = root.querySelector('.wood-host'), cv = document.createElement('canvas'), g = cv.getContext('2d'), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let W = 0, k = 1, raf = 0, on = false, clock = 0, last = 0, ready = false, dust = [];
+  let W = 0, k = 1, raf = 0, on = false, clock = 0, last = 0, ready = false, dust = []; // clock starts with the board already in place, where the still picture shows it
   const board = new Image(), saw = new Image(), url = (f) => new URL('./pako/' + f, import.meta.url).href;
 
   // saw pose: contact point, heel direction (towards the handle) and blade side
@@ -101,7 +101,7 @@ export default function wood(root) {
   };
   const go = () => { if (!raf && on && ready && !document.hidden) { if (still) draw(); else { last = performance.now(); raf = requestAnimationFrame(frame); } } };
   const ld = (im, f) => new Promise((ok, no) => { im.onload = ok; im.onerror = no; im.src = url(f); });
-  Promise.all([ld(board, 'wood.webp'), ld(saw, 'saw.webp')]).then(() => { ready = true; host.appendChild(cv); root.classList.add('on'); draw(); go(); }, () => {});
+  Promise.all([ld(board, 'wood.webp'), ld(saw, 'saw.webp')]).then(() => { ready = true; clock = IN; host.appendChild(cv); root.classList.add('on'); draw(); go(); }, () => {});
   document.addEventListener('visibilitychange', go); addEventListener('resize', () => { if (!raf) draw(); });
   return { play(v) { on = v; go(); }, seek(s) { clock = s; draw(); }, stop() { on = false; cancelAnimationFrame(raf); raf = 0; }, T0, LOOP };
 }

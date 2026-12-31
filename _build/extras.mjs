@@ -12,7 +12,7 @@ const days = ({ root, esc }) => {
   const src = (k) => `${root}images/100-days-of-illustration/${k}-480.webp`, last = DAYS[100];
   return `<div class="xt x-days"><p class="xd-top"><b>100 days</b><span>80+ finished pieces.<br>0 days I felt ready.</span></p>
 <div class="xd-grid">${Array.from({ length: 100 }, (_, i) => { const n = i + 1, d = DAYS[n]; return d ? `<button type="button" data-n="${n}" data-src="${d[0] ? src(d[0]) : ''}" data-t="${esc(d[1])}" data-l="${esc(d[2])}" aria-pressed="${n === 100}" aria-label="Day ${n}">${n}</button>` : `<i style="--k:${n}"></i>`; }).join('')}</div>
-<div class="xd-card" aria-live="polite"><div class="xd-pic"><img src="${src(last[0])}" alt="" loading="lazy">${CUBE}</div><p><span>Day <b class="xd-n">100</b></span><strong>${last[1]}</strong><em>${last[2]}</em></p></div></div>`;
+<div class="xd-card" aria-live="polite"><div class="xd-pic"><img data-raw src="${src(last[0])}" alt="" loading="lazy">${CUBE}</div><p><span>Day <b class="xd-n">100</b></span><strong>${last[1]}</strong><em>${last[2]}</em></p></div></div>`;
 };
 
 const ICON = {
@@ -39,7 +39,7 @@ ${[['4', 'bottles', '#B79AE8'], ['15', 'gummies in each', '#6FC49D'], ['10', 'wi
 
 // Naija Nostalgia: the lemon poster acts itself out. Petrol goes in, the keg moves back, the lid closes, the cord is pulled, the generator comes on (timing in assets/extras.js)
 const SPK = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500H4Z" fill="currentColor"/><path class="on" d="M15 9a4.200 4.200 0 0 1 0 6M17.500 6.500a8 8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round"/><path class="offx" d="m15.500 9.500 5 5m0-5-5 5" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round"/></svg>';
-const lit = ({ root }) => { const g = (n, c = n) => `<img class="g-${c}" src="${root}assets/gen/${n}.webp" alt="" loading="lazy">`;
+const lit = ({ root }) => { const g = (n, c = n) => `<img data-late class="g-${c}" src="${root}assets/gen/${n}.webp" alt="" loading="lazy" fetchpriority="low">`;
   return `<div class="xt x-gen" data-s="0" role="img" aria-label="Animated poster: petrol goes into the small generator, the lid closes and the generator comes on">${g('base')}<i class="g-sh"></i>${g('keg')}
 <div class="g-m">${g('puff', 'puff')}${g('puff', 'puff b')}${g('puff', 'puff c')}${g('gen')}${g('lid')}</div>${g('stream')}${g('bolt0', 'bolt')}${g('bolt1', 'bolt b')}${g('bub1')}${g('bub2')}
 <button type="button" class="snd-btn" aria-pressed="false" aria-label="Sound for the generator">${SPK}</button></div>`; };

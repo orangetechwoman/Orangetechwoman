@@ -54,7 +54,7 @@ export default function box(root) {
   const panel = (w, h, d, side, t, p) => { const m = Array.from({ length: 6 }, (_, i) => (i === side ? mat({ map: t }) : (i ^ 1) === side ? inside : edge)); const x = new Mesh(new BoxGeometry(w, h, d), m); p.add(x); return x; };
 
   const base = panel(W, TH, D, 3, null, spin); base.material[3] = inside; base.material[2] = mat({ color: '#D9485A' });
-  panel(W, H, TH, 4, T('front.jpg'), spin).position.set(0, H / 2, D / 2);
+  panel(W, H, TH, 4, T('front.webp'), spin).position.set(0, H / 2, D / 2);
   panel(W, H, TH, 5, T('back.jpg'), spin).position.set(0, H / 2, -D / 2);
   panel(TH, H, D, 0, T('sidel.jpg'), spin).position.set(W / 2, H / 2, 0);
   panel(TH, H, D, 1, T('sider.jpg'), spin).position.set(-W / 2, H / 2, 0);
@@ -64,14 +64,14 @@ export default function box(root) {
   const X = [[27, 172], [190, 333]], Y = [[27, 111], [130, 212]], holes = [], ux = (v) => (v / 360 - .5) * iw, uy = (v) => (.5 - v / 241) * id; // window edges in tray artwork px
   for (const y of Y) for (const x of X) { const h = new Path(); h.moveTo(ux(x[0]), uy(y[0])); h.lineTo(ux(x[1]), uy(y[0])); h.lineTo(ux(x[1]), uy(y[1])); h.lineTo(ux(x[0]), uy(y[1])); sh.holes.push(h); holes.push([(ux(x[0]) + ux(x[1])) / 2, -(uy(y[0]) + uy(y[1])) / 2]); }
   const tg = new ShapeGeometry(sh), uv = tg.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) / iw + .5, uv.getY(i) / id + .5);
-  const tray = new Mesh(tg, mat({ map: T('tray.jpg'), side: DoubleSide })); tray.rotation.x = -Math.PI / 2; tray.position.y = H - .1; spin.add(tray);
+  const tray = new Mesh(tg, mat({ map: T('tray.webp'), side: DoubleSide })); tray.rotation.x = -Math.PI / 2; tray.position.y = H - .1; spin.add(tray);
 
   const bottles = KIT.map((k, i) => { const p = new Group(), b = bottle(k); b.rotation.order = 'YXZ'; p.rotation.order = 'YXZ'; p.add(b); b.rotation.set(-.72, 0, -Math.PI / 2); p.position.set(holes[i][0], .27, holes[i][1]); // lying in its window, label up
     spin.add(p); return p; });
 
   // lid, hinged on the logo wall; tuck flap and rounded ears hinged on the lid
   const lid = new Group(); lid.position.set(0, H + TH / 2, -D / 2); spin.add(lid);
-  panel(W, TH, D, 2, T('lid.jpg', Math.PI), lid).position.set(0, 0, D / 2);
+  panel(W, TH, D, 2, T('lid.webp', Math.PI), lid).position.set(0, 0, D / 2);
   const tuck = new Group(); tuck.position.set(0, 0, D); lid.add(tuck); panel(W - .08, TH * .7, .44, 2, T('tuck.jpg', Math.PI), tuck).position.z = .22;
   const ears = [['earl.webp', 1], ['earr.webp', -1]].map(([f, s]) => { const e = new Group(); e.position.set(s * (W / 2 - .02), 0, D / 2); lid.add(e); const t = T(f, Math.PI), q = .46, a = new Mesh(new PlaneGeometry(q, D - .06), mat({ map: t, transparent: true, alphaTest: .5 })), b = new Mesh(new PlaneGeometry(q, D - .06), mat({ color: IN, alphaMap: null, map: null, transparent: true, side: DoubleSide })); a.material.side = DoubleSide; a.rotation.x = -Math.PI / 2; a.position.x = s * q / 2; e.add(a); b.visible = false; e.userData.s = s; return e; });
 
