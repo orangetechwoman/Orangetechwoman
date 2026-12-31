@@ -30,6 +30,15 @@ D = {
   AD: ('linear-gradient(120deg,#F382AD,#E4548C)', ''.join(card(I(AD, n), 262, 560 + 284 * (i % 3), -96 + 344 * (i // 3) + [0, -90, 40][i % 3], -8, 22) for i, n in enumerate(['01', '03', '09', 'cover', '06', '11', '10', '05', '13'])) + f'<img src="{A("fcl-logo.webp")}" style="position:absolute;left:92px;top:126px;width:350px">'),
   'pako': ('#B08F74', ''),
 }
+def play():  # the game: an orange with one slice flying off, and the knife
+    import math, re
+    src = open(R + '/_build/build.mjs').read(); a = lambda d, r: (200 + math.sin(math.radians(d)) * r, 200 - math.cos(math.radians(d)) * r); P = lambda d, r: '%.1f %.1f' % a(d, r)
+    flesh = ''.join(f'<path d="M{P(i*36+18,14)}L{P(i*36+5,98)}Q{P(i*36+18,110)} {P(i*36+31,98)}Z"/>' for i in range(10))
+    fr = f'<circle cx="200" cy="200" r="122" fill="#FF6500"/><circle cx="200" cy="200" r="111" fill="#FFE3BD"/><g fill="#FF8200" stroke="#FF8200" stroke-width="6" stroke-linejoin="round">{flesh}</g>'
+    cut = f'M200 200L{P(72,130)}A130 130 0 0 1 {P(108,130)}Z'; rest = f'M200 200L{P(108,130)}A130 130 0 1 1 {P(72,130)}Z'
+    kn = '<path d="M193 74V40Q193 34 200 34Q207 36 207 44V66Q206 82 199 92Q194 84 193 74Z" fill="#fff"/><path d="M193 74V40Q193 34 200 34V91Q194 84 193 74Z" fill="#DDE1E4"/><rect x="192" y="3" width="16" height="34" rx="6" fill="#5B1226"/><circle cx="200" cy="13" r="2" fill="#FF6500"/><circle cx="200" cy="25" r="2" fill="#FF6500"/>'
+    return f'<svg viewBox="0 0 400 210" width="1200" height="630" style="position:absolute;inset:0"><defs><clipPath id="c"><path d="{cut}"/></clipPath><clipPath id="r"><path d="{rest}"/></clipPath></defs><g transform="translate(168 112) scale(.62) translate(-200 -200)"><g clip-path="url(#r)">{fr}</g><g transform="translate(54 6) rotate(7 200 200)"><g clip-path="url(#c)">{fr}</g></g></g><g transform="translate(212 88) rotate(60) scale(1.25) translate(-200 -92)">{kn}</g></svg>'
+D['play'] = ('#0C0A09', play())
 def pako():  # the split chair, with its two backgrounds stretched out to the sides
     m = Image.open(R + '/images/pako/08.jpg').convert('RGB'); m = m.resize((820, round(m.height * 820 / m.width)), Image.LANCZOS); y = 196; m = m.crop((0, y, 820, y + 630)); W = Image.new('RGB', (1200, 630))
     W.paste(m.crop((0, 0, 24, 630)).resize((190, 630), Image.BICUBIC), (0, 0)); W.paste(m.crop((796, 0, 820, 630)).resize((190, 630), Image.BICUBIC), (1010, 0)); W.paste(m, (190, 0)); W.save('/tmp/pako_bg.png'); return 'file:///tmp/pako_bg.png'

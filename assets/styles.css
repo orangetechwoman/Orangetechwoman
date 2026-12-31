@@ -615,7 +615,14 @@ main { position: relative; z-index: 1; background: var(--bg); }
 @keyframes g-pop { 0% { opacity: 0; transform: scale(.5) rotate(-6deg); } 25%, 65% { opacity: 1; transform: rotate(-4deg); } 100% { opacity: 0; transform: translateY(-18px) rotate(-4deg); } }
 .game.over .g-say { opacity: 1; transform: rotate(-4deg); }
 .g-hint { min-height: 3em; max-width: 26em; font: 400 .86rem/1.5 var(--f-serif); }
-.g-btn { margin-top: 10px; } .playing .g-btn { visibility: hidden; }
+.g-act { display: flex; gap: 10px; min-height: 46px; margin-top: 10px; justify-content: center; } .playing .g-btn { display: none; } .g-act [hidden] { display: none; } .over .g-act:has(.g-juicer:not([hidden])) { flex-direction: row-reverse; }
+.g-two { visibility: hidden; } .two .g-two { visibility: visible; } .two .g-one { display: none; } .two .g-lives { visibility: hidden; }
+.g-rail { stroke: rgba(255, 255, 255, .3); stroke-width: 3; stroke-dasharray: 2 10; stroke-linecap: round; } .g-lid { opacity: 0; transform: translateY(-60px); transition: transform .3s cubic-bezier(.3,1.6,.5,1), opacity .2s; } .blending .g-lid { opacity: 1; transform: none; } .blending .g-hang, .blending .g-rail, .glass .g-hang, .glass .g-rail { display: none; }
+.g-juice { transition: transform .18s; } .g-pour { transition: transform 1.3s cubic-bezier(.4,0,.3,1) .25s; } .g-wave { animation: g-wave 1.4s linear infinite; } @keyframes g-wave { to { transform: translateX(-40px); } }
+.g-pile g g { transition: transform .12s; } .g-pile { transition: opacity .15s; }
+.g-blend.bump { animation: g-bump .25s; } @keyframes g-bump { 40% { transform: translateY(6px); } } .g-blend.buzz { animation: g-buzz .16s; } @keyframes g-buzz { 25% { transform: translate(-5px, 1px); } 75% { transform: translate(5px, -1px); } }
+.g-glass { display: none; } .glass .g-blend { display: none; } .glass .g-glass { display: block; animation: g-in .5s cubic-bezier(.2,1.3,.4,1); } @keyframes g-in { from { transform: translateY(40px); opacity: 0; } }
+.game.glass .g-say { place-items: end center; font-size: clamp(2rem, 7vw, 2.9rem); }
 .go-play { position: relative; display: inline-flex; align-items: center; min-height: 48px; margin: 34px 0 4px 22px; padding: 0 24px 0 44px; color: #fff; border: 1.5px solid #fff; border-radius: 99px; transition: background .2s, color .2s; }
 .go-play svg { position: absolute; left: -24px; top: 50%; width: 56px; height: 56px; margin-top: -28px; overflow: visible; animation: gp-rock 3.2s ease-in-out infinite; }
 .gp-cut { transform-origin: 200px 200px; animation: gp-cut 3.2s cubic-bezier(.3,1.4,.5,1) infinite; }

@@ -70,8 +70,8 @@ function head({ title, desc, root, page, fonts = '', css = '', theme = '#0C0A09'
 <meta property="og:site_name" content="${NAME}">
 <meta name="application-name" content="${NAME}">
 <meta name="apple-mobile-web-app-title" content="${NAME}">${page === 'home' ? `\n<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebSite', name: NAME, alternateName: site.name, url: site.home + '/' })}</script>` : ''}
-${share ? `<meta property="og:url" content="${site.home}/work/${share.slug}">
-<link rel="canonical" href="${site.home}/work/${share.slug}">
+${share ? `<meta property="og:url" content="${site.home}/${share.path || `work/${share.slug}`}">
+<link rel="canonical" href="${site.home}/${share.path || `work/${share.slug}`}">
 ` : ''}<meta property="og:image" content="${sp.src}">
 <meta property="og:image:type" content="image/${sp.type}">
 <meta property="og:image:width" content="1200">
@@ -285,21 +285,27 @@ ${site.deck.map((d, i) => `<div class="dcard c${i + 1}" role="group" tabindex="0
 function playPage() {
   const root = '';
   const mini = '<svg viewBox="0 0 44 44" aria-hidden="true"><path d="' + JSON.parse(readFileSync(new URL('./logo.json', import.meta.url))).mark + '"/></svg>';
-  return head({ title: `Slice the orange — ${NAME}`, desc: 'A tiny one-tap game by orangetechwoman: slice the orange when the knife crosses the marked piece.', root, page: 'play' }) + nav(root, 'play') + `
+  return head({ title: `Slice the orange — ${NAME}`, desc: 'A tiny game by orangetechwoman: slice the orange, then blend your slices into juice.', root, page: 'play', share: { slug: 'play', name: 'An orange and a knife', path: 'play' } }) + nav(root, 'play') + `
 <main id="main">
 <section class="wrap game" id="game">
-<div class="g-top"><h1 class="serif">Slice the orange</h1><div class="g-lives" aria-hidden="true">${mini.repeat(3)}</div></div>
+<div class="g-top"><h1 class="serif g-title">Slice the orange</h1><div class="g-lives" aria-hidden="true">${mini.repeat(3)}</div></div>
 <div class="g-nums"><p class="tally"><b class="g-score">00</b><span>Points</span></p><p class="g-max">Best <b class="g-best">00</b></p></div>
 <div class="g-stage">
-<svg viewBox="0 0 400 400" role="img" aria-label="An orange with a knife circling it"><defs><g id="gFruit">${FRUIT}</g><clipPath id="gCut"><path class="g-cut" d=""/></clipPath></defs>
-<g class="g-fruit"><use href="#gFruit"/></g><path class="g-hole" d="" fill="#0C0A09"/>
+<svg viewBox="0 0 400 400" role="img" aria-label="An orange with a knife circling it"><defs><g id="gFruit">${FRUIT}</g><clipPath id="gCut"><path class="g-cut" d=""/></clipPath><clipPath id="gSeg"><path d="M200 200L200 77A123 123 0 0 1 272.300 100.500Z"/></clipPath><g id="gSlice"><g transform="rotate(-18 200 200)"><g clip-path="url(#gSeg)"><use href="#gFruit"/></g></g></g><clipPath id="gJar"><path d="M134 158H266L248 312H152Z"/></clipPath><clipPath id="gGlass"><path d="M138 130H262L244 352Q243 360 235 360H165Q157 360 156 352Z"/></clipPath></defs>
+<g class="g-one"><g class="g-fruit"><use href="#gFruit"/></g><path class="g-hole" d="" fill="#0C0A09"/>
 <path class="g-mark" d="" style="display:none"/>
 <g class="g-piece"><g clip-path="url(#gCut)"><use href="#gFruit"/></g></g>
-<g class="g-knife"><path d="M200 86L193 78V40Q193 34 200 34Q207 36 207 44V78Z" fill="#fff"/><path d="M200 86L193 78V40Q193 34 200 34Z" fill="#DDE1E4"/><rect x="192" y="3" width="16" height="34" rx="6" fill="#5B1226"/><circle cx="200" cy="13" r="2" fill="#FF6500"/><circle cx="200" cy="25" r="2" fill="#FF6500"/></g></svg>
+<g class="g-knife"><path d="M200 86L193 78V40Q193 34 200 34Q207 36 207 44V78Z" fill="#fff"/><path d="M200 86L193 78V40Q193 34 200 34Z" fill="#DDE1E4"/><rect x="192" y="3" width="16" height="34" rx="6" fill="#5B1226"/><circle cx="200" cy="13" r="2" fill="#FF6500"/><circle cx="200" cy="25" r="2" fill="#FF6500"/></g></g>
+<g class="g-two"><path class="g-rail" d="M40 8H360"/><g class="g-hang"></g>
+<g class="g-blend"><path d="M268 176H292Q306 176 304 190L298 262Q297 274 284 274H256" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<g clip-path="url(#gJar)"><rect x="120" y="150" width="160" height="170" fill="#1B1613"/><g class="g-juice"><path class="g-wave" d="M60 6Q80 -6 100 6T140 6T180 6T220 6T260 6T300 6T340 6V240H60Z" fill="#FF8200"/></g><g class="g-pile"></g></g>
+<path d="M130 154L151 312H249L270 154" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path class="g-lid" d="M124 140H276V156H124ZM184 126H216V140H184Z" fill="#5B1226"/>
+<path d="M146 316H254L270 380Q272 392 260 392H140Q128 392 130 380Z" fill="#5B1226"/><circle cx="200" cy="354" r="17" fill="#3C0016"/><circle class="g-knob" cx="200" cy="354" r="12" fill="#FF6500"/></g>
+<g class="g-glass"><g clip-path="url(#gGlass)"><rect x="130" y="120" width="140" height="250" fill="#1B1613"/><g class="g-pour"><path class="g-wave" d="M60 6Q80 -6 100 6T140 6T180 6T220 6T260 6T300 6T340 6V280H60Z" fill="#FF8200"/></g></g><path d="M222 330L252 60L290 44" fill="none" stroke="#F92424" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M134 128L155 352Q156 364 168 364H232Q244 364 245 352L266 128" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><use href="#gFruit" transform="translate(82 74) scale(.27)"/></g></g></svg>
 <p class="g-say" aria-hidden="true"></p>
 </div>
-<p class="g-hint">Tap when the knife crosses the marked slice. Hit the middle for double.</p>
-<button class="btn btn-tang g-btn" type="button">Start slicing ${I.arrow}</button>
+<p class="g-hint">Tap when the knife crosses the marked slice. Get 10 slices to make juice.</p>
+<div class="g-act"><button class="btn btn-tang g-btn" type="button">Start slicing ${I.arrow}</button><button class="btn btn-white g-juicer" type="button" hidden>Make juice</button></div>
 <p class="sr-only g-live" role="status"></p>
 </section>
 </main>` + foot(root, false);
