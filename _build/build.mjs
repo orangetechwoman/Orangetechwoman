@@ -386,12 +386,27 @@ function caseStudy(p, i) {
   const dark = (h) => { const [r, g, b] = [1, 3, 5].map((x) => parseInt(h.slice(x, x + 2), 16)); return r * .3 + g * .59 + b * .11 < 140; };
   const colours = !s.colours ? '' : `<section class="wrap colours">${head2('Colour, squeezed', W.shades)}<div class="sw" style="--n:${s.colours.length}">${s.colours.map(([hex, name]) => `<div class="swatch" style="--c:${hex};--t:${dark(hex) ? '#fff' : '#0C0A09'}"><i class="art" aria-hidden="true"><b></b></i><div><h3>${esc(name)}</h3><span>${hex}</span></div></div>`).join('')}</div></section>`;
   // a big body of work in chapters: a wall of pictures (the first one larger), a swipe strip, and posts that swipe like the real thing
-  const wall = ([name, ks]) => `${name ? `<h3 class="fs-h">${esc(name)}</h3>` : ''}<div class="gal fs-wall">${ks.map((k, n) => `<figure>${pic(k, { ar: '4/5', cls: 'tile', sizes: n ? '(max-width: 700px) 31vw, 300px' : '(max-width: 700px) 31vw, 620px' })}<figcaption>${esc(s.caps[k][0])}</figcaption></figure>`).join('')}</div>`;
+  const wall = ([name, ks]) => `${name ? `<h3 class="fs-h">${esc(name)}</h3>` : ''}<div class="gal fs-wall">${ks.map((k, n) => `<figure>${pic(k, { ar: '4/5', cls: 'fs-t', sizes: n ? '(max-width: 700px) 31vw, 300px' : '(max-width: 700px) 31vw, 620px' })}<figcaption>${esc(s.caps[k][0])}</figcaption></figure>`).join('')}</div>`;
   const NAV = (n) => `<span class="fs-nav"><button type="button" data-go="-1" aria-label="${esc(n)}, back">${ARROW}</button><button type="button" data-go="1" aria-label="${esc(n)}, next">${ARROW}</button></span>`;
-  const slides = (ks, cls, sizes) => `<div class="${cls}" data-swipe>${ks.map((k) => pic(k, { ar: '4/5', cls: 'tile', sizes })).join('')}</div>`;
-  const sets = (s.sets || []).map((c) => `<section class="wrap fs"><h2 class="fs-head"><img src="${root}assets/fcl-heads/${c.head}.webp" alt="${esc(c.title)}" width="1559" height="744" loading="lazy" decoding="async"></h2>
-${c.strip ? `<div class="fs-strip"><div class="fs-say"><h3 class="fs-h">${esc(c.strip[0])}</h3><p>${esc(c.strip[1])}</p>${NAV(c.strip[0])}</div>${slides(c.strip[2], 'fs-track', '(max-width: 700px) 46vw, 290px')}</div>` : ''}${c.posts ? `<div class="fs-posts">${c.posts.map(([t, l, ks]) => `<article class="fs-post"><header><i aria-hidden="true">fc</i><h3>${esc(t)}</h3>${NAV(t)}</header>${slides(ks, 'fs-slides', '(max-width: 700px) 46vw, 300px')}<p class="fs-dots" aria-hidden="true">${ks.map((_, n) => `<i${n ? '' : ' class="on"'}></i>`).join('')}</p><p class="fs-line">${esc(l)}</p></article>`).join('')}</div>` : ''}${c.walls.map(wall).join('')}</section>`).join('\n');
+  const slides = (ks, cls, sizes) => `<div class="${cls}" data-swipe>${ks.map((k) => pic(k, { ar: '4/5', cls: 'fs-t', sizes })).join('')}</div>`;
+  // one product, its ads on one coloured card. The cards stack over each other while you scroll
+  const group = ([t, l, c, ks], n) => `<article class="fs-card" style="--c:${c};--i:${n}"><div class="fs-say"><h3 class="fs-h">${esc(t)}</h3><p>${esc(l)}</p>${NAV(t)}</div>${slides(ks, 'fs-track', '(max-width: 700px) 62vw, 300px')}</article>`;
+  const setList = (s.sets || []).map((c) => `<section class="wrap fs"><h2 class="fs-head"><img src="${root}assets/fcl-heads/${c.head}.webp" alt="${esc(c.title)}" width="1559" height="744" loading="lazy" decoding="async"></h2>${c.lead ? `<p class="fs-lead">${esc(c.lead)}</p>` : ''}
+${c.groups ? `<div class="fs-cards">${c.groups.map(group).join('')}</div>` : ''}${c.strip ? `<div class="fs-strip"><div class="fs-say"><h3 class="fs-h">${esc(c.strip[0])}</h3><p>${esc(c.strip[1])}</p>${NAV(c.strip[0])}</div>${slides(c.strip[2], 'fs-track', '(max-width: 700px) 46vw, 290px')}</div>` : ''}${c.posts ? `<div class="fs-posts">${c.posts.map(([t, l, ks]) => `<article class="fs-post"><header><i aria-hidden="true">fc</i><h3>${esc(t)}</h3>${NAV(t)}</header>${slides(ks, 'fs-slides', '(max-width: 700px) 46vw, 300px')}<p class="fs-dots" aria-hidden="true">${ks.map((_, n) => `<i${n ? '' : ' class="on"'}></i>`).join('')}</p><p class="fs-line">${esc(l)}</p></article>`).join('')}</div>` : ''}${c.walls.map(wall).join('')}</section>`), sets = setList.join((W.band || ''));
   const gallery = s.sets ? sets : s.order ? `<section class="wrap gallery">${sectionHead(p.galleryTitle, '')}<div class="gal" style="--gd:${s.cols[0]};--gm:${s.cols[1]}">${s.order.map((k) => `<figure>${pic(k, { ar: s.galAr || p.galAr || p.ar || '3/4', cls: 'mini' })}<figcaption>${esc(s.caps[k][0])}</figcaption></figure>`).join('')}</div></section>` : '';
+  // campaigns: a few pictures that belong together, each kind laid out like its own idea
+  const campaign = (c) => {
+    const P = (k, o = {}) => pic(k, { cls: 'pc-p', sizes: '(max-width: 700px) 74vw, 420px', ...o });
+    const body = {
+      doors: () => `<div class="pc-cal"><p class="pc-sign"><b>${esc(c.sign[0])}</b><span>${esc(c.sign[1])}</span></p>${c.pics.map((k, n) => `<div class="pc-door" style="--n:${n}">${P(k, { ar: '10/13', sizes: '(max-width: 700px) 31vw, 300px' })}<i class="pc-lid" aria-hidden="true"></i></div>`).join('')}</div>`,
+      strip: () => `<div class="pc-strip">${c.pics.map((k) => P(k, { ar: '4/5' })).join('')}</div>`,
+      memes: () => `<div class="pc-memes">${c.pics.map((k) => P(k, { ar: '4/5' })).join('')}</div>`,
+      mail: () => `<div class="pc-mail">${c.pics.map((k) => P(k, { ar: '4/5' })).join('')}</div>`,
+      tv: () => `<div class="pc-tv" role="group" aria-label="${esc(c.title)}"><div class="pc-scr">${c.pics.map((k, n) => `<div class="pc-ch${n ? '' : ' on'}"${n ? ' inert' : ''}>${P(k, { ar: '4/5', sizes: '(max-width: 700px) 88vw, 480px' })}</div>`).join('')}<i class="pc-fuzz" aria-hidden="true"></i></div><div class="pc-knobs"><button type="button" class="pc-next">Next channel ${ARROW}</button><span aria-hidden="true">${c.pics.map((_, n) => `<i${n ? '' : ' class="on"'}></i>`).join('')}</span></div></div>`,
+    }[c.kind]();
+    return `<section class="wrap pc k-${c.kind}"><div class="pc-say">${head2(c.tag, c.title)}<p>${esc(c.text)}</p></div>${body}</section>${c.after ? W.band || '' : ''}`;
+  };
+  const campaigns = (s.campaigns || []).map(campaign).join('\n');
   // a project with several products gets a chapter for each: gradient opener, the idea, its two colours, then rows of pictures that share one height
   const chapters = (s.chapters || []).map((c, n) => {
     const rows = (rs) => `<section class="wrap ch-rows">${rs.map((r) => { const all = r.reduce((a, k) => a + DIMS[`${p.slug}/${k}`][0] / DIMS[`${p.slug}/${k}`][1], 0); return `<div class="ch-row">${r.map((k) => { const [w, h] = DIMS[`${p.slug}/${k}`]; return `<figure style="--g:${(w / h).toFixed(3)}">${pic(k, { sizes: `(max-width: 700px) 92vw, ${Math.round(94 * w / h / all)}vw` })}<figcaption><b>${esc(s.caps[k][0])}</b></figcaption></figure>`; }).join('')}</div>`; }).join('')}</section>`;
@@ -412,7 +427,7 @@ ${c.strip ? `<div class="fs-strip"><div class="fs-say"><h3 class="fs-h">${esc(c.
 ${pic(hero, { first: true })}
 </div></section>
 <section class="wrap overview"><div class="cards">${p.meta.map(([k, v, url]) => `<div class="mcard"><span class="eyebrow">${esc(k)}</span><b>${who(v, url)}</b></div>`).join('')}</div></section>
-${peel}${cmp}${s.chapters ? chapters : juice + (W.band || '')}${colours}${gallery}${pips}${team}${band}
+${peel}${cmp}${s.chapters ? chapters : s.sets ? gallery : juice + (campaigns || W.band || '')}${colours}${s.sets ? '' : gallery}${pips}${team}${band}
 <section class="wrap"><a class="next" href="${next.slug}.html"><span class="eyebrow">Next project</span><span class="row2"><span class="display">${esc(next.name)}</span>${ARROW}</span></a></section>
 </main>` + foot(root).replace('</body>', `<script type="module" src="${root}assets/extras.js"></script>\n</body>`);
 }

@@ -153,7 +153,7 @@ export const projects = [
     blurb: 'Ongoing designs for a bistro and grills: sales, menus and announcements, all loud and all hungry.',
     title: 'PLATTER BISTRO, SERVED HOT.', accent: 'SERVED HOT.',
     intro: 'Promotional designs for Platter Bistro: loud red, glossy food and headlines you can read from across the room.',
-    meta: [['My role', 'Graphic designer'], ['Type', 'Promotional posters'], ['Tools', 'Adobe tools, Figma'], ['Deliverables', 'Posters, menus, announcements']],
+    meta: [['My role', 'Graphic designer'], ['Type', 'Promotional posters'], ['Tools', 'Adobe tools, Figma'], ['Deliverables', 'Posters, campaigns, menus']],
     brief: ['The brief', 'Sales, weekly menus, events and holiday notices, all in a feed full of other food. Every design had to say its one thing fast and still look like Platter.'],
     answer: ['My answer', 'One loud kit: mostly red fields, big tight headlines, yellow stickers and close-up food, with small vector extras like pepper and onion rings floating around.'],
     quote: 'One message, said loudly.',

@@ -46,7 +46,7 @@ if (st) { const s = all('.xs-s', st), bars = all('.xs-bars b', st), bag = q('.xs
 all('[data-in]').forEach((el) => calm ? el.classList.add('in') : new IntersectionObserver((e) => { const v = e[e.length - 1]; if (v.intersectionRatio > .55) el.classList.add('in'); else if (!v.isIntersecting) el.classList.remove('in'); }, { threshold: [0, .6] }).observe(el));
 
 // Fresh Cookie Lab: posts and the quiz swipe, with arrows for a mouse and dots that follow
-all('[data-swipe]').forEach((t) => { const box = t.closest('.fs-post, .fs-strip'), dots = all('.fs-dots i', box), go = all('[data-go]', box); let raf = 0;
+all('[data-swipe]').forEach((t) => { const box = t.closest('.fs-post, .fs-strip, .fs-card'), dots = all('.fs-dots i', box), go = all('[data-go]', box); let raf = 0;
   const step = () => (t.children[1] ? t.children[1].offsetLeft - t.children[0].offsetLeft : t.clientWidth);
   const see = () => { raf = 0; const at = Math.round(t.scrollLeft / step()), end = t.scrollLeft + t.clientWidth >= t.scrollWidth - 4; dots.forEach((d, i) => d.classList.toggle('on', i === at)); if (go[0]) { go[0].disabled = t.scrollLeft < 4; go[1].disabled = end; } };
   go.forEach((b) => b.addEventListener('click', () => t.scrollBy({ left: b.dataset.go * step() * Math.max(1, Math.floor(t.clientWidth / step() - .4)), behavior: 'smooth' })));
@@ -82,3 +82,14 @@ if (!calm) all('.gallery .gal, .fs-wall').forEach((gal) => {
   new IntersectionObserver((es) => { on = es[es.length - 1].isIntersecting; }, { threshold: .2 }).observe(box);
   build(); [phone, wide].forEach((m) => m.addEventListener('change', build));
 });
+
+// Platter: December's doors open when the calendar comes into view, and the old TV changes channel by itself
+all('.pc-cal').forEach((c) => { if (calm) return; const o = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { c.classList.add('go'); o.disconnect(); } }, { threshold: .25 }); o.observe(c); });
+all('.pc-tv').forEach((tv) => { const ch = all('.pc-ch', tv), dots = all('.pc-knobs i', tv), scr = q('.pc-scr', tv); let at = 0, on = false, over = false, t = 0;
+  const to = (n) => { ch[at].classList.remove('on'); ch[at].inert = true; at = n % ch.length; ch[at].classList.add('on'); ch[at].inert = false; dots.forEach((x, i) => x.classList.toggle('on', i === at)); if (!calm) { scr.classList.remove('sw'); void scr.offsetWidth; scr.classList.add('sw'); } };
+  const tick = () => { clearTimeout(t); if (!calm) t = setTimeout(() => { const im = q('img', ch[(at + 1) % ch.length]); if (on && !over && !d.hidden && !q('dialog[open]') && im.complete && im.naturalWidth) to(at + 1); tick(); }, 2600); };
+  all('img', tv).forEach((i) => { i.loading = 'eager'; }); q('.pc-next', tv).addEventListener('click', () => { to(at + 1); tick(); }); scr.addEventListener('pointerover', (e) => { over = e.pointerType === 'mouse'; }); scr.addEventListener('pointerleave', () => { over = false; });
+  seen(scr, (v) => { on = v; }); tick();
+});
+// Fresh Cookie Lab: no arrows on a card when everything already fits
+all('.fs-card').forEach((c) => { const t = q('.fs-track', c), see = () => c.classList.toggle('fits', t.scrollWidth <= t.clientWidth + 4); new ResizeObserver(see).observe(t); });
