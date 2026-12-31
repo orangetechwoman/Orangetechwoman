@@ -4,26 +4,36 @@ const mod = (a, n) => ((a % n) + n) % n;
 export default function pool(root) {
   const d = document, stage = root.querySelector('.pool-stage'), data = JSON.parse(root.querySelector('script').textContent), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const all = []; for (let r = 0; r < 8; r++) data.forEach((c) => { if (c[r]) all.push(c[r]); });
-  const ball = d.createElement('div'), shade = d.createElement('div'), DEG = Math.PI / 180, FAR = 3; // FAR: how many radiuses away the eye is
-  ball.className = 'ball'; shade.className = 'ball-shade'; stage.append(ball, shade);
-  let R = 0, W = 0, H = 0, tiles = [], rest = [], kind = '', yaw = 0, pitch = -.12, vy = 0, vp = 0, grow = calm ? 1 : .4, gv = 0, on = false, raf = 0, last = 0, drag = null, dealt = false, sy = scrollY;
+  const disc = d.createElement('div'), ball = d.createElement('div'), shade = d.createElement('div'), DEG = Math.PI / 180, FAR = 3; // FAR: how many radiuses away the eye is
+  disc.className = 'ball-disc'; ball.className = 'ball'; shade.className = 'ball-shade'; stage.append(disc, ball, shade);
+  let R = 0, gap = 13, W = 0, H = 0, tiles = [], rest = [], kind = '', yaw = 0, pitch = -.12, vy = 0, vp = 0, grow = calm ? 1 : .4, gv = 0, on = false, raf = 0, last = 0, drag = null, dealt = false, sy = scrollY;
 
-  const dress = (i, t) => { i.t = t; i.el.t = t; i.el.style.background = t.c; i.el.classList.remove('in'); i.im.removeAttribute('src'); i.src = false; shape(i); };
-  const shape = (i) => { const w = i.w, h = Math.min(w * 1.25, w / i.t.r); i.el.style.cssText += `;width:${w}px;height:${h}px;margin:${-h / 2}px 0 0 ${-w / 2}px;transform:rotateY(${i.lon}rad) rotateX(${i.lat}rad) translateZ(${R}px)`; };
+  const dress = (i, t) => { i.t = t; i.el.t = t; i.pane.style.background = t.c; i.el.classList.remove('in'); i.im.removeAttribute('src'); i.src = false; };
+  // Every tile is one pane of the ball: a row's panes meet edge to edge, then each is trimmed by half a gap all round, so the space between them is the same everywhere (cut on the inner pane, so it is drawn once and the ball turns smoothly). Pictures are cropped to fit.
+  const shape = (i) => {
+    const A = i.lat - i.dl / 2, B = i.lat + i.dl / 2, half = Math.PI / i.n, ra = R * Math.cos(A) * Math.cos(half), rb = R * Math.cos(B) * Math.cos(half), ya = R * Math.sin(A), yb = R * Math.sin(B);
+    const L = Math.hypot(ra - rb, yb - ya), wa = R * Math.cos(A) * Math.sin(half), wb = R * Math.cos(B) * Math.sin(half), g = gap / 2, k = (wa - wb) / L, side = g * Math.hypot(1, k); // wa, wb: half widths at the bottom and top
+    const W2 = Math.max(wa, wb), at = (y) => wb + k * y - side, t = at(g), u = at(L - g), P = [[W2 - t, g], [W2 + t, g], [W2 + u, L - g], [W2 - u, L - g]], rad = Math.min(R * .035, t * .7, u * .7);
+    let path = ''; P.forEach((c, n) => { const to = (q) => { const l = Math.hypot(q[0] - c[0], q[1] - c[1]); return `${(c[0] + (q[0] - c[0]) * rad / l).toFixed(1)} ${(c[1] + (q[1] - c[1]) * rad / l).toFixed(1)}`; }; path += `${n ? 'L' : 'M'}${to(P[(n + 3) % 4])}Q${c[0].toFixed(1)} ${c[1].toFixed(1)} ${to(P[(n + 1) % 4])}`; });
+    const e = i.el.style; e.width = W2 * 2 + 'px'; e.height = L + 'px'; e.margin = `${-L / 2}px 0 0 ${-W2}px`; i.pane.style.clipPath = `path('${path}Z')`;
+    e.transform = `rotateY(${i.lon}rad) translate3d(0,${-(ya + yb) / 2}px,${(ra + rb) / 2}px) rotateX(${Math.atan2(ra - rb, yb - ya)}rad)`;
+  };
   const load = (i) => { i.src = true; i.im.onerror = () => { i.im.onerror = null; i.im.src = `assets/pool/${i.t.f}.webp`; }; i.im.src = `assets/pool/${i.t.f}.avif`; };
   const size = () => {
     W = stage.clientWidth; H = stage.clientHeight; const phone = W < 700, D = phone ? W * 1.02 : Math.min(W * .94, H * .97), k = phone ? 'p' : 'd';
     R = D / 2 * Math.sqrt((FAR + 1) ** 2 - 1) / FAR; // the radius that looks D wide from there
-    const n = phone ? 12 : 18, step = phone ? 35 : 23.5, w = 2 * Math.PI * R / n * .925;
+    gap = phone ? 9 : 13;
     if (k !== kind) {
       kind = k; ball.textContent = ''; tiles = []; let at = 0;
-      for (let r = -(phone ? 2 : 3); r <= (phone ? 2 : 3); r++) {
-        const lat = r * step, pole = Math.abs(r) === (phone ? 2 : 3), c = pole ? (phone ? 4 : 5) : Math.round(n * Math.cos((Math.abs(lat) + (r ? 4 : 0)) * DEG));
-        for (let j = 0; j < c; j++) { const el = d.createElement('div'), im = new Image(); el.className = 'pt'; im.alt = ''; im.decoding = 'async'; im.draggable = false; im.onload = () => el.classList.add('in'); el.append(im); tiles.push({ el, im, lat: lat * DEG, lon: (j + (r % 2 ? .5 : 0)) / c * 2 * Math.PI, m: pole ? .74 : 1, shown: false }); }
+      const rows = phone ? 2 : 3, dl = (phone ? 32 : 24) * DEG; // rows above and below the middle one, and how tall a row is
+      for (let r = -rows; r <= rows; r++) {
+        const lat = r * dl, n = Math.max(5, Math.round(2 * Math.PI * Math.cos(lat) / (.84 * dl)));
+        for (let j = 0; j < n; j++) { const el = d.createElement('div'), pane = d.createElement('span'), im = new Image(); el.className = 'pt'; im.alt = ''; im.decoding = 'async'; im.draggable = false; im.onload = () => el.classList.add('in'); pane.append(im); el.append(pane); tiles.push({ el, pane, im, lat, dl, n, lon: (j + (r % 2 ? .5 : 0)) / n * 2 * Math.PI, shown: false }); }
       }
       // neighbours in the list come from different projects, so deal them out in order, then hang them up
-      tiles.forEach((i) => { i.w = w * i.m; dress(i, all[at++ % all.length]); ball.append(i.el); }); rest = all.slice(at);
-    } else tiles.forEach((i) => { i.w = w * i.m; shape(i); });
+      tiles.forEach((i) => { dress(i, all[at++ % all.length]); ball.append(i.el); }); rest = all.slice(at);
+    }
+    tiles.forEach(shape); disc.style.width = disc.style.height = D + 'px';
     stage.style.perspective = R * FAR + 'px'; shade.style.width = shade.style.height = D * 1.17 + 'px'; draw();
   };
   const draw = () => {
@@ -38,14 +48,19 @@ export default function pool(root) {
   const frame = (t) => {
     const dt = Math.min(.05, (t - last) / 1000); last = t;
     if (!drag) { yaw += vy * dt; pitch += vp * dt; vy += ((calm ? 0 : .16) - vy) * (1 - Math.exp(-1.5 * dt)); vp *= Math.exp(-3 * dt); pitch += (Math.sin(t / 5200) * .16 - .06 - pitch) * (1 - Math.exp(-.5 * dt)) * (calm ? 0 : 1); }
-    pitch = Math.max(-.95, Math.min(.95, pitch));
+    pitch = Math.max(-.75, Math.min(.75, pitch));
     gv += ((1 - grow) * 60 - gv * 9) * dt; grow += gv * dt; draw(); raf = on && !d.hidden ? requestAnimationFrame(frame) : 0;
   };
   const go = () => { if (!raf && on && !d.hidden) { last = performance.now(); raf = requestAnimationFrame(frame); } };
   const spin = (v) => { if (calm) { yaw += 2.4; draw(); } else { vy = v; vp = (Math.random() - .5) * 3; gv = -1.6; } go(); };
 
-  // drag and throw. On a phone a sideways drag turns the ball and an up or down swipe still scrolls the page
-  stage.addEventListener('pointerdown', (e) => { if (e.button > 0) return; drag = { x: e.clientX, y: e.clientY, t: performance.now(), far: 0, hit: e.target.closest('.pt') }; vy = vp = 0; stage.setPointerCapture(e.pointerId); stage.classList.add('held'); });
+  // drag and throw. While somebody is playing with the ball the page stays put: a finger on the ball never scrolls it (touch-action in styles.css), and once the mouse has
+  // grabbed the ball the wheel turns the ball too, until the mouse leaves it. A wheel that is only passing by still scrolls the page, so nobody gets stuck here
+  let busy = false; const onBall = (e) => { const b = stage.getBoundingClientRect(), c = disc.offsetTop, r = disc.offsetWidth / 2; return Math.hypot(e.clientX - b.left - W / 2, e.clientY - b.top - c) < r; };
+  stage.addEventListener('wheel', (e) => { if (e.ctrlKey || !onBall(e)) return; const side = Math.abs(e.deltaX) > Math.abs(e.deltaY); if (!busy && !side) return; e.preventDefault(); const u = e.deltaMode ? 30 : 1; vy = Math.max(-9, Math.min(9, vy - (side ? e.deltaX : e.deltaY) * u * .006)); go(); }, { passive: false });
+  stage.addEventListener('pointermove', (e) => { if (busy && !drag && !onBall(e)) busy = false; }); stage.addEventListener('pointerleave', () => { if (!drag) busy = false; });
+  stage.addEventListener('touchmove', (e) => { if (drag && e.cancelable) e.preventDefault(); }, { passive: false });
+  stage.addEventListener('pointerdown', (e) => { if (e.button > 0 || !onBall(e)) return; busy = e.pointerType === 'mouse'; drag = { x: e.clientX, y: e.clientY, t: performance.now(), far: 0, hit: e.target.closest('.pt') }; vy = vp = 0; stage.setPointerCapture(e.pointerId); stage.classList.add('held'); });
   stage.addEventListener('pointermove', (e) => { if (!drag) return; const n = performance.now(), dx = e.clientX - drag.x, dy = e.clientY - drag.y, s = Math.max(.008, (n - drag.t) / 1000); drag.far += Math.abs(dx) + Math.abs(dy); yaw += dx / R; pitch -= dy / R; vy = vy * .5 + dx / R / s * .5; vp = vp * .5 - dy / R / s * .5; drag.x = e.clientX; drag.y = e.clientY; drag.t = n; });
   const up = (e) => { if (!drag) return; const g = drag; drag = null; stage.classList.remove('held'); if (performance.now() - g.t > 90) vy = vp = 0; const cap = (v) => Math.max(-9, Math.min(9, v)); vy = cap(vy); vp = cap(vp); if (e.type === 'pointerup' && g.far < 9) { const t = g.hit ? g.hit.t : near(e.clientX, e.clientY); if (t) { vy = vp = 0; open(t); } } };
   const near = (x, y) => { let best = null, far = 90; tiles.forEach((i) => { if (!i.shown) return; const b = i.el.getBoundingClientRect(), k = Math.hypot(b.left + b.width / 2 - x, b.top + b.height / 2 - y); if (k < far) { far = k; best = i.t; } }); return best; }; // a tap in a gap opens the closest one
