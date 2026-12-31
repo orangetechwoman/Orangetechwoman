@@ -30,13 +30,13 @@ export function komaBook({ p, pic, esc, ends, bus }) {
 
 <section class="k-over pn">${tag('Brand', 'overview')}
 <div class="k-two"><h2 class="oj r">Not trying to “westernize” Nigerian food. Celebrating it <em>loudly.</em></h2>
-<div class="r"><p>Koma is a modern Nigerian food brand for everyday meals: smoky ofada sauce, messy ewa agoyin, sweet plantain. The food was never the problem. It just kept getting dressed like an afterthought.</p><p>So the identity gives it wide, cheeky letters, buka colours turned all the way up, and a logo that ends up on the plastic chairs. Local and modern, without doing too much.</p></div></div>
+<div class="r"><p>A modern Nigerian food brand for everyday meals. The identity gives it wide, cheeky letters, buka colours turned all the way up, and a logo that ends up on the plastic chairs.</p></div></div>
 ${facts(p, esc)}
 <div class="k-strip" aria-hidden="true"><div>${strip}${strip}</div></div></section>
 
 <section class="k-logo pn">${tag('Logo formation', 'and variants')}
 <div class="k-sum r"><span class="oj k-word">koma</span><i>+</i>${strokes('k-three')}<i>=</i>${koma('k-out')}</div>
-<p class="k-note r">One word, three strokes, one logo. The strokes sit on the K and nowhere else.</p></section>
+<p class="k-note r">One word, three strokes, one logo.</p></section>
 <p class="k-bar">Accepted variants</p>
 <section class="k-vars"><div style="color:#FFE732">${koma()}</div><div style="color:#fff">${koma()}</div><div class="box"><span>${koma()}</span></div></section>
 <p class="k-bar">Don’t use these</p>
@@ -47,7 +47,7 @@ ${facts(p, esc)}
 
 <section class="k-plate">${pic('14', HALF)}<div class="k-use pn">${tag('Usage')}<div class="k-spec r"><span class="k-an a">Headline<br>(Ojuju)</span><h2 class="oj fat">A fresh take on familiar <em>flavor</em></h2><p>Tradition in a New Language</p><span class="k-an b">Body text<br>(Onest)</span></div></div></section>
 
-<section class="k-col pn">${tag('Colours')}<div class="k-two"><h2 class="oj fat r">colors</h2><p class="r">Taken from the buka, not a trend board. If a colour isn’t on this page, it isn’t Koma. Tap one to copy it.</p></div>
+<section class="k-col pn">${tag('Colours')}<div class="k-two"><h2 class="oj fat r">colors</h2><p class="r">Taken from the buka, not a trend board. Tap one to copy it.</p></div>
 <div class="k-tray five r">${chip('#FFE732', 'Koma Yellow', D)}${chip('#E83903', 'Koma Orange', '#fff')}${chip('#5EFFFF', 'Koma Blue', D)}${chip('#DA060A', 'Koma Red', '#fff')}${chip('#DA0642', 'Koma Pink', '#fff')}</div>
 <div class="k-tray three r">${chip(W, 'Off white', D)}${chip(D, 'Black', '#fff')}${chip('#2D2D2D', 'Charcoal', '#fff')}</div></section>
 
@@ -89,38 +89,38 @@ export function pakoBook({ p, pic, esc, cmp, team, ends }) {
 <section class="p-cover grain"><a class="back" href="../work.html">← Back to work</a><h1><span class="sr">Pako, brand identity and app</span>${pako()}</h1><p class="p-say">Old wood, new life</p><p class="p-foot">Furniture repair<br>brand, in Nigeria</p></section>
 
 <section class="p-name sand pn"><div class="p-dict"><h2 class="r">pako</h2><p class="sm r">noun</p><p class="p-def r">Rough, raw, unfinished wood. The exact opposite of what you get back.</p></div>
-<div class="p-why r"><p>We named the brand after the thing we fix, not the thing we build. Nothing here pretends to be more polished than it is, except the furniture.</p>
+<div class="p-why r"><p>We named the brand after the thing we fix, not the thing we build.</p>
 <table><caption class="sm">Synonyms of Pako</caption><tbody><tr><td>Old</td><td aria-label="no">✕</td></tr><tr class="yes"><td>Renewed</td><td aria-label="yes">✓</td></tr><tr><td>Rough</td><td aria-label="no">✕</td></tr></tbody></table></div>
 ${facts(p, esc)}</section>
 
 <section class="p-sum pn"><h2 class="p-h r">The mark${dot}</h2>
 <ol class="r"><li><span class="sm">Infinity</span>${SUM.inf}</li><li class="op">+</li><li><span class="sm">Furniture</span>${SUM.chairs}</li><li class="op">+</li><li><span class="sm">Restoration</span>${SUM.back}</li><li class="op">→</li><li><span class="sm">Pako</span>${icon()}</li></ol>
-<p class="p-lede r">Two chairs, back to back, sharing one infinity loop. Old becomes new becomes old becomes new. The wordmark is drawn with the same round, unbroken line, so the two never look like strangers.</p></section>
+<p class="p-lede r">Two chairs, back to back, sharing one infinity loop.</p></section>
 
 <section class="p-wall">${pic('15', FULL)}</section>
 
 <section class="p-vars" aria-label="Logo variations">${[['#F2E9D8', '#2A211B', 1], ['#2A211B', '#F2E9D8', 0], ['#EB6228', '#F2E9D8', 0], ['#7A3420', '#F2E9D8', 1], ['#6E7A4E', '#F2E9D8', 1], ['#DDA53B', '#2A211B', 0]].map(([b, f, full]) => `<div style="background:${b};color:${f}">${full ? pako() : icon()}</div>`).join('')}</section>
 
-<section class="p-col grain pn"><h2 class="p-h r">Colours${dot}</h2><div class="p-pal"><div class="r">${CHAIR}</div><div class="p-hexes r">${chip('#2A211B', 'Pako wood', '#F2E9D8', 'Top of the backrest')}${chip('#EB6228', 'Pako orange', '#2A211B', 'Middle of the backrest')}${chip('#7A3420', 'Rust deep', '#F2E9D8', 'Bottom of the backrest')}${chip('#F2E9D8', 'Pako sand', '#2A211B', 'The seat')}${chip('#6E7A4E', 'Pako olive', '#F2E9D8', 'Left leg')}${chip('#DDA53B', 'Ochre pop', '#2A211B', 'Right leg')}</div></div>
-<p class="p-lede r">The palette is a chair because of course it is. Six colours, and you could almost sit on them.</p></section>
+<section class="p-col grain pn"><h2 class="p-h r">Colours${dot}</h2><div class="p-pal"><div class="r">${CHAIR}</div><div class="p-hexes r">${chip('#2A211B', 'Pako wood', '#F2E9D8')}${chip('#EB6228', 'Pako orange', '#2A211B')}${chip('#7A3420', 'Rust deep', '#F2E9D8')}${chip('#F2E9D8', 'Pako sand', '#2A211B')}${chip('#6E7A4E', 'Pako olive', '#F2E9D8')}${chip('#DDA53B', 'Ochre pop', '#2A211B')}</div></div>
+<p class="p-lede r">Six colours you could almost sit on.</p></section>
 
 <section class="p-type sand pn"><h2 class="p-h r">Typography${dot}</h2><div class="p-spec">${pic('17', HALF, 'r')}
-<div class="r"><div><p class="sm">Display, Neue Machina</p><p>Headlines and posters. Blunt, a little mechanical, like the tools on the bench.</p></div>
+<div class="r"><div><p class="sm">Display, Neue Machina</p><p>Blunt, a little mechanical, like the tools on the bench.</p></div>
 <div><p class="sm">Body, Fraunces</p><p class="fr">Two-seater revamp, <em>ready in 9 days</em></p></div>
 <div><p class="sm">Utility, Space Mono</p><p class="mo">SKU 0219 – ₦185,000</p></div></div></div></section>
 
 <section class="p-shop">${pic('16', FULL)}</section>
 
 <section class="p-case pn"><h2 class="p-h r">The project: Mr Bolu’s wardrobe${dot}</h2>
-<div class="p-bolu"><div class="r"><p class="sm">Problem</p><p class="p-lede">Dated finish. Mismatched, worn hardware. Scratches. Shelves that had given up.</p><p class="sm">The brief</p><p class="p-quote">“Just to give it a reason to stay.”</p><p>He wasn’t ready to replace it, so the old surface went back to bare wood, the lower half became open shelves and drawers, and every hinge, handle and lock was changed. Drag the picture to see it finish.</p></div>${cmp}</div>
+<div class="p-bolu"><div class="r"><p class="sm">Problem</p><p class="p-lede">Dated finish, worn hardware, tired shelves.</p><p class="sm">The brief</p><p class="p-quote">“Just to give it a reason to stay.”</p><p>Back to bare wood, new shelves and drawers, new hinges, handles and locks. Drag the picture to see it finish.</p></div>${cmp}</div>
 <ul class="p-nums r"><li><b>07</b>days, turnaround</li><li><b>30%</b>cost compared to buying new</li><li><b>01</b>piece kept out of the landfill</li></ul></section>
 
 <section class="p-pile">${pic('18', HALF)}<div class="grain"><p class="r">it’s <em>not</em> Vintage<br>it’s old<br>let’s <em>fix</em> it</p></div></section>
 
-<section class="p-posts sand pn"><h2 class="p-h r">Campaign${dot}</h2><p class="p-lede r">Pako talks like the carpenter you trust: straight, funny, and slightly judging your sofa.</p>
+<section class="p-posts sand pn"><h2 class="p-h r">Campaign${dot}</h2><p class="p-lede r">Pako talks like the carpenter you trust: straight and funny.</p>
 <div class="p-grid">${[['cover', '04', '05', '06'], ['03', '07', '08']].map((r) => `<div>${r.map((k) => pic(k, THIRD)).join('')}</div>`).join('')}</div></section>
 
-<section class="p-dig pn"><h2 class="p-h r">The Pako app${dot}</h2><p class="p-lede r">Getting a real estimate shouldn’t take a shop visit. Photograph the piece, get an honest answer, follow it from quote to delivery.</p>${pic('11', FULL, 'r')}<div class="p-duo">${pic('12', HALF, 'r')}${pic('19', HALF, 'r')}</div></section>
+<section class="p-dig pn"><h2 class="p-h r">The Pako app${dot}</h2><p class="p-lede r">Photograph the piece, get an honest estimate, follow it to delivery.</p>${pic('11', FULL, 'r')}<div class="p-duo">${pic('12', HALF, 'r')}${pic('19', HALF, 'r')}</div></section>
 
 <section class="p-end grain pn">${team}<h2 class="r">Same wardrobe.<br><em>New everything.</em></h2>${ends}</section>`;
 }
@@ -138,12 +138,12 @@ export function stemmaBook({ p, pic, esc, ends, root }) {
 <a class="back" href="../work.html">← Back to work</a><p class="st-foot"><span>Brand assets and usage</span><span>Lagos, Abuja, nationwide</span></p></section>
 
 <section class="st-over pn"><h2 class="st-h r">Events,<br>beautifully<br>executed</h2>
-<div class="r"><p>Stemma Events curates premium event experiences, from intimate celebrations to large-scale corporate ones.</p><p>The identity is made of things people dress up for: a velvet curtain, a family crest, a handwritten invitation, a room with the lights turned low.</p></div>
+<div class="r"><p>An identity made of things people dress up for: a velvet curtain, a family crest, a handwritten invitation, a room with the lights turned low.</p></div>
 ${facts(p, esc)}</section>
 
 <section class="st-arms pn"><div class="st-big r"><svg class="mk" viewBox="290 4 298 394" role="img" aria-label="The Stemma crest"><g data-p="frame">${E(T.outer)}${E(T.inner)}</g><g data-p="bloom">${E(T.bloom)}</g><g data-p="s">${E(T.s)}</g></svg></div>
 <div><h2 class="st-h r">Stemma is Italian for coat of arms. <em>So it got one.</em></h2>
-<ul class="r"><li><button type="button" data-part="bloom" aria-pressed="false"><b>The bloom</b><span>A small flower opens at the top, right where the frame leaves a gap for it.</span></button></li><li><button type="button" data-part="frame" aria-pressed="false"><b>The frame</b><span>Fine double lines, like the edge of a good invitation. A third one folds in at the bottom to give the shield some weight.</span></button></li><li><button type="button" data-part="s" aria-pressed="false"><b>The S</b><span>One calm capital with plenty of room around it. Centre stage.</span></button></li></ul></div></section>
+<ul class="r"><li><button type="button" data-part="bloom" aria-pressed="false"><b>The bloom</b><span>A small flower opening at the top.</span></button></li><li><button type="button" data-part="frame" aria-pressed="false"><b>The frame</b><span>Fine double lines, like a good invitation.</span></button></li><li><button type="button" data-part="s" aria-pressed="false"><b>The S</b><span>One calm capital, centre stage.</span></button></li></ul></div></section>
 
 <section class="st-vars" aria-label="Logo variations"><figure style="background:${R};color:${W}">${both()}<figcaption>Combined logo</figcaption></figure><figure style="background:${V};color:${W}">${arms('ar')}<figcaption>Crest</figcaption></figure><figure style="background:${W};color:${V}">${word()}<figcaption>Wordmark</figcaption></figure></section>
 
@@ -152,15 +152,15 @@ ${facts(p, esc)}</section>
 <section class="st-col"><div class="pn">${h('Colour palette')}<h2 class="st-h r">Burgundy hosts. <em>The rest are guests.</em></h2><p class="r">Tap a colour to copy it.</p></div>
 <div class="st-pal">${chip('#211F20', 'Noir black', W, '', 'a')}${chip(W, 'Warm cream', R, '', 'b')}${chip('#FFC7C7', 'Cute peach', V, '', 'c')}${chip(R, 'Heart red', W, '', 'd')}${chip(V, 'Burgundy', W, '', 'e')}</div></section>
 
-<section class="st-type">${face('t1', 'Primary', 'Cormorant Infant', 'Events, beautifully executed', 'For headlines and invitations.')}${face('t2', 'Secondary', 'Manrope', 'Let’s plan your next celebration', 'For everything that has to be read quickly.')}${face('t3', 'Tertiary', 'Carattere', 'Our latest event', 'For one or two words at a time. It likes attention.')}</section>
+<section class="st-type">${face('t1', 'Primary', 'Cormorant Infant', 'Events, beautifully executed', 'For headlines and invitations.')}${face('t2', 'Secondary', 'Manrope', 'Let’s plan your next celebration', 'For anything read quickly.')}${face('t3', 'Tertiary', 'Carattere', 'Our latest event', 'For one or two words at a time.')}</section>
 
-<section class="st-card pn"><div class="r">${h('Business card')}<h2 class="st-h">Two sides to <em>every evening.</em></h2><p>Burgundy for the entrance, cream for the details. Tap the card to turn it over.</p></div>
+<section class="st-card pn"><div class="r">${h('Business card')}<h2 class="st-h">Two sides to <em>every evening.</em></h2><p>Tap the card to turn it over.</p></div>
 <button type="button" class="st-flip r" aria-pressed="false" aria-label="Turn the business card over"><span>${['06', '07'].map((k) => `<img${k === '07' ? ' class="bk"' : ''} src="${root}images/${p.slug}/${k}-800.webp" srcset="${root}images/${p.slug}/${k}-800.webp 800w, ${root}images/${p.slug}/${k}-1200.webp 1200w" sizes="${HALF}" alt="${k === '06' ? 'Front: the logo and the line Transforming your vision into exceptional experiences' : 'Back: contact details and a QR code'}" width="1500" height="1000" loading="lazy" decoding="async">`).join('')}</span></button></section>
 <section class="st-pair">${pic('02', HALF)}${pic('03', HALF)}</section>
 
 <section class="st-paper"><div>${pic('04', HALF)}</div><div class="pn"><p class="st-h r">Curating moments. <em>Creating experiences.</em></p></div></section>
 
-<section class="st-feed pn"><div>${pic('05', HALF, 'r')}</div><div class="r">${h('Social media')}<h2 class="st-h">The page dresses like <em>the party.</em></h2><p>Cream posts for announcements, burgundy and heart red for the highlights, and real rooms in between. The crest sits in the profile picture, where a long wordmark would disappear.</p></div></section>
+<section class="st-feed pn"><div>${pic('05', HALF, 'r')}</div><div class="r">${h('Social media')}<h2 class="st-h">The page dresses like <em>the party.</em></h2><p>Cream for announcements, burgundy and red for highlights, real rooms in between.</p></div></section>
 
 <section class="st-end pn" style="--cur:url(${root}assets/stemma/curtain.webp)"><h2 class="r">Let’s create something worth remembering</h2>${ends}</section>`;
 }
