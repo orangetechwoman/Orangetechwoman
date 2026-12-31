@@ -181,7 +181,12 @@
     var D = Math.PI / 180;
     var pad = function (n) { return (n < 10 ? '0' : '') + n; };
     var n180 = function (a) { return ((a + 180) % 360 + 360) % 360 - 180; };
-    items.forEach(function (it) { var i = new Image(); i.src = it.s; });
+    // pictures are fetched four at a time as the case turns, the smaller file on slow lines, and a side only ever gets one that has arrived
+    var net = navigator.connection || {}, slow = net.saveData || /2g|3g/.test(net.effectiveType || '') || (net.downlink && net.downlink < 1.5);
+    if (N) items.forEach(function (it) { if (it.m && (slow || root.clientWidth * (window.devicePixelRatio || 1) < 560)) it.s = it.m; });
+    var fetchAhead = function (from) { for (var a = 0; a < 5; a++) { var it = items[(from + a) % N]; if (!it.img) { it.img = new Image(); it.img.decoding = 'async'; it.img.src = it.s; } } };
+    var arrived = function (n) { var im = items[n].img; return im && im.complete && im.naturalWidth > 0; };
+    var nextUp = function (from) { fetchAhead(from + 1); for (var a = 1; a < 6; a++) if (arrived((from + a) % N)) return (from + a) % N; return (from + 1) % N; };
     var paint = function (k) {
       var f = faces[k], it = items[fi[k]], im = f.querySelector('img');
       im.src = it.s; im.alt = it.l;
@@ -190,7 +195,7 @@
     var render = function () {
       slab.style.transform = 'rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg)';
       var th = n180(ry), front = Math.abs(th) < 90;
-      if (N && front !== (vis === 0)) { vis = front ? 0 : 1; var hid = vis ^ 1; fi[hid] = (fi[vis] + 1) % N; paint(hid); }
+      if (N && front !== (vis === 0)) { vis = front ? 0 : 1; var hid = vis ^ 1; fi[hid] = nextUp(fi[vis]); paint(hid); }
       if (draw) { draw(ry, rx, still); return; }
       slab.style.setProperty('--th', th.toFixed(1) + 'deg');
       slab.style.setProperty('--e', Math.abs(Math.sin(th * D)).toFixed(3));
@@ -200,7 +205,7 @@
     var frame = function (t) {
       var dt = Math.min(.05, (t - last) / 1000 || .016); last = t;
       if (!drag) {
-        var sp = still ? 0 : 85 * (.45 + .55 * Math.abs(Math.sin(ry * D)));
+        var sp = still ? 0 : (N ? 118 : 85) * (.45 + .55 * Math.abs(Math.sin(ry * D)));
         ry += (sp + vel) * dt; vel *= Math.exp(-2.4 * dt);
         if (ry > 720 || ry < -720) ry %= 360;
       }
