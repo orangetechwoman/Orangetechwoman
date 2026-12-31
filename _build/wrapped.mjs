@@ -15,7 +15,6 @@ export const FLAVOURS = {
   blue: ['#1B4FD6', '#86A8FF', '#0F3399', '#071B52'], green: ['#0E7A46', '#63D39A', '#07542E', '#04291A'], teal: ['#0B7285', '#66CFE0', '#064B59', '#04272F'],
   red: ['#B91528', '#FF7C82', '#7E0817', '#36040B'], plum: ['#7A1F8F', '#D88BEA', '#521062', '#2A0533'], sky: ['#0A76B2', '#8AD4FF', '#064D77', '#03263B'], lime: ['#4A7309', '#B7E05A', '#2F4D02', '#182702'], magenta: ['#B0148F', '#FF93EA', '#770660', '#38032D'], navy: ['#2B3A85', '#93A6FF', '#18225A', '#0A0F2B'],
   emerald: ['#08786A', '#7FE3D3', '#034E45', '#012B26'], royal: ['#5A1A8A', '#FFC93C', '#C98500', '#1E0633'],
-  cherry: ['#A3103F', '#FF8FB0', '#6B0526', '#2B0312'],
   liquorice: ['#1B1410', '#FF8A1F', '#C9440A', '#B93A0B'],
 };
 
@@ -57,9 +56,8 @@ export function wrapped({ days, others, zheynar }) {
     ['liquorice', 'home', `<div class="wx"><h2 class="wt xl">Then I gave it all a home.</h2><p class="ws"><a href="index.html">orangetechwoman.com</a></p></div><a class="wsite" href="index.html" aria-label="Go to the Home page"><img src="assets/wrapped/home.webp" width="1100" height="688" alt="The Home page, with a ball made of designs" loading="lazy" decoding="async"></a>`],
     ['emerald', 'nominated', `<div class="wx"><p class="wk">Active Designers</p><h2 class="wt xl">All of these nominations.</h2><p class="ws">Plus a shoutout for my 100 days.</p></div><ul class="wnoms">${[['illustrator', 'Illustrator of the Year'], ['consistent', 'Most Consistent Designer'], ['popular', 'Most Popular Designer'], ['dynamic', 'Most Dynamic Designer'], ['worldcup', 'World Cup Designer of the Year'], ['breakout', 'Breakout Designer of the Year'], ['shoutout', '100 Days Challenge shoutouts']].map(([k, t], i) => `<li style="--i:${i}">${ad(k, t, 460, 575)}</li>`).join('')}</ul>`],
     ['royal', 'awards', `<div class="wx"><p class="wk">Active Designers</p><h2 class="wt xl">And I won four.</h2></div><ul class="wwon">${[['won-illustrator', 'Illustrator of the Year'], ['won-designer', 'Designer of the Year'], ['won-featured', 'Most Featured Designer'], ['won-duo', 'Best Duo, with PraizDIT']].map(([k, t], i) => `<li style="--i:${i}"><span>${ad(k, '', 760, 950)}</span><b>${t}</b></li>`).join('')}</ul>`, 1],
-    ['orange', 'december', `<div class="wx"><p class="wk">31 December</p><h2 class="wq xl">“omo i did.”</h2><div class="wbtns"><button type="button" class="wb solid" data-share>Share</button></div></div>
+    ['orange', 'december', `<div class="wx"><p class="wk">31 December</p><h2 class="wq xl">“omo i did.”</h2><div class="wbtns"><button type="button" class="wb solid" data-share>Share</button><a class="wb" href="contact.html">Work with me in 2027</a></div></div>
 <dl class="wsum">${[['20+', 'clients'], ['Can’t say', 'projects'], ['100', 'days of vectors'], ['197K', 'views on X'], ['4,676', 'followers'], ['4', 'awards']].map(([a, b], i) => `<div style="--i:${i}"><dt>${b}</dt><dd>${a}</dd></div>`).join('')}</dl>`, 1],
-    ['cherry', 'hire', `<div class="wx"><h2 class="wq xl">Hire me next year.</h2><p class="ws"><a href="mailto:orangetechwoman@gmail.com">orangetechwoman@gmail.com</a></p><div class="wbtns"><a class="wb solid" href="contact.html">Let’s talk</a></div></div><div class="wnext" aria-hidden="true"><span class="wz-tag"><i class="wte l">${END}</i><i class="wte r">${END}</i><b><em>Still wrapped</em>2027</b></span></div>`],
   ];
   const st = (f) => { const [a, b, c, p] = FLAVOURS[f]; return `--a:${a};--l:${b};--d:${c};--p:${p}`; };
   const n = FACES.length;
