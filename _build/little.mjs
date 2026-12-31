@@ -20,5 +20,5 @@ ${words('Then they moved into an app.', 'Zaza says hello. Mofe helps with the si
   },
   fifa: ({ pic }) => `<section class="wrap lp-two">${words('Ghana must go? Oh, goal!', 'One bag, one star player, one flag.')}${pic('01', { sizes: '(max-width: 700px) 92vw, 600px' })}</section>
 <section class="wrap lp-three">${['02', '03', '04'].map((k) => pic(k, { sizes: '(max-width: 700px) 74vw, 420px' })).join('')}</section>
-<section class="wrap lp-two">${pic('05', { sizes: '(max-width: 700px) 92vw, 600px' })}${words('10, 19 and one chair.', 'Nobody is sitting down.')}</section>`,
+<section class="wrap lp-two">${pic('05', { sizes: '(max-width: 700px) 92vw, 600px' })}${words('Messi and Lamine.', 'The final. Argentina vs Spain, and only one chair.')}</section>`,
 };

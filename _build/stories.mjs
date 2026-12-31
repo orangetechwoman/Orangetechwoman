@@ -12,7 +12,7 @@ export default {
   'fifa-2026': {
     title: 'FIFA 2026, DRAWN.', accent: 'DRAWN.',
     intro: 'Posters and illustrations I made during the World Cup.',
-    caps: { cover: ['Ghana Must Goal', 'Ghana vs Panama, with the cup in the bag.'], '01': ['The idea', 'A bag, a star player, a flag and four colours.'], '02': ['FIFA World Cup', 'One purple boot, one ball.'], '03': ['Goalllll!!!', 'And a trumpet.'], '04': ['Booooo!!!', 'Red card.'], '05': ['10 and 19', 'And one yellow chair.'] },
+    caps: { cover: ['Ghana Must Goal', 'Ghana vs Panama, with the cup in the bag.'], '01': ['The idea', 'A bag, a star player, a flag and four colours.'], '02': ['FIFA World Cup', 'One purple boot, one ball.'], '03': ['Goalllll!!!', 'And a trumpet.'], '04': ['Booooo!!!', 'Red card.'], '05': ['Messi and Lamine', 'The final. Argentina vs Spain.'] },
   },
   shoplamy: {
     title: 'SHOPLAMY, TAKE TWO.', accent: 'TAKE TWO.',
