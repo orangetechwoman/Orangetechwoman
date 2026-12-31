@@ -169,35 +169,35 @@ html:not(.pt) .pt-veil > * { animation-play-state: paused; }
 .hero-hi { font: inherit; }
 .hero-poster { position: relative; max-width: 380px; justify-self: end; width: 100%; }
 /* 3D collectible slab: a real thick case that spins, with a different illustration on each side */
+.hero-stack .dk-floor, .proj-cover .feed .dk-floor { background: radial-gradient(closest-side, rgba(255,255,255,.16), transparent); }
 .hero-stack { max-width: 340px; margin: 0; aspect-ratio: auto; display: grid; gap: 36px; justify-items: center; }
 .dk-wrap { position: relative; width: 100%; container-type: inline-size; aspect-ratio: 100 / 146; }
 .dk-stage { position: absolute; inset: 0; perspective: 1500px; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; outline-offset: 12px; z-index: 1; }
 .dk-stage:active { cursor: grabbing; }
 .dk-slab { --w: 100cqw; --h: 142cqw; --t: 8cqw; position: absolute; left: 0; top: 2cqw; width: var(--w); height: var(--h); transform-style: preserve-3d; will-change: transform; transform: rotateX(-3deg) rotateY(-55deg); --e: 0; --shf: 50%; --shb: 50%; }
 .dk-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: .5cqw; padding: 4.5cqw; display: flex; flex-direction: column; gap: 3cqw;
-  background: linear-gradient(145deg, var(--burg2) 0%, var(--burg) 28%, #8a1f33 52%, var(--burg) 76%, var(--burg2) 100%);
-  box-shadow: inset 0 0 0 .5cqw rgba(255,255,255,.55), inset 0 0 0 1.6cqw rgba(249,36,36,.16); }
+  background: linear-gradient(145deg, #050505 0%, #161514 28%, #2b2927 52%, #121110 76%, #050505 100%);
+  box-shadow: inset 0 0 0 .35cqw rgba(255,255,255,.2); }
 .dk-front { transform: translateZ(calc(var(--t) / 2)); }
 .dk-back { transform: rotateY(180deg) translateZ(calc(var(--t) / 2)); }
-.dk-label { flex: none; height: 13cqw; display: flex; align-items: center; gap: 3cqw; padding: 0 3cqw; background: var(--white); color: var(--burg); border-radius: 1.2cqw; font: 700 2.5cqw/1.15 var(--f-sans); letter-spacing: .02em; box-shadow: inset 0 -.5cqw 0 rgba(60,0,22,.12); }
-.dk-brand { display: flex; align-items: center; gap: 1.6cqw; flex: none; font-weight: 600; text-transform: lowercase; }
-.dk-brand i { width: 5.2cqw; height: 5.2cqw; border-radius: 50%; background: var(--red); flex: none; }
+.dk-label { flex: none; height: 13cqw; display: flex; align-items: center; gap: 3cqw; padding: 0 1cqw; color: #fff; font: 700 2.5cqw/1.15 var(--f-sans); letter-spacing: .02em; }
+.dk-logo { flex: none; width: 33cqw; height: auto; display: block; }
 .dk-t { flex: 1; text-align: right; text-transform: uppercase; letter-spacing: .08em; font-size: 2.2cqw; }
-.dk-card { flex: 1; min-height: 0; background: var(--white); padding: 2.6cqw; border-radius: .8cqw; box-shadow: 0 .6cqw 1.6cqw rgba(0,0,0,.35), inset 0 0 0 .3cqw rgba(60,0,22,.18); display: flex; }
-.dk-card .slot { position: relative; overflow: hidden; background: var(--bg2); flex: 1; aspect-ratio: auto; border-radius: .3cqw; }
+.dk-card { flex: 1; min-height: 0; border-radius: 1.4cqw; overflow: hidden; display: flex; }
+.dk-card .slot { position: relative; overflow: hidden; background: var(--bg2); flex: 1; aspect-ratio: auto; border-radius: 1.4cqw; }
 .dk-card img { -webkit-user-drag: none; pointer-events: none; }
 /* moving glint + holo tint, driven by the spin angle */
 .dk-sheen { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; mix-blend-mode: soft-light;
-  background: linear-gradient(105deg, rgba(255,255,255,0) 30%, rgba(255,255,255,.75) 45%, rgba(255,130,0,.5) 49%, rgba(255,255,255,.5) 53%, rgba(249,36,36,.4) 57%, rgba(255,255,255,0) 68%);
+  background: linear-gradient(105deg, rgba(255,255,255,0) 30%, rgba(255,255,255,.6) 46%, rgba(255,255,255,.3) 53%, rgba(255,255,255,0) 66%);
   background-size: 320% 100%; background-position: var(--shf) 0; }
 .dk-back .dk-sheen { background-position: var(--shb) 0; }
 /* the visible thickness: iridescent rim that lights up as the edge turns toward you */
 .dk-side { position: absolute; display: block; backface-visibility: visible; }
 .dk-side::after { content: ''; position: absolute; inset: 0; background: #fff; opacity: calc(var(--e) * .14); }
-.dk-sl, .dk-sr { width: var(--t); height: var(--h); left: calc(50% - var(--t) / 2); top: 0; background: linear-gradient(180deg, var(--red), var(--tang) 26%, var(--white) 50%, var(--tang) 74%, var(--red)); }
+.dk-sl, .dk-sr { width: var(--t); height: var(--h); left: calc(50% - var(--t) / 2); top: 0; background: linear-gradient(180deg, #0a0a0a, #35322f 26%, #8b8782 50%, #35322f 74%, #0a0a0a); }
 .dk-sl { transform: rotateY(-90deg) translateZ(calc(var(--w) / 2)); }
 .dk-sr { transform: rotateY(90deg) translateZ(calc(var(--w) / 2)); }
-.dk-st, .dk-sb { width: var(--w); height: var(--t); left: 0; top: calc(50% - var(--t) / 2); background: linear-gradient(90deg, var(--red), var(--tang) 26%, var(--white) 50%, var(--tang) 74%, var(--red)); }
+.dk-st, .dk-sb { width: var(--w); height: var(--t); left: 0; top: calc(50% - var(--t) / 2); background: linear-gradient(90deg, #0a0a0a, #35322f 26%, #8b8782 50%, #35322f 74%, #0a0a0a); }
 .dk-st { transform: rotateX(90deg) translateZ(calc(var(--h) / 2)); }
 .dk-sb { transform: rotateX(-90deg) translateZ(calc(var(--h) / 2)); }
 .dk-floor { position: absolute; left: 12%; right: 12%; bottom: -4cqw; height: 9cqw; z-index: 0; background: radial-gradient(closest-side, rgba(249,36,36,.34), rgba(249,36,36,0)); filter: blur(4px); }
@@ -369,8 +369,7 @@ main { position: relative; z-index: 1; background: var(--bg); }
 .feed .dk-wrap { aspect-ratio: 100 / 114; }
 .feed .dk-slab { --h: 110cqw; transform: rotateX(5deg) rotateY(-21deg); --e: .35; will-change: auto; }
 .feed .dk-sheen { opacity: .45; background-position: 34% 0; }
-.feed .dk-card { padding: 1.8cqw; }
-.feed .slot { background: #fff; }
+.feed .slot { background: #0a0a0a; }
 .feed-track { position: absolute; left: 0; right: 0; top: 0; will-change: transform; animation: feedup 54s linear infinite paused; }
 .feed.go .feed-track { animation-play-state: running; }
 @media (hover: hover) { .feed.go:hover .feed-track { animation-play-state: paused; } }
