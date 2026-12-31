@@ -49,7 +49,7 @@
     if (busy) return; busy = true; const f = faces[0], tag = $('.wz-tag'), show = () => { delete wz.dataset.shut; f.classList.remove('in'); void f.offsetWidth; enter(f); mark(); near(1); busy = false; next.focus({ preventScroll: true }); };
     if (calm || !tag.animate) return show(); snd.play('open'); snd.load(1);
     $('.wz-tip').animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160, fill: 'forwards' });
-    $$('.wte svg').forEach((e) => e.animate([1, .1, 1, .1, 1, .1, 1].map((v, n) => ({ transform: `translateX(${-n * 3}%) scaleY(${v})` })).concat({ transform: 'translateX(-190%) scaleY(1)', opacity: 0 }), { duration: 820, easing: 'ease-in', fill: 'forwards' }));
+    $$('.wte svg', tag).forEach((e) => e.animate([1, .1, 1, .1, 1, .1, 1].map((v, n) => ({ transform: `translateX(${-n * 3}%) scaleY(${v})` })).concat({ transform: 'translateX(-190%) scaleY(1)', opacity: 0 }), { duration: 820, easing: 'ease-in', fill: 'forwards' }));
     $('b', tag).animate([{ transform: 'scale(1)' }, { transform: 'scale(.92,1.05)', offset: .3 }, { transform: 'scale(.9,1.06)', offset: .72 }, { transform: 'scale(1.35)', opacity: 0 }], { duration: 860, easing: 'ease-in', fill: 'forwards' });
     setTimeout(() => burst(26), 700); setTimeout(() => { show(); sweet.animate([{ transform: 'scale(.42)', opacity: 0 }, { transform: 'scale(1)', opacity: 1 }], { duration: 640, easing: 'cubic-bezier(.3,1.35,.45,1)' }); }, 780);
   }
