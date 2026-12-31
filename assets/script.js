@@ -272,6 +272,7 @@
     // the talking drum is a WebGL scene: load it only when its card is near the screen
     if (drumHost) {
       var load = function () {
+        if (d.readyState !== 'complete') { window.addEventListener('load', load, { once: true }); return; }
         import('./drum.js').then(function (m) {
           draw = m.default(root, drumHost); drumHost.classList.add('ready'); render();
           window.addEventListener('resize', render);
@@ -286,7 +287,7 @@
   // The 100 Days TV, the Platter billboard, the PAKO saw, the Fresh Cookie Lab box and the Stemma cards: load near the screen, play only while visible
   d.querySelectorAll('.tv, .wood, .box3d, .board, .stc').forEach(function (set) {
     var ctl = null, vis = false;
-    var load = function () { (set.classList.contains('wood') ? import('./wood.js') : set.classList.contains('box3d') ? import('./box.js') : set.classList.contains('stc') ? import('./cards.js') : set.classList.contains('board') ? import('./billboard.js') : import('./tv.js')).then(function (m) { ctl = m.default(set); set.tvCtl = ctl; if (ctl) ctl.play(vis); }).catch(function () {}); };
+    var load = function () { if (d.readyState !== 'complete' && !set.classList.contains('tv')) { window.addEventListener('load', load, { once: true }); return; } (set.classList.contains('wood') ? import('./wood.js') : set.classList.contains('box3d') ? import('./box.js') : set.classList.contains('stc') ? import('./cards.js') : set.classList.contains('board') ? import('./billboard.js') : import('./tv.js')).then(function (m) { ctl = m.default(set); set.tvCtl = ctl; if (ctl) ctl.play(vis); }).catch(function () {}); };
     if (!('IntersectionObserver' in window)) { vis = true; load(); return; }
     var near = new IntersectionObserver(function (es) { if (es[es.length - 1].isIntersecting) { near.disconnect(); load(); } }, { rootMargin: '600px' }); near.observe(set);
     new IntersectionObserver(function (es) { vis = es[es.length - 1].isIntersecting; if (ctl) ctl.play(vis); }, { threshold: .2 }).observe(set);
@@ -325,7 +326,7 @@
   // Work page speaker buttons: one card plays at a time (the sounds are in sound.js). Sound may only begin inside a tap, so the audio is opened here
   var talking = null, audio = null;
   d.querySelectorAll('.snd-btn[data-kit]').forEach(function (b) {
-    var art = b.closest('.card').firstElementChild, stop = null;
+    var art = b.closest('.tile').querySelector('.dk-root'), stop = null;
     var off = function () { b.setAttribute('aria-pressed', 'false'); if (stop) stop(); stop = null; if (talking === off) talking = null; };
     b.addEventListener('click', function () {
       if (talking === off) { off(); return; }
@@ -355,9 +356,6 @@
   var grid = d.getElementById('grid');
   if (grid) {
     var chips = d.querySelectorAll('.chip'), empty = d.getElementById('empty');
-    var all = grid.querySelectorAll('.card');
-    function stagger() { var v = 0; all.forEach(function (c) { c.classList.remove('off'); if (!c.hidden) { if (v % 2) c.classList.add('off'); v++; } }); }
-    stagger();
     chips.forEach(function (c) {
       c.addEventListener('click', function () {
         var f = c.getAttribute('data-filter'), n = 0;
@@ -366,7 +364,6 @@
           var show = f === 'All' || card.getAttribute('data-filters').split('|').indexOf(f) > -1;
           card.hidden = !show; if (show) n++;
         });
-        stagger();
         if (empty) empty.hidden = n > 0;
       });
     });
