@@ -173,3 +173,5 @@
 }
 .case .fs + .refl { padding-top: clamp(64px, 8vw, 110px); }
 @media (max-width: 700px) { .case .sw { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 12px; } .case .swatch { display: block; } .case .swatch .art { width: 100%; max-width: 96px; margin-bottom: 12px; } }
+.case .fs + .pips { padding-top: clamp(64px, 8vw, 110px); }
+@media (max-width: 700px) { .case .pips li p { font-size: .92rem; line-height: 1.45; } .case .pips svg { width: 20px; } }
