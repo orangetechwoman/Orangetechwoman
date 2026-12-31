@@ -316,7 +316,7 @@ function wrappedPage() {
 // FORM_LIVE: true once form detection is on in Netlify (then messages land in Netlify and in her email). While false, Send opens the visitor's own email app with the letter written.
 const FORM_LIVE = true;
 const MAKING = [ // label, how it reads in the letter, picture (assets/pool)
-  ['Ads & social', 'ads', 'shoplamy-03'], ['Illustration', 'an illustration', '100-days-of-illustration-05'], ['Packaging', 'packaging', 'fresh-cookie-lab-packaging-19'],
+  ['Ads & social', 'ads', 'shoplamy-03'], ['Illustration', 'an illustration', '100-days-of-illustration-57'], ['Packaging', 'packaging', 'fresh-cookie-lab-packaging-19'],
   ['Branding', 'branding', 'stemma-events-cover'], ['Posters', 'posters', 'koma-wa-ooo-04'], ['Something odd', 'something odd', null],
 ];
 const BUDGET = [ // naira, dollars
