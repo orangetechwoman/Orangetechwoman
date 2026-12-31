@@ -220,3 +220,8 @@ body:has(.book) .site-header { background: #0C0A09; }
   .days p:not(.d-m, .d-l, .d-tag, .d-lab, .d-lead, .back) { font-size: .9rem; } .days .d-lead { font-size: 1rem; } .days .d-glance dd { font-size: 1rem; } .days .d-xl { font-size: 2rem; } .days .d-why .d-xl { font-size: 3rem; } .days .d-l { font-size: 1.55rem; } .days .d-end .d-xl { font-size: 3.6rem; } .days .d-learn h3 { font-size: 1.05rem; } .days .d-num b { font-size: 7rem; }
 }
 .days .d-bright h2 + .d-stats { margin-top: clamp(28px, 3.4vw, 52px); }
+/* 100 days: the one that sold */
+.d-sold { background: #AFEEDB; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(36px, 6vw, 110px); align-items: center; } .d-sold > div:first-child > p { font-size: clamp(1.15rem, 1.8vw, 1.8rem); max-width: 19em; margin: 1em 0; } .d-van { position: relative; } .d-van .pic { margin: 0; }
+.d-seal { position: absolute; left: -9%; top: 11%; width: clamp(104px, 14vw, 210px); aspect-ratio: 1; display: grid; place-items: center; rotate: -14deg; color: #0C0A09; animation: dseal 3.4s ease-in-out infinite alternate; } .d-seal svg { grid-area: 1/1; width: 100%; fill: #FF6B17; } .d-seal b { grid-area: 1/1; font-family: 'Gochi Hand', var(--f); font-weight: 400; font-size: clamp(2rem, 4.4vw, 4rem); line-height: 1; } @keyframes dseal { to { rotate: -4deg; scale: 1.05; } }
+@media (max-width: 800px) { .d-sold { grid-template-columns: minmax(0, 1fr); gap: 26px; } .d-sold > div:first-child > p { font-size: 1rem; margin: .8em 0; } .d-seal { left: auto; right: -3%; top: -7%; } }
+@media (prefers-reduced-motion: reduce) { .d-seal { animation: none; } }

@@ -43,7 +43,7 @@ export function daysBook({ p, pic, esc, ends, root, cmp }) {
 
 <section class="d-type pn"><h2 class="d-xl r">Where type meets image.</h2><div class="d-steps r">${['10', '46', '47'].map((k) => pic(k, T)).join('')}</div></section>
 
-<section class="d-every pn"><div class="d-joy"><h2 class="d-xl r">The beauty in everyday things.</h2>${tag('#tinyjoys')}</div><div class="d-cols c4 r">${['48', '52', '49', '53', '50', '09', '51', '54'].map((k) => pic(k, H)).join('')}</div></section>
+<section class="d-every pn"><div class="d-joy"><h2 class="d-xl r">The beauty in everyday things.</h2>${tag('#tinyjoys')}</div><div class="d-cols c4 r">${['48', '49', '53', '50', '09', '51', '54'].map((k) => pic(k, H)).join('')}</div></section>
 
 <section class="d-vs pn"><h2 class="d-xl r">Day 1 vs Day 100</h2><div class="d-duel r"><div>${pic('24', B)}<p>Day 1</p></div><div class="mid">${tag('glow up!', 'cw')}<svg viewBox="0 0 116 42" aria-hidden="true"><path d="M3 21h108M92 3l20 18-20 18" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="sun">${pic('60', B)}<p>Day 100</p></div></div></section>
 
@@ -51,6 +51,8 @@ export function daysBook({ p, pic, esc, ends, root, cmp }) {
 <div class="d-grid">${wall.map((k) => `<img src="${root}assets/days/w/${k}.webp" width="420" height="${WALL[k][1]}" alt="${WALL[k][0]}" loading="lazy" decoding="async">`).join('')}</div></section>
 
 <section class="d-jewels pn"><div class="d-cols c3 r">${['01', '55', '03', '56', '02', '57'].map((k) => pic(k, H)).join('')}</div><div><h2 class="d-xl r">Some ${u('jewels')}</h2><p class="r">A few pieces I am proudest of.</p>${tag('extremely proud!', 'cw')}</div></section>
+
+<section class="d-sold pn"><div><h2 class="d-xl r">Somebody<br>bought this one.</h2><p class="r">The yellow van, packed and ready to go. I sold a copy of this art.</p></div><div class="d-van r">${pic('52', B)}<span class="d-seal" aria-label="Sold"><svg viewBox="0 0 200 200" aria-hidden="true"><path d="${Array.from({ length: 32 }, (_, i) => { const a = i / 32 * 2 * Math.PI, q = i % 2 ? 84 : 98; return `${i ? 'L' : 'M'}${(100 + Math.cos(a) * q).toFixed(1)} ${(100 + Math.sin(a) * q).toFixed(1)}`; }).join('')}Z"/></svg><b>sold!</b></span></div></section>
 
 <section class="d-fin pn"><div><h2 class="d-xl r">The finish line.</h2><p class="lm r">One hundred days and one very big number.</p>${tag('we made it!')}</div><div class="d-sk r">${pic('58', B)}<p>The sketch</p></div></section>
 

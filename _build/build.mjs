@@ -1,6 +1,7 @@
 // Static site generator: node _build/build.mjs  (writes HTML next to this folder)
 import { createHash } from 'node:crypto';
 import { busSvg } from './bus.mjs';
+import { little, scenes } from './little.mjs';
 import { extraDesigns } from './ball.mjs';
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -245,11 +246,11 @@ function work() {
   };
   const kit = (p) => p.drum ? 'drum' : ''; // only the talking drum has sound (assets/sound.js)
   // Work grid: the moving cover (a few sit on a colour tile), small text and tags under it. Two on a line on phones, four on a computer
-  const TILE = { '100-days-of-illustration': '#826DEE', 'platter-bistro': '#FFC61A', 'koma-wa-ooo': '#5EDFF0', 'fresh-cookie-lab-ads': '#F070A9' }; // the others float on the black page
+  const TILE = { '100-days-of-illustration': '#826DEE', 'platter-bistro': '#FFC61A', 'koma-wa-ooo': '#5EDFF0', 'fresh-cookie-lab-ads': '#F070A9', 'zaza-and-mofe': '#FF6DE5', 'fifa-2026': '#F46A08' }; // the others float on the black page
   const card = (p, i) => `<article class="card reveal" data-filters="${esc(p.filters.join('|'))}" data-cover="${p.slug}">
-<div class="tile${TILE[p.slug] ? `" style="--bg:${TILE[p.slug]}` : ' bare'}"><a class="tile-go" href="work/${p.slug}.html" tabindex="-1" aria-hidden="true"></a>${p.bus ? workBus(p) : p.tv ? workTv(p, i === 0) : p.billboard ? workBoard(p) : p.saw ? workWood(p) : p.box ? workBox(p) : p.stage ? workCards(p) : p.pop ? workPop(p) : p.feed ? workFeed(p) : `<a class="card-media dk-root"${p.drum ? ' data-ry="-32"' : p.disc ? ' data-ry="150"' : ''} href="work/${p.slug}.html" draggable="false" aria-label="${esc(p.name)}, view case study">${p.disc ? workDisc(p) : p.drum ? workDrum() : workSlab(p)}</a>`}${kit(p) ? `<button class="snd-btn" type="button" data-kit="${kit(p)}" aria-pressed="false" aria-label="Sound for ${esc(p.name)}">${SPK}</button>` : ''}</div>
+<div class="tile${TILE[p.slug] ? `" style="--bg:${TILE[p.slug]}` : ' bare'}"><a class="tile-go" href="work/${p.slug}.html" tabindex="-1" aria-hidden="true"></a>${p.little ? `<div class="sc ${p.scene}">${scenes[p.scene](root)}</div>` : p.bus ? workBus(p) : p.tv ? workTv(p, i === 0) : p.billboard ? workBoard(p) : p.saw ? workWood(p) : p.box ? workBox(p) : p.stage ? workCards(p) : p.pop ? workPop(p) : p.feed ? workFeed(p) : `<a class="card-media dk-root"${p.drum ? ' data-ry="-32"' : p.disc ? ' data-ry="150"' : ''} href="work/${p.slug}.html" draggable="false" aria-label="${esc(p.name)}, view case study">${p.disc ? workDisc(p) : p.drum ? workDrum() : workSlab(p)}</a>`}${kit(p) ? `<button class="snd-btn" type="button" data-kit="${kit(p)}" aria-pressed="false" aria-label="Sound for ${esc(p.name)}">${SPK}</button>` : ''}</div>
 <a class="card-text" href="work/${p.slug}.html"><h2 class="display">${esc(p.name)}</h2><p>${esc(p.blurb)}</p>${tags(p.tags, p)}</a></article>`;
-  return head({ title: `Work — ${NAME}`, desc: 'All work: retro posters, editorial series, brand identity, packaging and product design by orangetechwoman.', root, page: 'work' }) + nav(root, 'work') + `
+  return head({ title: `Work — ${NAME}`, desc: 'All work: retro posters, editorial series, brand identity, packaging and product design by orangetechwoman.', root, page: 'work', css: 'little.css' }) + nav(root, 'work') + `
 <main id="main">
 <section class="page-head glow"><div class="wrap">
 <div class="sec-head big-head"><h1 class="serif">All work</h1></div>
@@ -417,6 +418,14 @@ ${c.groups ? `<div class="fs-cards">${c.groups.map(group).join('')}</div>` : ''}
   const team = p.team ? `<section class="wrap team">${sectionHead('The team', `(${pad(p.team.length)})`)}<ul>${p.team.map(([n, r, url]) => `<li><span class="serif">${who(n, url)}</span><span class="eyebrow">${esc(r)}</span></li>`).join('')}</ul></section>` : '';
   const band = p.url === site.behance && p.slug !== '100-days-of-illustration' ? '' : `<section class="wrap"><div class="band"><div><p class="eyebrow">Full project</p><p class="serif">${esc(p.urlLabel)}</p></div><a class="btn btn-tang" href="${p.url}" target="_blank" rel="noopener">Open on Behance ${I.ext}</a></div></section>`;
   if (p.book) return brandBook(p, { s, next, root, cmp, who, team });
+  if (p.little) return head({ title: `${p.name} — ${NAME}`, desc: s.intro, root, page: 'case', share: p, css: 'little.css' }) + nav(root, 'work') + `
+<main id="main" class="case lp lp-${p.little}">
+<section class="page-head glow case-hero"><div class="wrap lp-hero"><div><a class="back" href="../work.html">← Back to work</a>
+<h1 class="display case-title">${title}</h1><p class="lede">${esc(s.intro)}</p></div><div class="sc">${scenes[p.scene](root)}</div></div></section>
+<section class="wrap overview"><div class="cards">${p.meta.map(([k, v]) => `<div class="mcard"><span class="eyebrow">${esc(k)}</span><b>${esc(v)}</b></div>`).join('')}</div></section>
+${little[p.little]({ pic, root, cmp })}
+<section class="wrap"><a class="next" href="${next.slug}.html"><span class="eyebrow">Next project</span><span class="row2"><span class="display">${esc(next.name)}</span>${ARROW}</span></a></section>
+</main>` + foot(root);
   const hero = s.hero || 'cover';
   return head({ title: `${p.name} — ${NAME}`, desc: s.intro, root, page: 'case', share: p, css: 'extras.css' }) + nav(root, 'work') + `
 <main id="main" class="case w-${W.key}">

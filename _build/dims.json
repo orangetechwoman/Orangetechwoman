@@ -200,8 +200,8 @@
 1420
 ],
 "100-days-of-illustration/52": [
-1400,
-1750
+1500,
+1875
 ],
 "100-days-of-illustration/53": [
 1400,
@@ -283,14 +283,6 @@
 883,
 1328
 ],
-"extras/fifa-world-cup": [
-1349,
-2000
-],
-"extras/ghana-must-goal": [
-1500,
-1980
-],
 "extras/koma-amala": [
 1312,
 2000
@@ -310,6 +302,30 @@
 "extras/zheynar-ticket": [
 1500,
 1875
+],
+"fifa-2026/01": [
+1250,
+1650
+],
+"fifa-2026/02": [
+1440,
+2134
+],
+"fifa-2026/03": [
+1440,
+2134
+],
+"fifa-2026/04": [
+1440,
+2134
+],
+"fifa-2026/05": [
+879,
+1157
+],
+"fifa-2026/cover": [
+1440,
+1901
 ],
 "fresh-cookie-lab-ads/01": [
 1440,
@@ -1042,5 +1058,33 @@
 "stemma-events/cover": [
 1500,
 1875
+],
+"zaza-and-mofe/01": [
+1355,
+1676
+],
+"zaza-and-mofe/02": [
+1355,
+1676
+],
+"zaza-and-mofe/03": [
+900,
+1952
+],
+"zaza-and-mofe/04": [
+900,
+1952
+],
+"zaza-and-mofe/05": [
+1440,
+1732
+],
+"zaza-and-mofe/06": [
+1440,
+1781
+],
+"zaza-and-mofe/cover": [
+1355,
+1676
 ]
 }

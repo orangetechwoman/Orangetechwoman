@@ -190,6 +190,22 @@ export const projects = [
     url: 'https://www.behance.net/gallery/252609241/FRESH-COOKIE-LAB-PRODUCTS-PACKAGING',
   },
   {
+    slug: 'zaza-and-mofe', little: 'zaza', scene: 'zaza' /* moving cover: hands picking sweets (_build/little.mjs, assets/zaza) */, n: '11', name: 'Zaza and Mofe', type: 'Character illustration',
+    filters: ['Illustration', 'UI & Web', 'Social'], tags: ['Illustration', 'Characters'],
+    blurb: 'Two characters I made for whimsy, and all the places they went after.',
+    title: 'ZAZA AND MOFE.', accent: 'MOFE.', intro: 'Two characters I made just for whimsy.',
+    meta: [['My role', 'Illustrator & designer'], ['Year', '2026'], ['Used in', 'App screens, social media']],
+    url: null,
+  },
+  {
+    slug: 'fifa-2026', little: 'fifa', scene: 'ghana' /* moving cover: the Ghana player walking (_build/little.mjs, assets/ghana) */, n: '12', name: 'FIFA 2026', type: 'Posters & illustration',
+    filters: ['Illustration', 'Posters'], tags: ['Illustration', 'Posters'],
+    blurb: 'Posters and illustrations I made during the World Cup.',
+    title: 'FIFA 2026, DRAWN.', accent: 'DRAWN.', intro: 'Posters and illustrations I made during the World Cup.',
+    meta: [['My role', 'Illustrator & designer'], ['Year', '2026'], ['Type', 'Posters, illustration']],
+    url: null,
+  },
+  {
     slug: 'naija-nostalgia', disc: true /* Work page shows a spinning DVD */, n: '05', name: 'Naija Nostalgia', type: 'Poster series',
     filters: ['Posters', 'Illustration'], tags: ['Illustration', 'Poster series'],
     blurb: 'A tongue-in-cheek poster series about the small-generator era, when “I better pass my nebo” was a status symbol.',
