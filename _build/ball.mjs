@@ -6,5 +6,7 @@ export const extraDesigns = {
   retrograde: ['Retrograde', 'Captured on film. Processed in dreams.'],
   'koma-amala': ['Amala, ₦2400', 'Mama put? Yes, but we’re cooler.', 'koma-wa-ooo'],
   'koma-ewa-agoyin': ['Ewa agoyin, ₦2200', 'Pair this one with agege bread.', 'koma-wa-ooo'],
+  'monaco-bad-decisions': ['Bad Decisions', 'Monaco Nightlife, Friday 25th December.'],
+  'monaco-black-card': ['Black Card Friday', 'Monaco Nightlife, Friday 18th December.'],
   'zheynar-ticket': ['Zheynar x KemzTradefair', 'Free tickets for Dublin, 15th August 2026.'],
 };
