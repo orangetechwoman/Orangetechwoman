@@ -80,7 +80,7 @@ export const site = {
    
   },
   marquee: ['Retro posters', 'Vector illustration', 'Brand identity', 'Social campaigns', 'Packaging', 'Product design'],
-  homeFeatured: ['afrika', '100-days-of-illustration', 'fresh-cookie-lab-ads'], // projects shown big on Home, in this order
+  homeFeatured: ['stemma-events', '100-days-of-illustration', 'shoplamy', 'fresh-cookie-lab-ads'], // projects shown big on Home, in this order
   deck: [
     // [number, pill, title, line, Work-page filter the arrow opens]
     ['01', 'Posters', 'Retro/Y2K posters', 'Old-school type, loud colour, zero chill.', 'Posters'],
@@ -190,7 +190,7 @@ export const projects = [
     url: null,
   },
   {
-    slug: 'stemma-events', book: 'stemma', stage: true /* Work page deals the business cards onto velvet (assets/cards.js) */, n: '06', name: 'Stemma Events', type: 'Brand identity',
+    slug: 'stemma-events', book: 'stemma', stage: true /* Work page floats the two business cards (assets/cards.js) */, n: '06', name: 'Stemma Events', type: 'Brand identity',
     filters: ['Branding', 'Social'], tags: ['Branding', 'Stationery'],
     blurb: 'A crest, a velvet curtain and plenty of burgundy for a premium event planner in Lagos and Abuja.',
     title: 'STEMMA EVENTS', accent: 'EVENTS',

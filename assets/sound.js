@@ -64,12 +64,10 @@ export const KITS = {
     start(c, o, t) { this.pop(c, o, t, 0); this.pop(c, o, t + .12, 4); },
     pop(c, o, t, i) { const f = 300 * Math.pow(2, [0, 2, 4, 7, 9, 12, 14, 16, 19, 21][i] / 12); tone(c, o, t, { f: f, f2: f * 2.3, g: .34, a: .003, d: .085 }); tone(c, o, t + .01, { type: 'triangle', f: f * 2, f2: f * 3.4, g: .08, a: .002, d: .05 }); hiss(c, o, t, { f: 3800, q: 2, g: .07, a: .001, d: .012 }); },
   },
-  // Stemma Events: thick card cuts the air, then lands on cloth
+  // Stemma Events: two cards drifting, so only a breath of air and a brush of paper
   stage: {
-    start(c, o, t) { this.tap(c, o, t + .16, 0); },
-    air(c, o, t, d) { hiss(c, o, t, { f: 900, f2: 3400, q: .9, g: .2, a: d * .7, d: d * .5 }); hiss(c, o, t + d * .2, { type: 'highpass', f: 6000, q: .5, g: .04, a: d * .5, d: d * .4 }); },
-    tap(c, o, t, n) { this.air(c, o, Math.max(c.currentTime, t - .15), .16); tone(c, o, t + .02, { f: n ? 210 : 170, f2: 78, g: .42, a: .002, d: .075 }); hiss(c, o, t + .02, { f: 1500, f2: 700, q: .8, g: .34, a: .001, d: .035 }); hiss(c, o, t + .05, { type: 'lowpass', f: 600, f2: 300, g: .16, a: .004, d: .12 }); if (n) hiss(c, o, t + .12, { f: 1900, q: 1, g: .1, a: .001, d: .03 }); },
-    lift(c, o, t) { this.air(c, o, t, .5); this.air(c, o, t + .32, .5); },
+    start(c, o, t) { this.drift(c, o, t); },
+    drift(c, o, t) { hiss(c, o, t, { f: 500, f2: 1500, q: .8, g: .16, a: .7, d: 1.1 }); hiss(c, o, t + .5, { type: 'highpass', f: 5200, q: .5, g: .035, a: .35, d: .5 }); hiss(c, o, t + 1.1, { f: 2600, f2: 1700, q: 1.2, g: .08, a: .05, d: .16 }); },
   },
   // AFRIKA: talking drum. Every beat bends its pitch the way the squeezed cords do, and the brass bells shiver
   drum: {

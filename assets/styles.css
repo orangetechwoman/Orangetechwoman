@@ -269,7 +269,7 @@ html:not(.pt) .pt-veil > * { animation-play-state: paused; }
 .selected { overflow-x: clip; }
 .proj-drum { display: block; width: min(82%, 250px); justify-self: center; }
 .proj-cover { display: grid; justify-items: center; }
-.proj-cover .tv { width: min(100%, 270px); margin-bottom: 0; } .proj-cover .card-media.feed { width: min(92%, 260px); margin-bottom: 0; }
+.proj-cover .tv { width: min(100%, 270px); margin-bottom: 0; } .proj-cover .card-media.feed { width: min(92%, 260px); margin-bottom: 0; } .proj-cover .stc { width: min(100%, 340px); margin-bottom: 0; } .proj-cover .card-media.pop { width: min(74%, 200px); margin: 26px 0 6px; }
 .proj-drum .dk-wrap { aspect-ratio: 100 / 122; }
 .proj-drum .dk-stage { cursor: pointer; }
 .more-link { display: flex; align-items: center; gap: clamp(14px, 2vw, 28px); padding: 40px 0; border-block: 1px solid var(--line); color: var(--hi); transition: padding .25s, color .25s; }
@@ -390,9 +390,9 @@ main { position: relative; z-index: 1; background: var(--bg); }
 .feed-set { display: grid; grid-template-columns: repeat(3, 1fr); gap: .9cqw; padding-bottom: .9cqw; }
 .feed .slot .feed-set img { position: static; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; opacity: 1; display: block; }
 @keyframes feedup { to { transform: translateY(-50%); } }
-/* Stemma Events: business cards on velvet (assets/cards.js). The cloth fades into the page */
-.stc { position: relative; display: block; width: 100%; aspect-ratio: 100 / 84; margin-bottom: 4px; }
-.stc-host { position: absolute; inset: -9% -9% -7%; pointer-events: none; -webkit-mask: radial-gradient(closest-side, #000 66%, transparent 99%); mask: radial-gradient(closest-side, #000 66%, transparent 99%); } .stc canvas, .stc img { position: absolute; inset: 0; display: block; width: 100% !important; height: 100% !important; object-fit: cover; } .stc.on img { display: none; }
+/* Stemma Events: two business cards floating (assets/cards.js) */
+.stc { position: relative; display: block; width: 100%; aspect-ratio: 100 / 86; margin-bottom: 4px; }
+.stc-host { position: absolute; inset: -6% -5%; pointer-events: none; } .stc canvas, .stc img { position: absolute; inset: 0; display: block; width: 100% !important; height: 100% !important; object-fit: contain; } .stc.on img { display: none; } .stc .dk-floor { bottom: -3%; height: 11%; }
 /* Fresh Cookie Lab: 3D box that opens (assets/box.js) */
 .box3d { position: relative; display: block; width: 100%; aspect-ratio: 100 / 90; margin-bottom: 4px; container-type: inline-size; }
 .box-host { position: absolute; inset: -5% -7%; pointer-events: none; }
@@ -673,7 +673,7 @@ main { position: relative; z-index: 1; background: var(--bg); }
   /* Home: name and artwork stay side by side, so two projects fit on a phone screen */
   .proj-text { gap: 11px; } .proj-text h3 { font-size: min(1.35rem, 5.4vw); } .proj-text .tags { gap: 5px; } .proj-text .tags li { padding: 4px 9px; font-size: .68rem; } .proj-text .link { font-size: .85rem; }
   .tv { width: min(100%, 280px); margin-inline: auto; }
-  .card-media.feed { width: min(100%, 330px); } .card-media.pop { width: min(80%, 300px); }
+  .card-media.feed { width: min(100%, 330px); } .card .card-media.pop { width: min(80%, 300px); }
   .deck { height: auto; display: grid; gap: 0; }
   .deck-sec .deck { height: 590px; }
   .dcard { width: min(300px, 80vw); height: 350px; border-radius: 32px; padding: 22px; }
@@ -689,3 +689,4 @@ main { position: relative; z-index: 1; background: var(--bg); }
 /* Work page: title and filters sit close together under the header */
 [data-page='work'] .page-head { padding-block: 28px clamp(28px, 5vw, 72px); } [data-page='work'] .page-head h1 { margin-bottom: 0; } [data-page='work'] .page-head .sec-head { margin-bottom: 0; padding-bottom: 0; } [data-page='work'] .filters { margin-top: 24px; }
 @media (max-width: 700px) { [data-page='work'] .page-head { padding-block: 14px 22px; } [data-page='work'] .filters { margin-top: 18px; } }
+@media (max-width: 700px) { .proj-cover .stc { width: 120%; } }
