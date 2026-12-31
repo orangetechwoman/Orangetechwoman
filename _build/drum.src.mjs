@@ -11,11 +11,14 @@ const TAU = Math.PI * 2, HALF = 1.12, R = 1;
 const tex = (c) => { const t = new CanvasTexture(c); t.colorSpace = SRGBColorSpace; t.anisotropy = 8; return t; };
 const canvas = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return [c, c.getContext('2d')]; };
 
+// Ojuju (Google Fonts, open licence), extra bold, only the letters of the title
+const OJUJU = 'data:font/woff2;base64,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';
+
 // plain white skin with the title curved around it: STUDY OF over the top, AFRIKA along the bottom
 function skin() {
   const S = 1024, [c, g] = canvas(S, S), t = tex(c);
   const arc = (str, size, rad, top) => {
-    g.font = `800 ${size}px Onest, sans-serif`;
+    g.font = `800 ${size}px Ojuju, Onest, sans-serif`;
     const gap = size * .05, w = [...str].map((ch) => g.measureText(ch).width + gap), sum = w.reduce((x, y) => x + y, 0), dir = top ? 1 : -1;
     let ang = -dir * sum / rad / 2;
     [...str].forEach((ch, i) => { ang += dir * w[i] / rad / 2; g.save(); g.rotate(ang); g.translate(0, top ? -rad : rad); g.fillText(ch, 0, 0); g.restore(); ang += dir * w[i] / rad / 2; });
@@ -27,7 +30,7 @@ function skin() {
     t.needsUpdate = true;
   };
   paint();
-  if (document.fonts) document.fonts.load('800 100px Onest', 'STUDY').then(paint, () => {});
+  if (window.FontFace) new FontFace('Ojuju', `url(${OJUJU})`, { weight: '800' }).load().then((f) => { document.fonts.add(f); paint(); }, () => {});
   return t;
 }
 
