@@ -148,9 +148,6 @@ ${facts(p, esc)}</section>
 
 <section class="st-vars" aria-label="Logo variations"><figure style="background:${R};color:${W}">${both()}<figcaption>Combined logo</figcaption></figure><figure style="background:${V};color:${W}">${arms('ar')}<figcaption>Crest</figcaption></figure><figure style="background:${W};color:${V}">${word()}<figcaption>Wordmark</figcaption></figure></section>
 
-<section class="st-ss pn"><div class="r">${h('One more version')}<h2 class="st-h">Small s or <em>big S?</em></h2><p>There was a lowercase wordmark too. Friendly, but it walked in quietly. The capital comes with a long, looping entrance, and that is the one that stayed.</p></div>
-<div class="st-try r"><svg class="mk" viewBox="20 6 650 236" role="img" aria-label="Lowercase version of the wordmark">${E(T.low)}</svg><i aria-hidden="true"></i>${word()}</div></section>
-
 <section class="st-venue">${pic('cover', HALF)}${pic('01', HALF)}</section>
 
 <section class="st-col"><div class="pn">${h('Colour palette')}<h2 class="st-h r">Burgundy hosts. <em>The rest are guests.</em></h2><p class="r">Tap a colour to copy it.</p></div>
