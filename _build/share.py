@@ -1,0 +1,49 @@
+# Link preview pictures (1200 x 630), one per case study -> assets/share/<slug>.jpg. Run after changing a design: python3 _build/share.py && node _build/build.mjs   (needs: pip install playwright pillow)
+import json, os, sys
+from PIL import Image
+from playwright.sync_api import sync_playwright
+R = os.path.realpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); B = json.load(open(R + '/_build/brands.json')); OUT = R + '/assets/share/'; os.makedirs(OUT, exist_ok=True)
+I = lambda s, n: f'file://{R}/images/{s}/{n}.jpg'
+A = lambda p: f'file://{R}/assets/{p}'
+pic = lambda u, w, x, y, r=0, extra='': f'<img src="{u}" style="position:absolute;width:{w}px;left:{x}px;top:{y}px;rotate:{r}deg;{extra}">'
+card = lambda u, w, x, y, r=0, rad=18: pic(u, w, x, y, r, f'border-radius:{rad}px;box-shadow:0 18px 44px rgba(0,0,0,.38);')
+fill = lambda u, pos='50% 50%': f'<img src="{u}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:{pos}">'
+crop = lambda u, sw, x, y, w, h, scale, l, t, extra='': f'<div style="position:absolute;left:{l}px;top:{t}px;width:{w*scale}px;height:{h*scale}px;overflow:hidden;{extra}"><img src="{u}" style="position:absolute;width:{sw*scale}px;left:{-x*scale}px;top:{-y*scale}px"></div>'
+SOFT = '-webkit-mask:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(transparent,#000 9%,#000 91%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect;'
+E = lambda d: f'<path fill-rule="evenodd" d="{d}"/>'
+st = B['stemma']; stem = f'<svg viewBox="8 8 790 648" width="430" fill="#FFFCE5" style="position:absolute;left:385px;top:126px;filter:drop-shadow(0 6px 24px rgba(40,0,8,.6))">{"".join(E(st[k]) for k in ("outer","inner","bloom","s","word","events"))}</svg>'
+kom = f'<svg viewBox="0 0 1300 352" width="500" fill="#0C0C0C" style="position:absolute;left:58px;top:226px">{"".join(E(d) for d in B["koma"].values())}</svg>'
+pak = f'<svg viewBox="0 0 1300 362" width="250" fill="#fff" color="#fff" style="position:absolute;left:52px;top:46px">{B["pako"]}</svg>'
+AD = 'fresh-cookie-lab-ads'; PL = 'platter-bistro'; KO = 'koma-wa-ooo'; NN = 'naija-nostalgia'
+D = {
+  '100-days-of-illustration': ('#F7F4EB', f'<img src="{A("days/scene-2000.webp")}" style="position:absolute;width:1200px;left:0;bottom:-26px">'),
+  PL: ('radial-gradient(circle at 74% 50%, #C4142B, #8A130C 70%)', card(I(PL, '10'), 330, 838, 150, 9) + card(I(PL, '14'), 330, 540, 158, -9) + card(I(PL, 'cover'), 372, 672, 64, 0)
+    + '<div style="position:absolute;left:56px;top:176px;background:#EEBD0B;border:9px solid #17100D;border-radius:22px;padding:22px 34px 30px;font:800 104px/.88 Onest;letter-spacing:-.055em;color:#17100D;rotate:-3deg">Platter<br>Bistro</div><i style="position:absolute;left:40px;top:168px;width:36px;height:36px;border-radius:50%;background:#0F5257;border:7px solid #17100D"></i>'),
+  'shoplamy': ('#F3F26B', f'<div style="position:absolute;inset:0;overflow:hidden"><img src="{A("lamy/base.webp")}" style="position:absolute;width:1420px;left:-110px;top:-20px"><img src="{A("lamy/base.webp")}" style="position:absolute;width:1420px;left:-110px;top:400px;transform:scaleY(-1);transform-origin:50% 0;clip-path:inset(0 0 76% 0);margin-top:420px"></div>'
+    + '<div style="position:absolute;left:700px;top:58px;width:430px;border:4px solid #111;background:#D9DCE6;padding:6px;box-shadow:14px 14px 0 #FD5DD5;rotate:2deg"><div style="background:linear-gradient(90deg,#FD5DD5,#8B5CF6 55%,#49C6F1);color:#fff;font:700 22px/1 Verdana,DejaVu Sans,sans-serif;padding:11px 13px;margin-bottom:6px;text-shadow:1px 1px 0 #333">the_big_sale.exe</div><div style="height:428px;overflow:hidden;position:relative">' + pic(A('lamy/base.webp'), 690, -132, -286) + '</div></div>'
+    + pic(A('lamy/the.webp'), 330, 40, 22, -4) + pic(A('lamy/big.webp'), 330, 330, 92, 3) + pic(A('lamy/sale.webp'), 450, 62, 286, -3) + pic(A('lamy/off.webp'), 330, 470, 470, -5) + pic(A('lamy/disco.webp'), 124, 1056, 474, 8) + pic(A('lamy/star.webp'), 130, 590, 18, 8) + pic(A('lamy/b1.webp'), 92, 40, 500, 10)),
+  'fresh-cookie-lab-packaging': ('#FD5470', f'<img src="{I("fresh-cookie-lab-packaging","05")}" style="position:absolute;width:1200px;left:0;top:-90px"><img src="{A("fcl-logo.webp")}" style="position:absolute;left:58px;bottom:34px;width:124px">'),
+  NN: ('#3A0A9C', crop(I(NN, 'cover'), 1440, 60, 190, 700, 420, 1.75, -6, -40) + crop(I(NN, 'cover'), 1440, 390, 172, 1000, 1290, .62, 604, 4, SOFT) + crop(I(NN, 'cover'), 1440, 64, 1480, 870, 360, .7, 34, 330, SOFT)),
+  'stemma-events': ('#550519', fill(A('stemma/curtain.webp'), '50% 42%') + '<div style="position:absolute;inset:0;background:radial-gradient(circle at 50% 48%,rgba(60,0,14,.42),rgba(20,0,5,.72))"></div>' + stem),
+  'afrika': ('#202318', f'<img src="{I("afrika","cover")}" style="position:absolute;width:880px;left:330px;top:-196px;-webkit-mask:linear-gradient(90deg,transparent,#000 4%)">' + '<div style="position:absolute;right:0;bottom:0;width:100%;height:70px;background:linear-gradient(transparent,#202318 80%)"></div><div style="position:absolute;left:52px;top:58px;font:800 150px/.8 Onest;letter-spacing:-.05em;color:#fff;transform:scale(.82,1.42);transform-origin:0 0;text-shadow:-2.5px 0 0 rgba(255,130,0,.9),2.5px 0 0 rgba(120,200,190,.8)">AF<br>RI<br>KA</div>'),
+  KO: ('#FFE732', kom + card(I(KO, '04'), 290, 650, 270, -7, 10) + card(I(KO, '05'), 290, 936, 236, 6, 10) + card(I(KO, '07'), 310, 782, 66, 0, 10)),
+  AD: ('linear-gradient(120deg,#F382AD,#E4548C)', ''.join(card(I(AD, n), 262, 560 + 284 * (i % 3), -96 + 344 * (i // 3) + [0, -90, 40][i % 3], -8, 22) for i, n in enumerate(['01', '03', '09', 'cover', '06', '11', '10', '05', '13'])) + f'<img src="{A("fcl-logo.webp")}" style="position:absolute;left:92px;top:126px;width:350px">'),
+  'pako': ('#B08F74', ''),
+}
+def pako():  # the split chair, with its two backgrounds stretched out to the sides
+    m = Image.open(R + '/images/pako/08.jpg').convert('RGB'); m = m.resize((820, round(m.height * 820 / m.width)), Image.LANCZOS); y = 196; m = m.crop((0, y, 820, y + 630)); W = Image.new('RGB', (1200, 630))
+    W.paste(m.crop((0, 0, 24, 630)).resize((190, 630), Image.BICUBIC), (0, 0)); W.paste(m.crop((796, 0, 820, 630)).resize((190, 630), Image.BICUBIC), (1010, 0)); W.paste(m, (190, 0)); W.save('/tmp/pako_bg.png'); return 'file:///tmp/pako_bg.png'
+D['pako'] = ('#B08F74', f'<img src="{pako()}" style="position:absolute;inset:0">' + pak)
+FONT = open('/tmp/f.css').read() if os.path.exists('/tmp/f.css') else "@import url('https://fonts.googleapis.com/css2?family=Onest:wght@800&display=swap');"
+with sync_playwright() as p:
+    b = p.chromium.launch(); g = b.new_page(viewport={'width': 1200, 'height': 630}, device_scale_factor=2)
+    for s, (bg, html) in D.items():
+        if len(sys.argv) > 1 and s not in sys.argv[1:]: continue
+        f = '/tmp/share.html'; open(f, 'w').write(f'<!doctype html><meta charset="utf-8"><style>{FONT}*{{box-sizing:border-box}}.ln{{fill:none;stroke:currentColor}}body{{margin:0;width:1200px;height:630px;overflow:hidden;position:relative;background:{bg}}}</style>{html}')
+        g.goto('file://' + f); g.wait_for_timeout(350); g.screenshot(path='/tmp/share.png'); im = Image.open('/tmp/share.png').convert('RGB').resize((1200, 630), Image.LANCZOS)
+        q = 90
+        while True:
+            im.save(OUT + s + '.jpg', quality=q, optimize=True, progressive=True)
+            if os.path.getsize(OUT + s + '.jpg') < 280_000 or q < 60: break
+            q -= 5
+        print(s, q, os.path.getsize(OUT + s + '.jpg') // 1024, 'KB')

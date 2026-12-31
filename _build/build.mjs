@@ -1,4 +1,5 @@
 // Static site generator: node _build/build.mjs  (writes HTML next to this folder)
+import { createHash } from 'node:crypto';
 import { busSvg } from './bus.mjs';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -51,7 +52,10 @@ const SPLASH = `<div class="sp" aria-hidden="true"><svg viewBox="0 0 174 44">
 if(!h.classList.contains('splash'))return s.remove();s.addEventListener('animationend',function(e){if(e.animationName==='sp-out')end()});s.addEventListener('pointerdown',skip);addEventListener('keydown',skip);
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)setTimeout(end,700)})()</script>\n`;
 
-function head({ title, desc, root, page, fonts = '', css = '', theme = '#0C0A09' }) {
+// picture and address that show when a link is shared. Case studies have their own picture (made by _build/share.py)
+const sharePic = (slug, name) => { const f = join(OUT, 'assets', 'share', `${slug}.jpg`); if (!slug || !existsSync(f)) return { src: `${site.home}/assets/share.png`, type: 'png', alt: 'theorange techwoman logo' }; return { src: `${site.home}/assets/share/${slug}.jpg?v=${createHash('md5').update(readFileSync(f)).digest('hex').slice(0, 6)}`, type: 'jpeg', alt: `${name}, by Adedoyin Akinsanya` }; };
+function head({ title, desc, root, page, fonts = '', css = '', theme = '#0C0A09', share = null }) {
+  const sp = sharePic(share?.slug, share?.name);
   return `<!doctype html>
 <html lang="en" data-theme="dark">
 <head>
@@ -63,12 +67,17 @@ function head({ title, desc, root, page, fonts = '', css = '', theme = '#0C0A09'
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="theorange techwoman">
-<meta property="og:image" content="${site.home}/assets/share.png">
-<meta property="og:image:type" content="image/png">
+${share ? `<meta property="og:url" content="${site.home}/work/${share.slug}">
+<link rel="canonical" href="${site.home}/work/${share.slug}">
+` : ''}<meta property="og:image" content="${sp.src}">
+<meta property="og:image:type" content="image/${sp.type}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="theorange techwoman logo">
+<meta property="og:image:alt" content="${esc(sp.alt)}">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(title)}">
+<meta name="twitter:description" content="${esc(desc)}">
+<meta name="twitter:image" content="${sp.src}">
 <meta name="theme-color" content="${theme}">
 <link rel="icon" href="${FAV}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -332,7 +341,7 @@ function caseStudy(p, i) {
   const band = p.url === site.behance && p.slug !== '100-days-of-illustration' ? '' : `<section class="wrap"><div class="band"><div><p class="eyebrow">Full project</p><p class="serif">${esc(p.urlLabel)}</p></div><a class="btn btn-tang" href="${p.url}" target="_blank" rel="noopener">Open on Behance ${I.ext}</a></div></section>`;
   if (p.book) return brandBook(p, { s, next, root, cmp, who, team });
   const hero = s.hero || 'cover';
-  return head({ title: `${p.name} — ${site.name}`, desc: s.intro, root, page: 'case', css: 'extras.css' }) + nav(root, 'work') + `
+  return head({ title: `${p.name} — ${site.name}`, desc: s.intro, root, page: 'case', share: p, css: 'extras.css' }) + nav(root, 'work') + `
 <main id="main" class="case w-${W.key}">
 <section class="page-head glow case-hero"><div class="wrap hero-grid">
 <div><a class="back" href="../work.html">← Back to work</a><p class="eyebrow acc">Case study ${p.n} / ${pad(projects.length)}</p>
@@ -352,7 +361,7 @@ function brandBook(p, { s, next, root, cmp, who, team }) {
   const [book, fonts] = BOOKS[p.book];
   const pic = (k, sizes, cls = '') => { const [t, l] = s.caps[k]; const [w, h] = DIMS[`${p.slug}/${k}`] || [4, 5]; return `<figure class="pic ${cls}" style="--g:${(w / h).toFixed(3)}">${slot(root, `${p.slug}/${k}`, `${p.name}: ${t}`, `${w}/${h}`, '', false, sizes).replace('<div class="slot"', `<div class="slot" data-t="${esc(t)}" data-l="${esc(l)}"`)}</figure>`; };
   const ends = `<div class="bk-links r"><a class="bk-btn" href="${p.url}" target="_blank" rel="noopener">${p.linkText || (p.url === site.behance ? 'See more on Behance' : 'See it on Behance')} ${I.ext}</a><a class="bk-next" href="${next.slug}.html"><span>Next project</span><b>${esc(next.name)} ${ARROW}</b></a></div>`;
-  return head({ title: `${p.name} — ${site.name}`, desc: s.intro, root, page: 'case', fonts, css: 'brand.css' }) + nav(root, 'work') + '\n' + book({ p, pic, esc, ends, root, bus: busSvg.replace(/href="assets/g, `href="${root}assets`), cmp: cmp.match(/<div class="cmp"[\s\S]*<\/div>/)?.[0] || '', team: `<ul class="p-team r">${(p.team || []).map(([n, r, url]) => `<li><b>${who(n, url)}</b><span>${esc(r)}</span></li>`).join('')}</ul>` }) + '\n</main>' + foot(root);
+  return head({ title: `${p.name} — ${site.name}`, desc: s.intro, root, page: 'case', share: p, fonts, css: 'brand.css' }) + nav(root, 'work') + '\n' + book({ p, pic, esc, ends, root, bus: busSvg.replace(/href="assets/g, `href="${root}assets`), cmp: cmp.match(/<div class="cmp"[\s\S]*<\/div>/)?.[0] || '', team: `<ul class="p-team r">${(p.team || []).map(([n, r, url]) => `<li><b>${who(n, url)}</b><span>${esc(r)}</span></li>`).join('')}</ul>` }) + '\n</main>' + foot(root);
 }
 
 function write(file, html) {
