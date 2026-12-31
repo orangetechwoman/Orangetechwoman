@@ -677,10 +677,6 @@ main { position: relative; z-index: 1; background: var(--bg); }
   .proj-text { gap: 11px; } .proj-text h3 { font-size: min(1.35rem, 5.4vw); } .proj-text .tags { gap: 5px; } .proj-text .tags li { padding: 4px 9px; font-size: .68rem; } .proj-text .link { font-size: .85rem; }
   .tv { width: min(100%, 280px); margin-inline: auto; }
   .card-media.feed { width: min(100%, 330px); } .card .card-media.pop { width: min(80%, 300px); }
-  .deck { height: auto; display: grid; gap: 0; }
-  .deck-sec .deck { height: 590px; }
-  .dcard { width: min(300px, 80vw); height: 350px; border-radius: 32px; padding: 22px; }
-  .dcard .n { font-size: 2.8rem; } .dcard .bot b { font-size: 1.5rem; } .dcard .go { width: 44px; height: 44px; right: 22px; top: 96px; }
   .proj-media { gap: 14px; } .proj-media .main { flex-basis: 62%; }
   .index a, .index .static { gap: 14px; padding: 18px 0; } .index .eyebrow { display: none; } .index .name { font-size: 1.5rem; }
   .cards { gap: 10px; } .mcard { min-height: 128px; border-radius: 22px; padding: 18px; } .mcard b { font-size: 1rem; }
@@ -789,3 +785,19 @@ a.card-text { display: grid; grid-template-columns: minmax(0, 1fr); gap: 7px; co
   .bf-chips { gap: 8px; } .bf-chips span { padding: 13px 16px; font-size: .95rem; } .bf-send { width: 100%; justify-content: center; } .reach .at { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .lt, .mk-pic, .bf-done > svg, .lt-stamp.pop { transition: none; animation: none; } }
+
+/* What I do, on phones: five slim cards in one straight row; the open one shows its title, line and arrow */
+@media (max-width: 760px) {
+  .deck { display: flex; gap: 6px; height: 300px; margin-top: 28px; }
+  .dcard { position: relative; flex: 1 1 0; min-width: 0; width: auto; height: 100%; padding: 16px 0; border-radius: 20px; box-shadow: none; transition: flex-grow .5s cubic-bezier(.2,.8,.2,1); }
+  .dcard.open { flex-grow: 4.2; }
+  .dcard .top { flex: 1; flex-direction: column; justify-content: space-between; align-items: center; }
+  .dcard .n { font-size: 1.15rem; letter-spacing: -.04em; }
+  .dcard .pill { writing-mode: vertical-rl; rotate: 180deg; border: 0; padding: 0; opacity: 1; font: 700 1rem/1 var(--f-sans); letter-spacing: -.01em; text-transform: none; }
+  .dcard .bot, .dcard .go { opacity: 0; visibility: hidden; transition: opacity .2s; }
+  .dcard .bot { position: absolute; left: 16px; bottom: 16px; width: 138px; gap: 6px; text-align: left; } .dcard .bot b { font-size: 1.08rem; line-height: 1.02; } .dcard .bot span { font-size: .85rem; line-height: 1.35; }
+  .dcard .go { left: 16px; right: auto; top: 58px; width: 42px; height: 42px; }
+  .dcard .rings { top: 90px; }
+  .dcard.open .top { align-items: flex-start; padding-left: 16px; } .dcard.open .n { font-size: 2rem; } .dcard.open .pill { display: none; }
+  .dcard.open .bot, .dcard.open .go { opacity: 1; visibility: visible; transition: opacity .3s .22s; }
+}

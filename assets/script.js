@@ -382,24 +382,21 @@
     window.addEventListener('hashchange', function () { fromHash(true); });
   }
 
-  // card deck: fan on desktop, stack on mobile; click a card to bring it to the front
+  // card deck: a fan on desktop (click a card to bring it to the front), one straight row on phones (tap a card to open it)
   var deck = d.getElementById('deck');
   if (deck) {
     var cards = Array.prototype.slice.call(deck.children), order = cards.slice();
-    var tilt = [-6, -2, 2, -3, 5], tiltM = [-3, 2, -2, 3, -2], offY = [30, 12, 20, 8, 22];
+    var tilt = [-6, -2, 2, -3, 5], offY = [30, 12, 20, 8, 22];
     function layout() {
-      var mobile = window.innerWidth <= 760, w = cards[0].offsetWidth, h = cards[0].offsetHeight, W = deck.clientWidth;
-      var step = mobile ? 0 : Math.max(60, Math.min(w * .94, (W - w) / (cards.length - 1)));
-      order.forEach(function (c, i) {
-        c.style.zIndex = i + 1;
-        c.style.left = (mobile ? Math.max(0, (W - w) / 2) + (i % 2 ? 8 : -8) : i * step) + 'px';
-        c.style.top = (mobile ? i * 84 : offY[i]) + 'px';
-        c.style.transform = 'rotate(' + (mobile ? tiltM[i] : tilt[i]) + 'deg)';
-      });
-      deck.style.height = (mobile ? (cards.length - 1) * 84 + h + 30 : h + 110) + 'px';
+      if (window.innerWidth <= 760) { cards.forEach(function (c) { c.style.cssText = ''; }); deck.style.height = ''; return; }
+      var w = cards[0].offsetWidth, h = cards[0].offsetHeight, W = deck.clientWidth, step = Math.max(60, Math.min(w * .94, (W - w) / (cards.length - 1)));
+      order.forEach(function (c, i) { c.style.zIndex = i + 1; c.style.left = i * step + 'px'; c.style.top = offY[i] + 'px'; c.style.transform = 'rotate(' + tilt[i] + 'deg)'; });
+      deck.style.height = h + 110 + 'px';
     }
+    cards[0].classList.add('open');
     cards.forEach(function (c) {
       var shuffle = function () {
+        if (window.innerWidth <= 760) { cards.forEach(function (x) { x.classList.toggle('open', x === c); }); return; }
         var top = order[order.length - 1];
         if (c === top) { order.unshift(order.pop()); } else { order.splice(order.indexOf(c), 1); order.push(c); }
         layout();

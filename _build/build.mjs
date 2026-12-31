@@ -82,11 +82,11 @@ ${share ? `<meta property="og:url" content="${site.home}/work/${share.slug}">
 <meta name="twitter:description" content="${esc(desc)}">
 <meta name="twitter:image" content="${sp.src}">
 <meta name="theme-color" content="${theme}">
-<link rel="icon" href="${root}favicon.ico" sizes="32x32">
-<link rel="icon" href="${root}favicon.svg" type="image/svg+xml">
-<link rel="icon" href="${root}favicon-96.png" sizes="96x96" type="image/png">
-<link rel="apple-touch-icon" href="${root}apple-touch-icon.png">
-<link rel="manifest" href="${root}site.webmanifest">
+<link rel="icon" href="/favicon.ico?v=3" sizes="32x32">
+<link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml">
+<link rel="icon" href="/favicon-96.png?v=3" sizes="96x96" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3">
+<link rel="manifest" href="/site.webmanifest?v=3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&family=DM+Mono${page === 'home' || page === 'play' ? '&family=Anton' : ''}${fonts}&display=swap" rel="stylesheet">
@@ -271,8 +271,8 @@ ${stamp(root, 'about/portrait', 'Portrait', '4/5', 'tilt', 'Portrait of Adedoyin
 <div><h2 class="eyebrow" style="margin-bottom:14px">Toolbox</h2><ul class="tags big">${about.toolbox.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div></section>
 <section class="deck-sec glow"><div class="wrap">
 <p class="eyebrow">(What I do)</p><h2 class="serif big">Five ways I make noise.</h2>
-<div class="deck" id="deck" aria-label="What I do. Click a card to bring it to the front">
-${site.deck.map((d, i) => `<div class="dcard c${i + 1}" role="group" tabindex="0" aria-label="${esc(d[2])}. Click or press Enter to bring this card to the front"><span class="top"><span class="n serif">${d[0]}</span><span class="pill">${esc(d[1])}</span></span><span class="rings" aria-hidden="true"></span><span class="bot"><b class="display">${esc(d[2])}</b><span>${esc(d[3])}</span></span><a class="go" href="work.html${d[4] && d[4] !== 'All' ? '#filter=' + encodeURIComponent(d[4]) : ''}" aria-label="See ${esc(d[2])} work">${ARROW}</a></div>`).join('')}
+<div class="deck" id="deck" aria-label="What I do. Choose a card to see more">
+${site.deck.map((d, i) => `<div class="dcard c${i + 1}" role="group" tabindex="0" aria-label="${esc(d[2])}. Choose this card to see more"><span class="top"><span class="n serif">${d[0]}</span><span class="pill">${esc(d[1])}</span></span><span class="rings" aria-hidden="true"></span><span class="bot"><b class="display">${esc(d[2])}</b><span>${esc(d[3])}</span></span><a class="go" href="work.html${d[4] && d[4] !== 'All' ? '#filter=' + encodeURIComponent(d[4]) : ''}" aria-label="See ${esc(d[2])} work">${ARROW}</a></div>`).join('')}
 </div>
 </div></section>
 <section class="wrap reveal collabs">${sectionHead('Worked with', `(${pad(about.collabs.length)})`)}
