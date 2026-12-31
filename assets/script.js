@@ -101,37 +101,72 @@
     window.addEventListener('resize', function () { if (box.open) size(); });
   })();
 
-  // the page rises in: every block floats up slowly as it is scrolled to (.rise in styles.css), neighbours one after the other
+  // the page rises in. What is on screen when a page opens floats up by itself (.rise in styles.css).
+  // Everything further down follows the scroll: it rises and brightens as you pull it up, and sinks again when you go back
   (function () {
     d.querySelectorAll('.reveal').forEach(function (el) { el.classList.remove('reveal'); });
-    if (!('IntersectionObserver' in window) || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var SPAN = .46, FAR = .17, RIPPLE = .1, EASE = 6.5; // share of the screen a block needs to settle, how far it travels, how much later the right side starts, how tightly it follows the finger
     var html = d.documentElement, covered = function () { return html.classList.contains('splash') || html.classList.contains('pt'); };
     var painted = !covered() && window.performance && performance.getEntriesByType && performance.getEntriesByType('paint').length > 0;
-    var list = [].slice.call(d.querySelectorAll('.hero-intro, .hero-poster, .sec-head, .page-head .big, .page-head .lede, .filters, .card, .proj-row, .more-link, .fact-tag, .hero-title, .go-play, .about-hero > *, .about-body > *, .deck-sec .eyebrow, .deck-sec .big, .deck, .index li, .contact > *, .case-hero .hero-grid > *, .mcard, .brief > *, .pull, .decision > *, .gal > *, .three > *, .team li, .principles li, .band, .next, .loud > *'));
+    var list = [].slice.call(d.querySelectorAll('.hero-intro, .hero-poster, .sec-head, .page-head .big, .page-head .lede, .filters, .card, .proj-row, .more-link, .fact-tag, .hero-title, .go-play, .about-hero > *, .about-body > *, .deck-sec .eyebrow, .deck-sec .big, .deck, .index li, .contact > *, .case-hero .hero-grid > *, .mcard, .brief > *, .pull, .decision > *, .gal > *, .three > *, .team li, .principles li, .band, .next'));
     // one rise at a time: skip anything sitting inside a block that already rises
     list = list.filter(function (el) { return !list.some(function (o) { return o !== el && o.contains(el); }); });
-    // on a slow line the top of the page may already be showing: leave that part alone rather than blink it out
-    if (painted) list = list.filter(function (el) { return el.getBoundingClientRect().top > window.innerHeight; });
-    list.forEach(function (el) { el.classList.add('rise'); });
-    var tidy = function (el) { el.classList.remove('rise', 'up'); el.style.removeProperty('--late'); };
-    var watch = function () {
-      var io = new IntersectionObserver(function (es) {
-        var n = 0;
-        es.forEach(function (e) {
-          if (!e.isIntersecting && !(e.boundingClientRect.bottom < 0 && e.boundingClientRect.height)) return;
-          var el = e.target; io.unobserve(el);
-          if (!e.isIntersecting) { tidy(el); return; } // already scrolled past
-          var late = Math.min(n++, 6) * 110; el.style.setProperty('--late', late + 'ms'); el.classList.add('up');
-          setTimeout(function () { tidy(el); }, late + 1700);
+    var y0 = window.pageYOffset, h0 = window.innerHeight, first = [], items = [];
+    list.forEach(function (el) { var r = el.getBoundingClientRect(); if (r.top + y0 < h0 * .97) first.push(el); else items.push({ el: el, v: -1, off: 0 }); });
+
+    // 1. the opening screen. On a slow line it may already be showing: then leave it alone rather than blink it out
+    if (!painted && y0 < 40) {
+      first.forEach(function (el) { el.classList.add('rise'); });
+      var open = function () {
+        first.forEach(function (el, n) {
+          var late = 60 + Math.min(n, 6) * 110; el.style.setProperty('--late', late + 'ms'); void el.offsetWidth; el.classList.add('up');
+          setTimeout(function () { el.classList.remove('rise', 'up'); el.style.removeProperty('--late'); }, late + 1700);
         });
-      }, { threshold: .01 });
-      list.forEach(function (el) { io.observe(el); });
+      };
+      if (covered() && window.MutationObserver) { var mo = new MutationObserver(function () { if (!covered()) { mo.disconnect(); open(); } }); mo.observe(html, { attributes: true, attributeFilter: ['class'] }); } else open();
+    }
+
+    // 2. the rest follows the scroll, with a little weight so it glides instead of jerking
+    var raf = 0, last = 0;
+    var step = function (now) {
+      raf = 0; var dt = last ? Math.min(.05, (now - last) / 1000) : .016; last = now;
+      var y = window.pageYOffset, h = window.innerHeight, w = html.clientWidth, end = html.scrollHeight - h, k = 1 - Math.exp(-dt * EASE), busy = false;
+      var seen = items.map(function (it) { return it.el.offsetWidth ? it.el.getBoundingClientRect() : null; });
+      items.forEach(function (it, n) {
+        var r = seen[n]; if (!r) return;
+        var top = r.top - it.off + y, from = top - h + h * RIPPLE * Math.max(0, r.left / w), to = Math.min(from + h * SPAN, end - 8), t;
+        if (top < h * .97 || to <= from) t = top < h * .97 ? 1 : +(y >= to); else t = Math.max(0, Math.min(1, (y - from) / (to - from)));
+        if (it.v < 0 || r.bottom - it.off < 0) it.v = t; else { it.v += (t - it.v) * k; if (Math.abs(t - it.v) < .002) it.v = t; else busy = true; }
+        if (it.v === it.was) return; it.was = it.v;
+        if (it.v === 1) { it.off = 0; it.el.style.opacity = it.el.style.translate = it.el.style.willChange = ''; return; }
+        it.off = Math.round(Math.pow(1 - it.v, 1.6) * h * FAR * 10) / 10;
+        it.el.style.opacity = (it.v * it.v * (3 - 2 * it.v)).toFixed(3); it.el.style.translate = '0 ' + it.off + 'px'; it.el.style.willChange = 'translate, opacity';
+      });
+      if (busy) raf = requestAnimationFrame(step); else last = 0;
     };
-    if (covered() && window.MutationObserver) {
-      var mo = new MutationObserver(function () { if (!covered()) { mo.disconnect(); watch(); } }); mo.observe(html, { attributes: true, attributeFilter: ['class'] });
-    } else watch();
+    var wake = function () { if (!raf) raf = requestAnimationFrame(step); };
+    window.addEventListener('scroll', wake, { passive: true }); window.addEventListener('resize', wake); window.addEventListener('load', wake);
+    if (window.ResizeObserver) new ResizeObserver(wake).observe(d.body);
+    step(0);
   })();
 
+  // the footer waits underneath and the page slides up off it, like a curtain. Only when the whole footer fits on the screen, or its top could never be seen
+  (function () {
+    var main = d.querySelector('main'), foot = d.querySelector('.site-footer'), bar = foot && foot.querySelector('.bar'), html = d.documentElement; if (!main || !foot) return;
+    var fits = false, wait = 0;
+    var look = function () {
+      wait = 0; var h = window.innerHeight, b = main.getBoundingClientRect().bottom;
+      html.classList.toggle('curtain', fits && b < h * 1.6); // only near the end, so nothing hides under the page the rest of the time
+      // iPhone Safari: the colour behind its floating address bar follows the footer (see .at-end in styles.css)
+      html.classList.toggle('at-end', fits ? b < h - 2 : bar.getBoundingClientRect().top < h);
+    };
+    var go = function () { if (!wait) wait = requestAnimationFrame(look); };
+    var size = function () { fits = foot.offsetHeight <= window.innerHeight - 64; go(); };
+    window.addEventListener('scroll', go, { passive: true }); window.addEventListener('resize', size); window.addEventListener('load', size);
+    if (window.ResizeObserver) new ResizeObserver(size).observe(foot);
+    size();
+  })();
 
   // 3D slabs (Home hero + Work cards): spin by themselves, drag to spin. With data-items (hero) the hidden side swaps to the next illustration
   d.querySelectorAll('.dk-root').forEach(function (root, idx) {
@@ -358,10 +393,6 @@
       mo.observe(html, { attributes: true, attributeFilter: ['class'] });
     } else go();
   }
-
-  // iPhone Safari: colour behind the floating address bar follows the footer (see .at-end in styles.css)
-  var bar = d.querySelector('.site-footer .bar');
-  if (bar && window.IntersectionObserver) new IntersectionObserver(function (e) { d.documentElement.classList.toggle('at-end', e[e.length - 1].isIntersecting); }).observe(bar);
 
   // Play page
   var play = d.getElementById('game');
