@@ -48,3 +48,7 @@ if (st) { const s = all('.xs-s', st), bars = all('.xs-bars b', st), bag = q('.xs
   q('.xs-cart', st).addEventListener('click', () => { const b = q('b', bag); b.textContent = +b.textContent + 1; bag.classList.remove('hop'); void bag.offsetWidth; bag.classList.add('hop'); });
   const tick = (now) => { if (!vis) return; p += Math.min(60, now - last) / LEN; last = now; if (p >= 1) go(n + 1); else draw(); requestAnimationFrame(tick); };
   draw(); if (!calm) seen(st, (v) => { if (v && !vis) { vis = true; last = performance.now(); requestAnimationFrame(tick); } vis = v; }); }
+
+// the full-width moments: the light switch, and the line that turns the right way up
+const nb = q('.b-nebo'); if (nb) q('.bn-sw', nb).addEventListener('click', (e) => { const on = nb.classList.toggle('lit'); e.currentTarget.setAttribute('aria-pressed', on); });
+all('[data-in]').forEach((el) => calm ? el.classList.add('in') : new IntersectionObserver((e) => { const v = e[e.length - 1]; if (v.intersectionRatio > .55) el.classList.add('in'); else if (!v.isIntersecting) el.classList.remove('in'); }, { threshold: [0, .6] }).observe(el));

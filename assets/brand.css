@@ -59,6 +59,13 @@ body:has(.book) .site-header { background: #0C0A09; }
 .k-end .bk-btn { background: var(--y); color: var(--d); } .k-end .bk-next b { font: 700 clamp(1.6rem, 3.4vw, 3.4rem)/1 'Ojuju', var(--f); }
 .k-crop { color: var(--y); font-size: 21.5vw; line-height: .7; letter-spacing: -.045em; white-space: nowrap; margin: clamp(60px, 8vw, 130px) calc(var(--pad) * -1) 0 !important; height: .5em; text-align: center; }
 
+/* the danfo from the Work page, driving through Koma's own street */
+.k-bus { position: relative; background: var(--b); } .k-bus .bus { margin: 0; } .k-bus .bus-scene { height: 46cqw; -webkit-mask: none; mask: none; } .k-bus .bus-road { bottom: 0; height: 9.6cqw; background: var(--d); border-top: .6cqw solid var(--y); } .k-bus .bus-road::after { bottom: 3.2cqw; height: .7cqw; background: repeating-linear-gradient(90deg, var(--y) 0 8cqw, transparent 8cqw 16cqw); opacity: 1; }
+.k-bus .bus-run { width: 62cqw; left: 19cqw; bottom: 3.6cqw; } .k-bus .bus-voom { font: 800 16cqw/1 'Ojuju', var(--f); letter-spacing: -.05em; bottom: 16cqw; color: var(--r); } .k-bus .bus-smoke i { width: 5cqw; height: 5cqw; background: #fff; } .k-bus .bus-lines i { background: linear-gradient(90deg, var(--r), transparent); }
+.k-bus .bus.go .bus-run { animation-name: kbus; } @keyframes kbus { 0% { transform: translateX(84cqw); animation-timing-function: cubic-bezier(.12,.75,.3,1); } 22% { transform: translateX(5cqw); animation-timing-function: linear; } 58% { transform: translateX(-3cqw); animation-timing-function: ease-in-out; } 63% { transform: translateX(1cqw) skewX(3deg); animation-timing-function: cubic-bezier(.6,0,.9,.5); } 76%, 100% { transform: translateX(-130cqw) skewX(-7deg); } }
+.k-bus .snd-btn { position: absolute; right: var(--pad); top: clamp(16px, 2.4vw, 34px); z-index: 2; border: 2px solid var(--d); color: var(--d); } .k-bus .snd-btn[aria-pressed='true'] { background: var(--y); border-color: var(--d); }
+@media (max-width: 800px) { .k-bus .bus-scene { height: 74cqw; } .k-bus .bus-run { width: 88cqw; left: 6cqw; bottom: 6cqw; } .k-bus .bus-road { height: 15cqw; } .k-bus .bus-road::after { bottom: 5cqw; } .k-bus .bus-voom { bottom: 28cqw; font-size: 17cqw; } }
+
 /* ---------- PAKO ---------- */
 .pako { --tang: #EB6228; --acc: #EB6228; --wood: #2A211B; --o: #EB6228; --rust: #7A3420; --sand: #F2E9D8; --olive: #6E7A4E; --ochre: #DDA53B; --fr: 'Fraunces', Georgia, serif; --mo: 'Space Mono', ui-monospace, monospace; background: var(--wood); color: var(--sand); font: 300 clamp(1.05rem, 1.35vw, 1.3rem)/1.5 var(--fr); }
 .pako .sand { background: var(--sand); color: var(--wood); } .pako .grain { background: #3a261a url(pako-wood.webp) center / cover; }
