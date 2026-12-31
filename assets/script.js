@@ -274,10 +274,10 @@
     if (!still) start();
   });
 
-  // The 100 Days TV, the Platter billboard, the PAKO saw and the Fresh Cookie Lab box: load near the screen, play only while visible
-  d.querySelectorAll('.tv, .wood, .box3d, .board').forEach(function (set) {
+  // The 100 Days TV, the Platter billboard, the PAKO saw, the Fresh Cookie Lab box and the Stemma cards: load near the screen, play only while visible
+  d.querySelectorAll('.tv, .wood, .box3d, .board, .stc').forEach(function (set) {
     var ctl = null, vis = false;
-    var load = function () { (set.classList.contains('wood') ? import('./wood.js') : set.classList.contains('box3d') ? import('./box.js') : set.classList.contains('board') ? import('./billboard.js') : import('./tv.js')).then(function (m) { ctl = m.default(set); set.tvCtl = ctl; if (ctl) ctl.play(vis); }).catch(function () {}); };
+    var load = function () { (set.classList.contains('wood') ? import('./wood.js') : set.classList.contains('box3d') ? import('./box.js') : set.classList.contains('stc') ? import('./cards.js') : set.classList.contains('board') ? import('./billboard.js') : import('./tv.js')).then(function (m) { ctl = m.default(set); set.tvCtl = ctl; if (ctl) ctl.play(vis); }).catch(function () {}); };
     if (!('IntersectionObserver' in window)) { vis = true; load(); return; }
     var near = new IntersectionObserver(function (es) { if (es[es.length - 1].isIntersecting) { near.disconnect(); load(); } }, { rootMargin: '600px' }); near.observe(set);
     new IntersectionObserver(function (es) { vis = es[es.length - 1].isIntersecting; if (ctl) ctl.play(vis); }, { threshold: .2 }).observe(set);
@@ -294,14 +294,6 @@
     p.querySelectorAll('.pop-layer img').forEach(function (im, n) { var say = function () { setTimeout(function () { if (p.classList.contains('go')) p.dispatchEvent(new CustomEvent('snd', { detail: ['pop', n] })); }, 690); }; im.addEventListener('animationstart', say); im.addEventListener('animationiteration', say); });
     if (!('IntersectionObserver' in window)) { p.classList.add('go'); return; }
     new IntersectionObserver(function (es) { p.classList.toggle('go', es[es.length - 1].isIntersecting); }, { threshold: .15 }).observe(p);
-  });
-
-  // Stemma crest: the curtain runs only while on screen, and tells sound.js when it opens and closes
-  d.querySelectorAll('.stg').forEach(function (g) {
-    var t = [], c = g.querySelector('.stg-c'), arm = function () { t.forEach(clearTimeout); t = [[1850, 'open'], [8100, 'close']].map(function (x) { return setTimeout(function () { if (g.classList.contains('go')) g.dispatchEvent(new CustomEvent('snd', { detail: x[1] })); }, x[0]); }); };
-    c.addEventListener('animationstart', arm); c.addEventListener('animationiteration', arm);
-    if (!('IntersectionObserver' in window)) { g.classList.add('go'); return; }
-    new IntersectionObserver(function (es) { var v = es[es.length - 1].isIntersecting; g.classList.toggle('go', v); if (!v) t.forEach(clearTimeout); }, { threshold: .15 }).observe(g);
   });
 
   // Stemma book: turn the business card, light up one part of the crest

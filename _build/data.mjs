@@ -190,7 +190,7 @@ export const projects = [
     url: null,
   },
   {
-    slug: 'stemma-events', book: 'stemma', stage: true /* Work page shows the crest with a velvet curtain inside */, n: '06', name: 'Stemma Events', type: 'Brand identity',
+    slug: 'stemma-events', book: 'stemma', stage: true /* Work page deals the business cards onto velvet (assets/cards.js) */, n: '06', name: 'Stemma Events', type: 'Brand identity',
     filters: ['Branding', 'Social'], tags: ['Branding', 'Stationery'],
     blurb: 'A crest, a velvet curtain and plenty of burgundy for a premium event planner in Lagos and Abuja.',
     title: 'STEMMA EVENTS', accent: 'EVENTS',

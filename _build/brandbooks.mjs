@@ -19,7 +19,6 @@ const HALF = '(max-width: 800px) 100vw, 50vw', THIRD = '(max-width: 800px) 50vw,
 
 const T = B.stemma, E = (d) => `<path fill-rule="evenodd" d="${d}"/>`;
 symbols.stemma = `<symbol id="sw" viewBox="10 350 786 300">${E(T.word)}${E(T.events)}</symbol><symbol id="sc" viewBox="296 10 286 382">${E(T.outer)}${E(T.inner)}${E(T.bloom)}${E(T.s)}</symbol>`;
-export const crest = { frame: E(T.outer) + E(T.inner), bloom: E(T.bloom), s: E(T.s), word: E(T.word) + E(T.events) }; // pieces used by the Work card too
 
 export function komaBook({ p, pic, esc, ends, bus }) {
   const K = B.koma, W = '#FFFFF6', D = '#0C0C0C';

@@ -64,12 +64,12 @@ export const KITS = {
     start(c, o, t) { this.pop(c, o, t, 0); this.pop(c, o, t + .12, 4); },
     pop(c, o, t, i) { const f = 300 * Math.pow(2, [0, 2, 4, 7, 9, 12, 14, 16, 19, 21][i] / 12); tone(c, o, t, { f: f, f2: f * 2.3, g: .34, a: .003, d: .085 }); tone(c, o, t + .01, { type: 'triangle', f: f * 2, f2: f * 3.4, g: .08, a: .002, d: .05 }); hiss(c, o, t, { f: 3800, q: 2, g: .07, a: .001, d: .012 }); },
   },
-  // Stemma Events: velvet slides, curtain rings tick along the rail, four soft notes when the crest is complete
+  // Stemma Events: thick card cuts the air, then lands on cloth
   stage: {
-    start(c, o, t) { [659, 880].forEach((f, i) => { tone(c, o, t + i * .13, { f, g: .1, a: .004, d: .7 }); tone(c, o, t + i * .13, { f: f * 3, g: .015, a: .002, d: .3 }); }); },
-    swish(c, o, t, up) { hiss(c, o, t, { f: up ? 420 : 900, f2: up ? 1100 : 380, q: .7, g: .3, a: .55, d: 1.15 }); hiss(c, o, t, { type: 'highpass', f: 5200, q: .4, g: .035, a: .5, d: 1 }); for (let i = 0; i < 14; i++) hiss(c, o, t + .1 + i * .1 + rnd(-.025, .025), { f: rnd(3200, 5600), q: 9, g: rnd(.06, .16), a: .001, d: .03 }); },
-    open(c, o, t) { this.swish(c, o, t, true); [440, 554, 659, 880].forEach((f, i) => { const w = t + 1.55 + i * .15; tone(c, o, w, { f, g: .13, a: .006, d: 1.5 }); tone(c, o, w, { type: 'triangle', f: f * 2, g: .03, a: .004, d: .7 }); }); },
-    close(c, o, t) { this.swish(c, o, t, false); tone(c, o, t + 1.35, { f: 120, f2: 70, g: .22, a: .01, d: .18 }); },
+    start(c, o, t) { this.tap(c, o, t + .16, 0); },
+    air(c, o, t, d) { hiss(c, o, t, { f: 900, f2: 3400, q: .9, g: .2, a: d * .7, d: d * .5 }); hiss(c, o, t + d * .2, { type: 'highpass', f: 6000, q: .5, g: .04, a: d * .5, d: d * .4 }); },
+    tap(c, o, t, n) { this.air(c, o, Math.max(c.currentTime, t - .15), .16); tone(c, o, t + .02, { f: n ? 210 : 170, f2: 78, g: .42, a: .002, d: .075 }); hiss(c, o, t + .02, { f: 1500, f2: 700, q: .8, g: .34, a: .001, d: .035 }); hiss(c, o, t + .05, { type: 'lowpass', f: 600, f2: 300, g: .16, a: .004, d: .12 }); if (n) hiss(c, o, t + .12, { f: 1900, q: 1, g: .1, a: .001, d: .03 }); },
+    lift(c, o, t) { this.air(c, o, t, .5); this.air(c, o, t + .32, .5); },
   },
   // AFRIKA: talking drum. Every beat bends its pitch the way the squeezed cords do, and the brass bells shiver
   drum: {
