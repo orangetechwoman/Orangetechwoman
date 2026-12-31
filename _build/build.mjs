@@ -22,6 +22,7 @@ const I = {
   plane: ico('<path d="M21.5 3 2.8 10.4c-.8.3-.8 1.4 0 1.7l6.6 2.5 2.5 6.6c.3.8 1.4.8 1.7 0L21.5 3Z"/><path d="m9.4 14.6 5.2-5.2"/>'),
   dl: ico('<path d="M12 3.5v11M7.5 10.5 12 15l4.5-4.5M4.5 19.5h15"/>'),
   ext: ico('<path d="M7 17 17 7M8.5 7H17v8.5"/>'),
+  mix: ico('<path d="M4 7h3.200c1.700 0 3.100.9 4 2.300l1.900 3.400c.9 1.400 2.300 2.300 4 2.300H20M4 17h3.200c1.300 0 2.400-.5 3.200-1.300M13.300 8.300c.9-.8 2-1.300 3.300-1.300H20M17 4l3 3-3 3M17 12l3 3-3 3"/>'),
   arrow: ico('<path d="M4.5 12h15M13.5 6l6 6-6 6"/>'),
   duo: ico('<circle cx="9" cy="8.4" r="3.3"/><path d="M2.8 19.4c.5-3.3 3.1-5.1 6.2-5.1s5.700 1.800 6.200 5.100M15.600 5.400a3.300 3.300 0 0 1 0 6M17.700 14.700c2 .7 3.200 2.300 3.500 4.700"/>'),
   user: ico('<circle cx="12" cy="8.2" r="3.6"/><path d="M4.8 20c.6-3.6 3.6-5.6 7.2-5.6s6.6 2 7.2 5.6"/>'),
@@ -166,6 +167,14 @@ const pt = (deg, r) => { const a = deg * Math.PI / 180; return `${(200 + Math.si
 const FLESH = Array.from({ length: 10 }, (_, i) => `<path d="M${pt(i * 36 + 18, 14)}L${pt(i * 36 + 5, 98)}Q${pt(i * 36 + 18, 110)} ${pt(i * 36 + 31, 98)}Z"/>`).join('');
 const FRUIT = `<circle cx="200" cy="200" r="122" fill="#FF6500"/><circle cx="200" cy="200" r="111" fill="#FFE3BD"/><g fill="#FF8200" stroke="#FF8200" stroke-width="6" stroke-linejoin="round">${FLESH}</g>`;
 
+// the endless wall of designs under the intro (assets/pool.js). Titles come from each project's captions
+const POOL = JSON.parse(readFileSync(new URL('./pool.json', import.meta.url)));
+const poolWall = () => `<section class="pool" aria-label="A wall of my designs">
+<div class="pool-stage" tabindex="0" role="group" aria-label="Drag to look around, press Enter to open the design in the middle"></div>
+<div class="pool-bar"><p>Drag it. Throw it. Tap one.</p><button type="button" class="btn btn-tang pool-mix">Shuffle ${I.mix}</button></div>
+<script type="application/json">${JSON.stringify(POOL.map((c) => c.map(([p, k, ar, col]) => { const x = projects.find((q) => q.slug === p), cap = stories[p].caps?.[k] || [x.name, '']; return { p: `${p}/${k}`, f: `${p}-${k}`, r: ar, c: col, t: cap[0], l: cap[1], n: x.name }; }))).replace(/</g, '\\u003c')}</script>
+</section>`;
+
 // ---------- Home ----------
 function home() {
   const root = '';
@@ -189,6 +198,7 @@ ${p.drum ? `<a class="proj-drum dk-root" data-ry="-32" href="work/${p.slug}.html
 </div>
 </div>
 </section>
+${poolWall()}
 <div class="marquee" aria-hidden="true"><div class="track">${[0, 1, 2, 3, 4, 5].map(() => `<span>${site.marquee.map((m) => `${esc(m)} <i>•</i> `).join('')}</span>`).join('')}</div></div>
 
 <section class="wrap selected"><div class="sec-head big-head"><h2 class="serif">Some work</h2></div>

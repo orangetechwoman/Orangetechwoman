@@ -284,6 +284,9 @@
     if (!still) start();
   });
 
+  // Home: the wall of designs
+  var wall = d.querySelector('.pool'); if (wall) import('./pool.js').then(function (m) { m.default(wall); }).catch(function () { wall.hidden = true; });
+
   // The 100 Days TV, the Platter billboard, the PAKO saw, the Fresh Cookie Lab box and the Stemma cards: load near the screen, play only while visible
   d.querySelectorAll('.tv, .wood, .box3d, .board, .stc').forEach(function (set) {
     var ctl = null, vis = false;

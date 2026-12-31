@@ -8,6 +8,10 @@
   [headers.values]
     Cache-Control = "public, max-age=3600, stale-while-revalidate=604800"
 [[headers]]
+  for = "/assets/pool/*"
+  [headers.values]
+    Cache-Control = "public, max-age=3600, stale-while-revalidate=604800"
+[[headers]]
   for = "/assets/billboard/*"
   [headers.values]
     Cache-Control = "public, max-age=3600, stale-while-revalidate=604800"
