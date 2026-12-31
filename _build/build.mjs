@@ -1,6 +1,7 @@
 // Static site generator: node _build/build.mjs  (writes HTML next to this folder)
 import { createHash } from 'node:crypto';
 import { busSvg } from './bus.mjs';
+import { extraDesigns } from './ball.mjs';
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -171,11 +172,11 @@ const FRUIT = `<circle cx="200" cy="200" r="122" fill="#FF6500"/><circle cx="200
 const POOL = JSON.parse(readFileSync(new URL('./pool.json', import.meta.url)));
 // a picture added to a project's folder goes on the ball even before images.py has made its light copies
 { const skip = JSON.parse(readFileSync(new URL('./pool-skip.json', import.meta.url))), on = new Set(POOL.map((t) => t[0] + '/' + t[1])); let n = 0;
-  for (const { slug } of projects) if (existsSync(join(OUT, 'images', slug))) for (const f of readdirSync(join(OUT, 'images', slug))) { const m = f.match(/^([^.]+)\.(jpe?g|png|webp)$/i); if (!m || /-(480|800|1200)$/.test(m[1]) || on.has(slug + '/' + m[1]) || (skip[slug] || []).includes(m[1])) continue; on.add(slug + '/' + m[1]); POOL.splice(3 + 5 * n++, 0, [slug, m[1], .8, '#1B1613', `images/${slug}/${f}`]); } }
+  for (const { slug } of [...projects, { slug: 'extras' }]) if (existsSync(join(OUT, 'images', slug))) for (const f of readdirSync(join(OUT, 'images', slug))) { const m = f.match(/^([^.]+)\.(jpe?g|png|webp)$/i); if (!m || /-(480|800|1200)$/.test(m[1]) || on.has(slug + '/' + m[1]) || (skip[slug] || []).some((v) => v === '*' || v === m[1])) continue; on.add(slug + '/' + m[1]); POOL.splice(3 + 5 * n++, 0, [slug, m[1], .8, '#1B1613', `images/${slug}/${f}`]); } }
 const poolWall = () => `<section class="pool" aria-label="A ball of my designs">
 <div class="pool-stage" tabindex="0" role="group" aria-label="Drag to look around, press Enter to open the design in the middle"></div>
 <button type="button" class="pool-mix" aria-label="Shuffle the designs">${I.mix}</button>
-<script type="application/json">${JSON.stringify(POOL.map(([p, k, ar, col, src]) => { const x = projects.find((q) => q.slug === p), cap = stories[p].caps?.[k] || [x.name, '']; return { p: `${p}/${k}`, f: `${p}-${k}`, r: ar, c: col, t: cap[0], l: cap[1], n: x.name, s: src }; })).replace(/</g, '\\u003c')}</script>
+<script type="application/json">${JSON.stringify(POOL.map(([p, k, ar, col, src]) => { const own = p === 'extras', ex = extraDesigns[k] || ['A new one', ''], x = own ? projects.find((q) => q.slug === ex[2]) : projects.find((q) => q.slug === p), cap = own ? ex : stories[p].caps?.[k] || [x.name, '']; return { p: `${p}/${k}`, f: `${p}-${k}`, r: ar, c: col, t: cap[0], l: cap[1], n: x?.name, u: x?.slug, s: src }; })).replace(/</g, '\\u003c')}</script>
 </section>`;
 
 // ---------- Home ----------

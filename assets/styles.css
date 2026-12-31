@@ -734,7 +734,7 @@ a.card-text { display: grid; grid-template-columns: minmax(0, 1fr); gap: 7px; co
 @media (hover: hover) { .pool-stage:not(.held) .pt:hover img { scale: 1.07; } }
 .pool-mix { position: absolute; left: 50%; bottom: 14px; translate: -50% 0; width: 52px; height: 52px; padding: 0; border: 0; border-radius: 50%; display: grid; place-items: center; cursor: pointer; background: linear-gradient(135deg, #FFA02B, #FF6B00); color: var(--ink); box-shadow: 0 0 0 7px var(--bg); } .pool-mix .ico { width: 24px; height: 24px; }
 .pool-mix:active .ico { rotate: 180deg; } .pool-mix .ico { transition: rotate .3s; }
-.pool-lb .lb-c { pointer-events: auto; } .pool-lb .lb-c span { display: block; } .pool-lb .lb-c a { display: inline-block; margin-top: 10px; color: #fff; text-decoration: underline; text-decoration-color: var(--tang); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.pool-lb .lb-c { pointer-events: auto; } .pool-lb .lb-c span { display: block; } .pool-lb .lb-c a[hidden] { display: none !important; } .pool-lb .lb-c a { display: inline-block; margin-top: 10px; color: #fff; text-decoration: underline; text-decoration-color: var(--tang); text-decoration-thickness: 2px; text-underline-offset: 5px; }
 @media (min-width: 1200px) { .hero:has(+ .pool) { position: relative; z-index: 2; pointer-events: none; background: none; } .hero:has(+ .pool) :is(a, button, p, h1) { pointer-events: auto; } .hero + .pool { margin-top: -96px; } .pool-stage { height: clamp(440px, calc(100svh - 230px), 780px); } }
 @media (max-width: 700px) { .pool-stage { height: calc(min(84vw, 420px) + 66px); } .ball, .ball-shade, .ball-disc { top: min(42vw, 210px); } .pool-mix { bottom: 10px; } }
 

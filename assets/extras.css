@@ -178,8 +178,8 @@
 
 /* The other designs: windows that push one design out and the next one in (extras.js) */
 .gal[hidden] { display: none; }
-.wins { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(8px, 1vw, 14px); margin-top: 28px; }
+.wins { display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); gap: clamp(8px, 1vw, 14px); margin-top: 28px; }
 .win { position: relative; aspect-ratio: var(--ar, 4/5); overflow: hidden; border-radius: clamp(10px, 1.300vw, 20px); background: #171311; isolation: isolate; }
 .win > .slot { position: absolute; inset: 0; aspect-ratio: auto; width: 100%; height: 100%; overflow: hidden; cursor: zoom-in; will-change: transform; } .win > .slot img { width: 100%; height: 100%; object-fit: cover; }
 .w-afrika .win { border-radius: 0; } .fs-wall + .wins { margin-top: 0; } .fs-h + .fs-wall + .wins { margin-top: calc(clamp(34px, 5vw, 72px) * -1 + 24px); }
-@media (min-width: 1001px) { .wins { width: 100%; max-width: max(820px, calc((100svh - 130px) * 1.5 * (var(--ar, 4/5)))); margin-inline: auto; } }
+@media (min-width: 1001px) { .wins { width: 100%; max-width: max(820px, calc((100svh - 130px) * var(--cols, 3) / var(--rows, 2) * (var(--ar, 4/5)))); margin-inline: auto; } }

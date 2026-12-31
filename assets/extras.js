@@ -53,17 +53,17 @@ all('[data-swipe]').forEach((t) => { const box = t.closest('.fs-post, .fs-strip'
   t.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(see); }, { passive: true }); addEventListener('resize', see); see();
 });
 
-// The other designs: a still grid of windows, three across. One after another each window pushes its design out and the next one in, from a different side every time; then they all rest.
+// The other designs: a still grid of windows, five across on a computer and three on phones and tablets (three everywhere when there are only four or five designs, so something can still move). One after another each window pushes its design out and the next one in, from a different side every time; then they all rest.
 // Every design takes its turn. The wall stops while it is off screen, while a design is open, and while somebody points at it. Less motion: the plain grid stays.
 if (!calm) all('.gallery .gal, .fs-wall').forEach((gal) => {
-  const slots = all('.slot', gal), N = slots.length, COLS = 3, MOVE = 760, STEP = 230, REST = 1500, SIDES = [[1, 0], [0, -1], [-1, 0], [0, 1]]; // MOVE: one push, STEP: gap between windows, REST: pause after each round (ms)
-  if (N <= COLS) return;
-  const phone = matchMedia('(max-width: 700px)'), box = d.createElement('div'); let wins = [], queue = [], on = false, over = false, timer = 0, round = 0, order = [], at = 0;
+  const slots = all('.slot', gal), N = slots.length, MOVE = 760, STEP = 230, REST = 1500, SIDES = [[1, 0], [0, -1], [-1, 0], [0, 1]]; // MOVE: one push, STEP: gap between windows, REST: pause after each round (ms)
+  if (N < 4) return;
+  const phone = matchMedia('(max-width: 700px)'), wide = matchMedia('(min-width: 1001px)'), box = d.createElement('div'); let wins = [], queue = [], on = false, over = false, timer = 0, round = 0, order = [], at = 0;
   box.className = 'wins'; box.style.setProperty('--ar', slots[0].style.getPropertyValue('--ar') || '4/5'); gal.after(box); gal.hidden = true;
   const wait = (ms) => { clearTimeout(timer); timer = setTimeout(step, ms); };
   const ready = (s) => { const i = q('img', s); i.loading = 'eager'; return i.complete && i.naturalWidth; };
   const build = () => {
-    const rows = Math.max(1, Math.min(phone.matches ? 3 : 2, Math.ceil(N / COLS) - 1)); if (wins.length === rows * COLS) return;
+    const COLS = wide.matches ? (N > 5 ? 5 : 3) : 3, rows = Math.max(1, Math.min(phone.matches ? 3 : 2, Math.ceil(N / COLS) - 1)); box.style.setProperty('--cols', COLS); box.style.setProperty('--rows', rows); if (wins.length === rows * COLS) return;
     clearTimeout(timer); slots.forEach((s) => { s.getAnimations().forEach((a) => a.cancel()); gal.append(s); }); box.textContent = ''; queue = [...slots];
     wins = Array.from({ length: rows * COLS }, () => { const w = d.createElement('div'); w.className = 'win'; box.append(w); return w; }); order = mix(); at = 0; wait(100);
   };
@@ -80,5 +80,5 @@ if (!calm) all('.gallery .gal, .fs-wall').forEach((gal) => {
   }
   box.addEventListener('pointerover', (e) => { if (e.pointerType === 'mouse') over = true; }); box.addEventListener('pointerleave', () => { over = false; }); box.addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible')) over = true; }); box.addEventListener('focusout', () => { over = false; });
   new IntersectionObserver((es) => { on = es[es.length - 1].isIntersecting; }, { threshold: .2 }).observe(box);
-  build(); phone.addEventListener('change', build);
+  build(); [phone, wide].forEach((m) => m.addEventListener('change', build));
 });
