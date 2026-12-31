@@ -307,7 +307,7 @@
 
   // Work page speaker buttons: one card plays at a time (the sounds are in sound.js). Sound may only begin inside a tap, so the audio is opened here
   var talking = null, audio = null;
-  d.querySelectorAll('.snd-btn').forEach(function (b) {
+  d.querySelectorAll('.snd-btn[data-kit]').forEach(function (b) {
     var art = b.closest('.card, .k-bus').firstElementChild, stop = null;
     var off = function () { b.setAttribute('aria-pressed', 'false'); if (stop) stop(); stop = null; if (talking === off) talking = null; };
     b.addEventListener('click', function () {

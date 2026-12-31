@@ -34,14 +34,15 @@ const flower = '<svg class="xb-fl" viewBox="0 0 40 40" aria-hidden="true">' + [0
 const bottle = (c) => `<svg class="xb-bt" viewBox="0 0 60 100" aria-hidden="true"><rect x="12" y="2" width="36" height="20" rx="4" fill="#fff"/><path d="M18 6v12M24 6v12M30 6v12M36 6v12M42 6v12" stroke="#e7c9cf" stroke-width="1.500"/><path d="M14 22h32c8 4 10 9 10 16v50q0 10-10 10H14Q4 98 4 88V38c0-7 2-12 10-16Z" fill="${c}"/><rect x="4" y="44" width="52" height="34" fill="#fff" opacity=".85"/><path d="M12 54h26M12 62h34M12 69h18" stroke="${c}" stroke-width="4" stroke-linecap="round"/></svg>`;
 const box = () => `<div class="xt x-box"><div class="xb-lid"><div>${flower}<p>Energy.<br>Balance.<br>Desire.<br>Rest.</p>${flower}</div></div>
 <div class="xb-tray"><svg class="xb-rib" viewBox="0 0 400 400" preserveAspectRatio="none" aria-hidden="true"><path d="M-10 60C60 10 110 120 200 92S330 -10 410 70M-10 330C70 390 120 260 210 316S340 400 410 320"/></svg>
-${[['4', 'bottles', '#B79AE8'], ['15', 'gummies in each', '#6FC49D'], ['10', 'wipes in the little sister’s pack', '#FE79B2'], ['1', 'pep talk under the lid', '#FF9C7B']].map(([n, t, c]) => `<div class="xb-room">${bottle(c)}<p><b>${n}</b>${t}</p></div>`).join('')}</div>
-<p class="xb-flap">Clinical white boxes in this kit: <b>none</b></p></div>`;
+${[['4', 'bottles', '#B79AE8'], ['15', 'gummies in each', '#6FC49D'], ['10', 'wipes in every pack', '#FE79B2'], ['150', 'millilitres of feminine wash', '#FF9C7B']].map(([n, t, c]) => `<div class="xb-room">${bottle(c)}<p><b>${n}</b>${t}</p></div>`).join('')}</div>
+<p class="xb-flap">Designed for <b>The Fresh Cookie Lab</b>, Port Harcourt</p></div>`;
 
-const candle = '<svg class="xo-c" viewBox="0 0 30 110" aria-hidden="true"><path class="fl" d="M15 4c7 11 8 16 8 20a8 8 0 0 1-16 0c0-4 1-9 8-20Z" fill="#FFC24A"/><path d="M15 32v8" stroke="#332123" stroke-width="2"/><path d="M6 42q0-4 4-4h10q4 0 4 4v64H6Z" fill="#fff"/><path d="M6 46c3 0 3 14 6 14s2-10 5-10 2 7 7 5v-13q0-4-4-4H10q-4 0-4 4Z" fill="#E7DDF7"/></svg>';
-const obit = ({ root }) => `<div class="xt x-obit"><div class="xo-in"><p class="xo-a">In loving memory of</p><div class="xo-row">${candle}<div class="xo-pic"><img src="${root}assets/generator.webp" alt="The small generator, drawn in blue, brown and red" loading="lazy"><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span></div>${candle}</div>
-<h3>The Small Generator</h3><p class="xo-b">fondly called “I better pass my neighbour”</p>
-<dl><div><dt>Last words</dt><dd>GRR GRRR</dd></div><div><dt>Cause of death</dt><dd>See fact sheet</dd></div><div><dt>Survived by</dt><dd>The neighbour, and four posters</dd></div></dl>
-<p class="xo-z">Rest in grrr</p></div><button type="button" class="xo-cord" aria-pressed="false"><i></i><span>Pull the cord</span></button></div>`;
+// Naija Nostalgia: the lemon poster acts itself out. Petrol goes in, the keg moves back, the lid closes, the cord is pulled, the generator comes on (timing in assets/extras.js)
+const SPK = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500H4Z" fill="currentColor"/><path class="on" d="M15 9a4.200 4.200 0 0 1 0 6M17.500 6.500a8 8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round"/><path class="offx" d="m15.500 9.500 5 5m0-5-5 5" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round"/></svg>';
+const lit = ({ root }) => { const g = (n, c = n) => `<img class="g-${c}" src="${root}assets/gen/${n}.webp" alt="" loading="lazy">`;
+  return `<div class="xt x-gen" data-s="0" role="img" aria-label="Animated poster: petrol goes into the small generator, the lid closes and the generator comes on">${g('base')}<i class="g-sh"></i>${g('keg')}
+<div class="g-m">${g('puff', 'puff')}${g('puff', 'puff b')}${g('puff', 'puff c')}${g('gen')}${g('lid')}</div>${g('stream')}${g('bolt0', 'bolt')}${g('bolt1', 'bolt b')}${g('bub1')}${g('bub2')}
+<button type="button" class="snd-btn" aria-pressed="false" aria-label="Sound for the generator">${SPK}</button></div>`; };
 
 const BEAT = [['Gangan', '10010010'], ['Sekere', '10111011'], ['Djembe', '00100101'], ['Ankle rattles', '01010101']];
 const beat = () => `<div class="xt x-beat"><p class="xa-top"><span>Volume one<br>Sound</span><span>Volume two<br>Masquerade</span></p>
@@ -55,4 +56,4 @@ ${SLIDES.map(([n, t, c], i) => `<div class="xs-s${i ? '' : ' on'}" style="--c:${
 <button type="button" class="xs-prev" aria-label="Previous"></button><button type="button" class="xs-next" aria-label="Next"></button>
 <div class="xs-foot"><button type="button" class="xs-cart">Add to cart</button><span class="xs-bag" aria-live="polite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12H4L5 8ZM8.500 10V7a3.500 3.500 0 0 1 7 0v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg><b>0</b></span></div></div></div>`;
 
-export default { '100-days-of-illustration': days, shoplamy: y2k, 'fresh-cookie-lab-packaging': box, 'naija-nostalgia': obit, afrika: beat, 'fresh-cookie-lab-ads': story };
+export default { '100-days-of-illustration': days, shoplamy: y2k, 'fresh-cookie-lab-packaging': box, 'naija-nostalgia': lit, afrika: beat, 'fresh-cookie-lab-ads': story };

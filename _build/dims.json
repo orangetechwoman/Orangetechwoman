@@ -1,426 +1,120 @@
-{
-"100-days-of-illustration/01": [
-1322,
-1642
-],
-"100-days-of-illustration/02": [
-1314,
-1750
-],
-"100-days-of-illustration/03": [
-1241,
-1652
-],
-"100-days-of-illustration/04": [
-1091,
-1309
-],
-"100-days-of-illustration/05": [
-917,
-991
-],
-"100-days-of-illustration/06": [
-900,
-1113
-],
-"100-days-of-illustration/07": [
-715,
-959
-],
-"100-days-of-illustration/08": [
-1362,
-1750
-],
-"100-days-of-illustration/09": [
-1400,
-1400
-],
-"100-days-of-illustration/10": [
-874,
-1240
-],
-"100-days-of-illustration/11": [
-1122,
-1497
-],
-"100-days-of-illustration/12": [
-1145,
-1706
-],
-"100-days-of-illustration/cover": [
-1400,
-1400
-],
-"about/portrait": [
-720,
-1280
-],
-"afrika/01": [
-888,
-1338
-],
-"afrika/02": [
-888,
-1338
-],
-"afrika/03": [
-888,
-1338
-],
-"afrika/04": [
-883,
-1328
-],
-"afrika/05": [
-883,
-1328
-],
-"afrika/06": [
-912,
-1303
-],
-"afrika/07": [
-913,
-1301
-],
-"afrika/08": [
-913,
-1301
-],
-"afrika/09": [
-913,
-1301
-],
-"afrika/10": [
-983,
-1209
-],
-"afrika/cover": [
-883,
-1328
-],
-"fresh-cookie-lab-ads/01": [
-1280,
-1600
-],
-"fresh-cookie-lab-ads/02": [
-1274,
-1700
-],
-"fresh-cookie-lab-ads/03": [
-1280,
-1600
-],
-"fresh-cookie-lab-ads/04": [
-1280,
-1600
-],
-"fresh-cookie-lab-ads/05": [
-1280,
-1600
-],
-"fresh-cookie-lab-ads/06": [
-1274,
-1700
-],
-"fresh-cookie-lab-ads/07": [
-1280,
-1600
-],
-"fresh-cookie-lab-ads/08": [
-1280,
-1600
-],
-"fresh-cookie-lab-ads/09": [
-1280,
-1600
-],
-"fresh-cookie-lab-ads/10": [
-1274,
-1700
-],
-"fresh-cookie-lab-ads/11": [
-1280,
-1600
-],
-"fresh-cookie-lab-ads/12": [
-1274,
-1700
-],
-"fresh-cookie-lab-ads/13": [
-1280,
-1600
-],
-"fresh-cookie-lab-ads/14": [
-1280,
-1600
-],
-"fresh-cookie-lab-ads/cover": [
-1280,
-1600
-],
-"fresh-cookie-lab-packaging/01": [
-660,
-684
-],
-"fresh-cookie-lab-packaging/02": [
-606,
-471
-],
-"fresh-cookie-lab-packaging/03": [
-788,
-200
-],
-"fresh-cookie-lab-packaging/04": [
-655,
-506
-],
-"fresh-cookie-lab-packaging/05": [
-788,
-584
-],
-"fresh-cookie-lab-packaging/06": [
-788,
-422
-],
-"fresh-cookie-lab-packaging/07": [
-660,
-550
-],
-"fresh-cookie-lab-packaging/08": [
-788,
-935
-],
-"fresh-cookie-lab-packaging/cover": [
-788,
-594
-],
-"koma-wa-ooo/01": [
-764,
-1087
-],
-"koma-wa-ooo/02": [
-914,
-1299
-],
-"koma-wa-ooo/03": [
-683,
-788
-],
-"koma-wa-ooo/04": [
-683,
-788
-],
-"koma-wa-ooo/05": [
-1005,
-1177
-],
-"koma-wa-ooo/06": [
-683,
-792
-],
-"koma-wa-ooo/07": [
-681,
-792
-],
-"koma-wa-ooo/08": [
-1291,
-792
-],
-"koma-wa-ooo/09": [
-1096,
-1084
-],
-"koma-wa-ooo/10": [
-1096,
-1084
-],
-"koma-wa-ooo/11": [
-1000,
-1010
-],
-"koma-wa-ooo/12": [
-757,
-1070
-],
-"koma-wa-ooo/13": [
-1102,
-985
-],
-"koma-wa-ooo/14": [
-1085,
-1096
-],
-"koma-wa-ooo/15": [
-1120,
-1064
-],
-"koma-wa-ooo/cover": [
-914,
-1299
-],
-"naija-nostalgia/cover": [
-1200,
-1200
-],
-"pako/01": [
-787,
-478
-],
-"pako/02": [
-1196,
-993
-],
-"pako/03": [
-787,
-886
-],
-"pako/04": [
-937,
-1237
-],
-"pako/05": [
-876,
-1158
-],
-"pako/06": [
-881,
-1160
-],
-"pako/07": [
-937,
-1172
-],
-"pako/08": [
-937,
-1172
-],
-"pako/09": [
-706,
-430
-],
-"pako/10": [
-706,
-466
-],
-"pako/11": [
-787,
-434
-],
-"pako/12": [
-787,
-523
-],
-"pako/13": [
-332,
-446
-],
-"pako/14": [
-332,
-446
-],
-"pako/15": [
-1222,
-960
-],
-"pako/16": [
-1282,
-782
-],
-"pako/17": [
-1037,
-670
-],
-"pako/18": [
-776,
-784
-],
-"pako/19": [
-640,
-768
-],
-"pako/cover": [
-879,
-1158
-],
-"platter-bistro/01": [
-1280,
-1707
-],
-"platter-bistro/02": [
-1280,
-1707
-],
-"platter-bistro/03": [
-1280,
-1707
-],
-"platter-bistro/04": [
-1280,
-1707
-],
-"platter-bistro/05": [
-1280,
-1707
-],
-"platter-bistro/06": [
-1280,
-1707
-],
-"platter-bistro/07": [
-1280,
-1600
-],
-"platter-bistro/08": [
-1280,
-1600
-],
-"platter-bistro/09": [
-1280,
-1600
-],
-"platter-bistro/10": [
-1280,
-1600
-],
-"platter-bistro/11": [
-1280,
-1600
-],
-"platter-bistro/12": [
-1280,
-1600
-],
-"platter-bistro/13": [
-1280,
-1600
-],
-"platter-bistro/14": [
-1280,
-1600
-],
-"platter-bistro/cover": [
-1280,
-1600
-],
-"shoplamy/01": [
-1400,
-1867
-],
-"shoplamy/02": [
-1400,
-1867
-],
-"shoplamy/03": [
-1400,
-1867
-],
-"shoplamy/04": [
-1400,
-1867
-],
-"shoplamy/cover": [
-1500,
-1998
-]
-}
+{"100-days-of-illustration/01":[1322,1642],
+"100-days-of-illustration/02":[1314,1750],
+"100-days-of-illustration/03":[1241,1652],
+"100-days-of-illustration/04":[1091,1309],
+"100-days-of-illustration/05":[917,991],
+"100-days-of-illustration/06":[900,1113],
+"100-days-of-illustration/07":[715,959],
+"100-days-of-illustration/08":[1362,1750],
+"100-days-of-illustration/09":[1400,1400],
+"100-days-of-illustration/10":[874,1240],
+"100-days-of-illustration/11":[1122,1497],
+"100-days-of-illustration/12":[1145,1706],
+"100-days-of-illustration/cover":[1400,1400],
+"about/portrait":[720,1280],
+"afrika/01":[888,1338],
+"afrika/02":[888,1338],
+"afrika/03":[888,1338],
+"afrika/04":[883,1328],
+"afrika/05":[883,1328],
+"afrika/06":[912,1303],
+"afrika/07":[913,1301],
+"afrika/08":[913,1301],
+"afrika/09":[913,1301],
+"afrika/10":[983,1209],
+"afrika/cover":[883,1328],
+"fresh-cookie-lab-ads/01":[1280,1600],
+"fresh-cookie-lab-ads/02":[1274,1700],
+"fresh-cookie-lab-ads/03":[1280,1600],
+"fresh-cookie-lab-ads/04":[1280,1600],
+"fresh-cookie-lab-ads/05":[1280,1600],
+"fresh-cookie-lab-ads/06":[1274,1700],
+"fresh-cookie-lab-ads/07":[1280,1600],
+"fresh-cookie-lab-ads/08":[1280,1600],
+"fresh-cookie-lab-ads/09":[1280,1600],
+"fresh-cookie-lab-ads/10":[1274,1700],
+"fresh-cookie-lab-ads/11":[1280,1600],
+"fresh-cookie-lab-ads/12":[1274,1700],
+"fresh-cookie-lab-ads/13":[1280,1600],
+"fresh-cookie-lab-ads/14":[1280,1600],
+"fresh-cookie-lab-ads/cover":[1280,1600],
+"fresh-cookie-lab-packaging/01":[1153,1195],
+"fresh-cookie-lab-packaging/02":[1376,821],
+"fresh-cookie-lab-packaging/03":[1376,349],
+"fresh-cookie-lab-packaging/04":[1144,884],
+"fresh-cookie-lab-packaging/05":[1376,1020],
+"fresh-cookie-lab-packaging/06":[1376,815],
+"fresh-cookie-lab-packaging/07":[1153,961],
+"fresh-cookie-lab-packaging/08":[1376,1634],
+"fresh-cookie-lab-packaging/09":[1196,1210],
+"fresh-cookie-lab-packaging/10":[1376,630],
+"fresh-cookie-lab-packaging/11":[1376,596],
+"fresh-cookie-lab-packaging/12":[1376,453],
+"fresh-cookie-lab-packaging/13":[1376,589],
+"fresh-cookie-lab-packaging/14":[1376,521],
+"fresh-cookie-lab-packaging/15":[995,1000],
+"fresh-cookie-lab-packaging/16":[1376,631],
+"fresh-cookie-lab-packaging/17":[1376,596],
+"fresh-cookie-lab-packaging/18":[1376,442],
+"fresh-cookie-lab-packaging/19":[1376,1715],
+"fresh-cookie-lab-packaging/cover":[1376,1038],
+"koma-wa-ooo/01":[764,1087],
+"koma-wa-ooo/02":[914,1299],
+"koma-wa-ooo/03":[683,788],
+"koma-wa-ooo/04":[683,788],
+"koma-wa-ooo/05":[1005,1177],
+"koma-wa-ooo/06":[683,792],
+"koma-wa-ooo/07":[681,792],
+"koma-wa-ooo/08":[1291,792],
+"koma-wa-ooo/09":[1096,1084],
+"koma-wa-ooo/10":[1096,1084],
+"koma-wa-ooo/11":[1000,1010],
+"koma-wa-ooo/12":[757,1070],
+"koma-wa-ooo/13":[1102,985],
+"koma-wa-ooo/14":[1085,1096],
+"koma-wa-ooo/15":[1120,1064],
+"koma-wa-ooo/cover":[914,1299],
+"naija-nostalgia/01":[1440,1920],
+"naija-nostalgia/02":[1440,1920],
+"naija-nostalgia/03":[1440,1920],
+"naija-nostalgia/cover":[1440,1920],
+"pako/01":[787,478],
+"pako/02":[1196,993],
+"pako/03":[787,886],
+"pako/04":[937,1237],
+"pako/05":[876,1158],
+"pako/06":[881,1160],
+"pako/07":[937,1172],
+"pako/08":[937,1172],
+"pako/09":[706,430],
+"pako/10":[706,466],
+"pako/11":[787,434],
+"pako/12":[787,523],
+"pako/13":[332,446],
+"pako/14":[332,446],
+"pako/15":[1222,960],
+"pako/16":[1282,782],
+"pako/17":[1037,670],
+"pako/18":[776,784],
+"pako/19":[640,768],
+"pako/cover":[879,1158],
+"platter-bistro/01":[1280,1707],
+"platter-bistro/02":[1280,1707],
+"platter-bistro/03":[1280,1707],
+"platter-bistro/04":[1280,1707],
+"platter-bistro/05":[1280,1707],
+"platter-bistro/06":[1280,1707],
+"platter-bistro/07":[1280,1600],
+"platter-bistro/08":[1280,1600],
+"platter-bistro/09":[1280,1600],
+"platter-bistro/10":[1280,1600],
+"platter-bistro/11":[1280,1600],
+"platter-bistro/12":[1280,1600],
+"platter-bistro/13":[1280,1600],
+"platter-bistro/14":[1280,1600],
+"platter-bistro/cover":[1280,1600],
+"shoplamy/01":[1400,1867],
+"shoplamy/02":[1400,1867],
+"shoplamy/03":[1400,1867],
+"shoplamy/04":[1400,1867],
+"shoplamy/cover":[1500,1998]}

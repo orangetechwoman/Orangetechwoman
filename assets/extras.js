@@ -19,12 +19,19 @@ if (y) { const says = ['More pink.', 'Bigger shadow!', 'Disco ball detected.', '
     const open = all('.y-pop', y); if (open.length > 7) open[0].remove();
   }); }
 
-// Naija Nostalgia: pull the cord, the generator starts
-const ob = q('.x-obit');
-if (ob) { const b = q('.xo-cord', ob), word = q('span', b); let stop = null, on = false;
-  const set = (v) => { on = v; b.setAttribute('aria-pressed', v); ob.classList.toggle('run', v); word.textContent = v ? 'Off it' : 'Pull the cord'; if (!v && stop) { stop(); stop = null; } };
-  b.addEventListener('click', () => { if (on) return set(false); b.classList.add('tug'); setTimeout(() => b.classList.remove('tug'), 190); set(true); const c = audio(); if (c) import('./sound.js').then((m) => { if (on && !stop) stop = m.default(c, ob, 'gen'); }); });
-  d.addEventListener('visibilitychange', () => { if (d.hidden && on) set(false); }); }
+// Naija Nostalgia: petrol in, keg back, lid on, pull, on. Loops while it is on screen (looks: .x-gen in extras.css)
+const gn = q('.x-gen');
+if (gn) { const STEPS = [[0, 900], [1, 2900], [2, 1750], [3, 1250], [4, 1050], [5, 5600], [6, 1100]], b = q('.snd-btn', gn); let i = 0, timer = 0, loud = false, stop = null, kit = null;
+  const hush = () => { if (stop) { stop(); stop = null; } };
+  const hear = (s) => { if (s !== 4 && s !== 5) hush(); if (!loud || !kit || !ctx) return; const t = ctx.currentTime + .03, { hiss, tone } = kit, o = ctx.master;
+    if (s === 1) for (let k = 0; k < 15; k++) { const w = t + .3 + k * .17; tone(ctx, o, w, { f: 170 + (k % 3) * 34 + k * 7, f2: 330 + k * 12, g: .3, a: .01, d: .08 }); if (k % 2) hiss(ctx, o, w, { type: 'lowpass', f: 900, f2: 500, g: .07, a: .03, d: .12 }); }
+    if (s === 2) [1.32, 1.46].forEach((w, k) => { tone(ctx, o, t + w, { type: 'triangle', f: 150, f2: 82, g: k ? .14 : .4, a: .002, d: .12 }); hiss(ctx, o, t + w, { f: 500, q: 1, g: k ? .06 : .2, a: .001, d: .05 }); });
+    if (s === 3) [[.9, 1], [1.01, .4]].forEach(([w, v]) => { tone(ctx, o, t + w, { f: 1240, f2: 1180, g: .13 * v, a: .001, d: .16 }); tone(ctx, o, t + w, { type: 'triangle', f: 420, f2: 300, g: .3 * v, a: .001, d: .07 }); });
+    if (s === 4) stop = kit.default(ctx, gn, 'gen'); };
+  const go = () => { gn.dataset.s = STEPS[i][0]; hear(STEPS[i][0]); timer = setTimeout(() => { i = (i + 1) % STEPS.length; go(); }, STEPS[i][1]); };
+  const off = () => { clearTimeout(timer); timer = 0; hush(); i = 0; gn.dataset.s = 0; };
+  if (calm) gn.dataset.s = 5; else { let vis = false; const run = () => { if (vis && !d.hidden) { if (!timer) go(); } else off(); }; seen(gn, (v) => { vis = v; run(); }); d.addEventListener('visibilitychange', run); }
+  b.addEventListener('click', () => { loud = !loud; b.setAttribute('aria-pressed', loud); if (!loud) return hush(); if (audio()) import('./sound.js').then((m) => { kit = m; if (loud && gn.dataset.s === '5' && !stop) stop = m.default(ctx, gn, 'gen'); }); }); }
 
 // AFRIKA: four instruments, eight beats
 const bt = q('.x-beat');
@@ -50,5 +57,4 @@ if (st) { const s = all('.xs-s', st), bars = all('.xs-bars b', st), bag = q('.xs
   draw(); if (!calm) seen(st, (v) => { if (v && !vis) { vis = true; last = performance.now(); requestAnimationFrame(tick); } vis = v; }); }
 
 // the full-width moments: the light switch, and the line that turns the right way up
-const nb = q('.b-nebo'); if (nb) q('.bn-sw', nb).addEventListener('click', (e) => { const on = nb.classList.toggle('lit'); e.currentTarget.setAttribute('aria-pressed', on); });
 all('[data-in]').forEach((el) => calm ? el.classList.add('in') : new IntersectionObserver((e) => { const v = e[e.length - 1]; if (v.intersectionRatio > .55) el.classList.add('in'); else if (!v.isIntersecting) el.classList.remove('in'); }, { threshold: [0, .6] }).observe(el));
