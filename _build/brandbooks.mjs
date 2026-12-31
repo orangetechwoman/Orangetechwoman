@@ -162,5 +162,5 @@ ${facts(p, esc)}</section>
 
 <section class="st-feed pn"><div>${pic('05', HALF, 'r')}</div><div class="r">${h('Social media')}<h2 class="st-h">The page dresses like <em>the party.</em></h2><p>Cream for announcements, burgundy and red for highlights, real rooms in between.</p></div></section>
 
-<section class="st-end pn" style="--cur:url(${root}assets/stemma/curtain.webp)"><h2 class="r">Let’s create something worth remembering</h2>${ends}</section>`;
+<section class="st-end pn" style="--cur:url(/assets/stemma/curtain.webp)"><h2 class="r">Let’s create something worth remembering</h2>${ends}</section>`;
 }

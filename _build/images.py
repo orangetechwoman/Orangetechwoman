@@ -26,7 +26,7 @@ if __name__ == '__main__':
     for k, (w, h) in dims.items():
         f = next('images/' + k + e for e in ('.jpg', '.webp', '.png', '.jpeg') if os.path.exists('images/' + k + e))
         jobs += [(f, f'images/{k}-{s}.avif', min(s, w)) for s in (480, 800) + ((1200,) if w > 1200 else ())] + ([(f, f'images/{k}.avif', w)] if w > 800 else [])
-    art = ['assets/' + n for n in ('tv-set.webp', 'billboard.webp', 'drum.png', 'nostalgia-disc.jpg', 'pako-wood.webp', 'fcl-logo.webp')] + sum((glob.glob(f'assets/{d}/*.*') for d in ('gen', 'lamy', 'fcl', 'fcl-heads', 'stemma', 'days/w', 'stills')), []) + glob.glob('assets/days/scene-*.webp')
+    art = ['assets/' + n for n in ('tv-set.webp', 'billboard.webp', 'drum.png', 'nostalgia-disc.jpg', 'pako-wood.webp', 'fcl-logo.webp')] + sum((glob.glob(f'assets/{d}/*.*') for d in ('gen', 'lamy', 'fcl', 'fcl-heads', 'stemma', 'zaza', 'ghana', 'stills')), []) + glob.glob('assets/days/scene-*.webp')
     jobs += [(f, os.path.splitext(f)[0] + '.avif', 0) for f in art if f.endswith(('.webp', '.png', '.jpg'))]
     with Pool(2) as p: p.map(avif, jobs, chunksize=1)
 
@@ -38,11 +38,13 @@ if __name__ == '__main__':
         f = f'assets/pool/{s}-{n}'; src = next('images/' + k + e for e in ('.jpg', '.webp', '.png', '.jpeg') if os.path.exists('images/' + k + e))
         if not os.path.exists(f + '.avif') or os.path.getmtime(f + '.avif') < os.path.getmtime(src):
             im = Image.open(src).convert('RGB'); im = im.resize((min(460, w), round(h * min(460, w) / w)), Image.LANCZOS); im.save(f + '.webp', quality=74, method=6); im.save(f + '.avif', quality=52, speed=5)
+        if not os.path.exists(f + '-s.avif') or os.path.getmtime(f + '-s.avif') < os.path.getmtime(src):
+            im = Image.open(src).convert('RGB'); im.resize((280, round(h * 280 / w)), Image.LANCZOS).save(f + '-s.avif', quality=48, speed=4) # for phones
         r, g, b = Image.open(f + '.webp').convert('RGB').resize((1, 1), Image.BOX).getpixel((0, 0)); proj.setdefault(s, []).append([s, n, round(w / h, 3), f'#{r:02x}{g:02x}{b:02x}'])
     # spread each project evenly along the line, so neighbours come from different projects
     line = sorted(((i + .5) / len(v) * (.42 if t[0] == 'extras' else 1), -len(v), t) for v in proj.values() for i, t in enumerate(v)) # images/extras: near the front, so phones (47 places) show them straight away too
     json.dump([t for _, _, t in line], open('_build/pool.json', 'w'))
     want = {f'{t[0]}-{t[1]}' for _, _, t in line}
     for f in glob.glob('assets/pool/*'):
-        if os.path.splitext(os.path.basename(f))[0] not in want: os.remove(f)
+        if re.sub(r'-s$', '', os.path.splitext(os.path.basename(f))[0]) not in want: os.remove(f)
     print(len(line), 'designs on the ball')

@@ -12,10 +12,10 @@
     try { localStorage.setItem('theme', next); } catch (e) {}
   });
 
-  // between pages: show the pulsing orange, then let the next page finish the beat (one slow beat, 1.2 s in all)
+  // between pages: show the pulsing orange, then let the next page finish the beat (half a second at most when the page is ready: it never holds a page back)
   (function () {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) { root.classList.remove('pt'); return; }
-    var ptt; if (window.__pt) ptt = setTimeout(function () { root.classList.remove('pt'); }, Math.max(260, 1200 - (Date.now() - window.__pt)));
+    var ptt; if (window.__pt) ptt = setTimeout(function () { root.classList.remove('pt'); }, Math.max(40, 420 - (Date.now() - window.__pt)));
     var clean = function (p) { return p.replace(/index\.html$/, '').replace(/\.html$/, ''); };
     d.addEventListener('click', function (e) {
       var a = e.target.closest && e.target.closest('a[href]');
@@ -25,7 +25,7 @@
       e.preventDefault(); clearTimeout(ptt); root.style.setProperty('--pt', '0ms');
       d.querySelectorAll('.pt-veil > *').forEach(function (n) { n.style.animationName = 'none'; void n.offsetWidth; n.style.animationName = ''; });
       root.classList.add('pt'); try { sessionStorage.setItem('pt', Date.now()); } catch (x) {}
-      setTimeout(function () { location.href = u.href; }, 230);
+      setTimeout(function () { location.href = u.href; }, 40);
       setTimeout(function () { root.classList.remove('pt'); }, 15000);
     });
     window.addEventListener('pageshow', function (e) { if (e.persisted) root.classList.remove('pt'); });
@@ -68,7 +68,7 @@
   } else late.forEach(fill);
 
   // once the page itself is up, fetch the remaining pictures so none are blank when you scroll fast
-  window.addEventListener('load', function () { d.querySelectorAll('.slot img.loaded:not([data-swipe] img), .pw-base, .box-host img, .cd-print img, .stc img, .drum-host img, .wood-host img, .board img, .tv img').forEach(function (im) { im.loading = 'eager'; }); });
+  window.addEventListener('load', function () { d.querySelectorAll('.slot img.loaded:not([data-swipe] img), .pw-base, .box-host img, .cd-print img, .stc img, .drum-host img, .wood-host img, .board img, .tv img').forEach(function (im) { im.fetchPriority = 'low'; im.loading = 'eager'; }); });
 
   // case studies: click a picture to preview it on the same page (arrows, swipe, Esc)
   (function () {
@@ -131,20 +131,19 @@
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     var SPAN = .46, FAR = .17, RIPPLE = .1, EASE = 6.5; // share of the screen a block needs to settle, how far it travels, how much later the right side starts, how tightly it follows the finger
     var html = d.documentElement, covered = function () { return html.classList.contains('splash') || html.classList.contains('pt'); };
-    var painted = !covered() && window.performance && performance.getEntriesByType && performance.getEntriesByType('paint').length > 0;
     var list = [].slice.call(d.querySelectorAll('.hero-intro, .hero-poster, .sec-head, .page-head .big, .page-head .lede, .filters, .card, .proj-row, .more-link, .fact-tag, .hero-title, .go-play, .about-hero > *, .about-body > *, .deck-sec .eyebrow, .deck-sec .big, .deck, .index li, .contact > *, .case-hero .hero-grid > *, .mcard, .cs-head, .peel-text > p, .slip-wrap, .xt, .cmp, .cmp-sec > div > p, .pin-pic, .pin-notes li, .decision > *, .swatch, .sw-note, .pips li, .gal > *, .three > *, .team li, .band, .next, .book .r, .p-grid .pic'));
     // one rise at a time: skip anything sitting inside a block that already rises
     list = list.filter(function (el) { return !list.some(function (o) { return o !== el && o.contains(el); }); });
     var y0 = window.pageYOffset, h0 = window.innerHeight, first = [], items = [];
     list.forEach(function (el) { var r = el.getBoundingClientRect(); if (r.top + y0 < h0 * .97) first.push(el); else items.push({ el: el, v: -1, off: 0 }); });
 
-    // 1. the opening screen. On a slow line it may already be showing: then leave it alone rather than blink it out
-    if (!painted && y0 < 40) {
+    // 1. the opening screen slides in only from behind the splash or the orange between pages. Opened directly, it is simply there
+    if (covered() && y0 < 40) {
       first.forEach(function (el) { el.classList.add('rise'); });
       var open = function () {
         first.forEach(function (el, n) {
-          var late = 60 + Math.min(n, 6) * 110; el.style.setProperty('--late', late + 'ms'); void el.offsetWidth; el.classList.add('up');
-          setTimeout(function () { el.classList.remove('rise', 'up'); el.style.removeProperty('--late'); }, late + 1700);
+          var late = Math.min(n, 5) * 45; el.style.setProperty('--late', late + 'ms'); void el.offsetWidth; el.classList.add('up');
+          setTimeout(function () { el.classList.remove('rise', 'up'); el.style.removeProperty('--late'); }, late + 800);
         });
       };
       if (covered() && window.MutationObserver) { var mo = new MutationObserver(function () { if (!covered()) { mo.disconnect(); open(); } }); mo.observe(html, { attributes: true, attributeFilter: ['class'] }); } else open();
@@ -273,16 +272,21 @@
     if (drumHost) {
       var load = function () {
         if (d.readyState !== 'complete') { window.addEventListener('load', load, { once: true }); return; }
-        import('./drum.js').then(function (m) {
+        in3d(function () { return import('./drum.js').then(function (m) {
           draw = m.default(root, drumHost); drumHost.classList.add('ready'); render();
           window.addEventListener('resize', render);
-        }).catch(function () {});
+        }); });
       };
-      if ('IntersectionObserver' in window) { var near = new IntersectionObserver(function (es) { if (es[es.length - 1].isIntersecting) { near.disconnect(); load(); } }, { rootMargin: '600px' }); near.observe(root); } else load();
+      if ('IntersectionObserver' in window) { var near = new IntersectionObserver(function (es) { if (es[es.length - 1].isIntersecting) { near.disconnect(); load(); } }, { rootMargin: '120px' }); near.observe(root); } else load();
     }
     render();
     if (!still) start();
   });
+
+  // the 3D covers take turns, when the page is quiet and they are really about to be seen, so the page never freezes while they get ready (a still picture shows until then)
+  var queue = [], busy3d = false, calm3d = window.requestIdleCallback ? function (f) { requestIdleCallback(f, { timeout: 2500 }); } : function (f) { setTimeout(f, 350); };
+  function next3d() { if (busy3d || !queue.length) return; busy3d = true; var go = queue.shift(); calm3d(function () { go().catch(function () {}).then(function () { setTimeout(function () { busy3d = false; next3d(); }, 250); }); }); }
+  function in3d(f) { queue.push(f); next3d(); }
 
   // Home: the wall of designs
   var wall = d.querySelector('.pool'); if (wall) import('./pool.js').then(function (m) { m.default(wall); }).catch(function () { wall.hidden = true; });
@@ -290,9 +294,11 @@
   // The 100 Days TV, the Platter billboard, the PAKO saw, the Fresh Cookie Lab box and the Stemma cards: load near the screen, play only while visible
   d.querySelectorAll('.tv, .wood, .box3d, .board, .stc').forEach(function (set) {
     var ctl = null, vis = false;
-    var load = function () { if (d.readyState !== 'complete' && !set.classList.contains('tv')) { window.addEventListener('load', load, { once: true }); return; } (set.classList.contains('wood') ? import('./wood.js') : set.classList.contains('box3d') ? import('./box.js') : set.classList.contains('stc') ? import('./cards.js') : set.classList.contains('board') ? import('./billboard.js') : import('./tv.js')).then(function (m) { ctl = m.default(set); set.tvCtl = ctl; if (ctl) ctl.play(vis); }).catch(function () {}); };
+    var load = function () { if (d.readyState !== 'complete' && !set.classList.contains('tv')) { window.addEventListener('load', load, { once: true }); return; } var three = set.classList.contains('box3d') || set.classList.contains('stc'), up = function (m) { ctl = m.default(set); set.tvCtl = ctl; if (ctl) ctl.play(vis); };
+      if (three) return in3d(function () { return (set.classList.contains('box3d') ? import('./box.js') : import('./cards.js')).then(up); });
+      (set.classList.contains('wood') ? import('./wood.js') : set.classList.contains('board') ? import('./billboard.js') : import('./tv.js')).then(up).catch(function () {}); };
     if (!('IntersectionObserver' in window)) { vis = true; load(); return; }
-    var near = new IntersectionObserver(function (es) { if (es[es.length - 1].isIntersecting) { near.disconnect(); load(); } }, { rootMargin: '600px' }); near.observe(set);
+    var near = new IntersectionObserver(function (es) { if (es[es.length - 1].isIntersecting) { near.disconnect(); load(); } }, { rootMargin: set.classList.contains('box3d') || set.classList.contains('stc') ? '120px' : '600px' }); near.observe(set);
     new IntersectionObserver(function (es) { vis = es[es.length - 1].isIntersecting; if (ctl) ctl.play(vis); }, { threshold: .2 }).observe(set);
   });
 
@@ -354,6 +360,15 @@
     var io2 = new IntersectionObserver(function (es) { es.forEach(function (e) { clearTimeout(e.target.dwell); if (e.isIntersecting && !e.target.warm) e.target.dwell = setTimeout(function () { warm(e.target); io2.unobserve(e.target); }, 1200); }); }, { threshold: .5 });
     ahead.forEach(function (el) { io2.observe(el); });
   });
+
+  // the next page itself: fetched the moment a link is touched or pointed at, so it is usually here before the finger lifts (browsers with speculation rules do this by themselves)
+  if (!lean && !(HTMLScriptElement.supports && HTMLScriptElement.supports('speculationrules'))) {
+    var got = {}, page = function (e) { var a = e.target.closest && e.target.closest('a[href]'); if (!a || a.origin !== location.origin || a.pathname === location.pathname || /\.(?!html$)\w+$/.test(a.pathname) || got[a.pathname]) return; got[a.pathname] = 1; fetch(a.href, { credentials: 'same-origin' }).catch(function () {}); };
+    ['touchstart', 'pointerover', 'focusin'].forEach(function (n) { d.addEventListener(n, page, { passive: true }); });
+  }
+
+  // anything that moves for ever rests while it is off the screen, so scrolling stays smooth
+  if ('IntersectionObserver' in window) { var rest = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle('off', !e.isIntersecting); }); }, { rootMargin: '80px' }); d.querySelectorAll('.sc, .roll, .marquee, .bus, .lp-app, .wband, .d-seal, .mq').forEach(function (el) { rest.observe(el); }); }
 
   // work filters
   var grid = d.getElementById('grid');

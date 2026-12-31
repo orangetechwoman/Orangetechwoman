@@ -2,6 +2,33 @@
   command = "node _build/build.mjs"
   publish = "."
 
+# Fingerprinted code and the site's fonts never change under the same name: keep them for a year
+[[headers]]
+  for = "/assets/m/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+[[headers]]
+  for = "/assets/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+[[headers]]
+  for = "/assets/three-*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+[[headers]]
+  for = "/assets/zaza/*"
+  [headers.values]
+    Cache-Control = "public, max-age=3600, stale-while-revalidate=604800"
+[[headers]]
+  for = "/assets/ghana/*"
+  [headers.values]
+    Cache-Control = "public, max-age=3600, stale-while-revalidate=604800"
+# A page fetched on touch is good for 30 seconds, so it opens straight away
+[[headers]]
+  for = "/work/*"
+  [headers.values]
+    Cache-Control = "public, max-age=30, stale-while-revalidate=300"
+
 # Pictures stay in the visitor's browser: used straight away for an hour, then checked quietly in the background
 [[headers]]
   for = "/images/*"

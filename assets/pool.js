@@ -6,7 +6,7 @@ export default function pool(root) {
   const all = data;
   const disc = d.createElement('div'), ball = d.createElement('div'), shade = d.createElement('div'), DEG = Math.PI / 180, FAR = 3; // FAR: how many radiuses away the eye is
   disc.className = 'ball-disc'; ball.className = 'ball'; shade.className = 'ball-shade'; stage.append(disc, ball, shade);
-  let R = 0, gap = 13, W = 0, H = 0, tiles = [], rest = [], kind = '', yaw = 0, pitch = -.12, vy = 0, vp = 0, grow = calm ? 1 : .4, gv = 0, on = false, raf = 0, last = 0, drag = null, dealt = false, sy = scrollY;
+  let small = false, R = 0, gap = 13, W = 0, H = 0, tiles = [], rest = [], kind = '', yaw = 0, pitch = -.12, vy = 0, vp = 0, grow = calm ? 1 : .4, gv = 0, on = false, raf = 0, last = 0, drag = null, dealt = false, sy = scrollY;
 
   const dress = (i, t) => { i.t = t; i.el.t = t; i.pane.style.background = t.c; i.el.classList.remove('in'); i.im.removeAttribute('src'); i.src = false; };
   // Every tile is one pane of the ball: a row's panes meet edge to edge, then each is trimmed by half a gap all round, so the space between them is the same everywhere (cut on the inner pane, so it is drawn once and the ball turns smoothly). Pictures are cropped to fit.
@@ -18,11 +18,11 @@ export default function pool(root) {
     const e = i.el.style; e.width = W2 * 2 + 'px'; e.height = L + 'px'; e.margin = `${-L / 2}px 0 0 ${-W2}px`; i.pane.style.clipPath = `path('${path}Z')`;
     e.transform = `rotateY(${i.lon}rad) translate3d(0,${-(ya + yb) / 2}px,${(ra + rb) / 2}px) rotateX(${Math.atan2(ra - rb, yb - ya)}rad)`;
   };
-  const load = (i) => { i.src = true; if (i.t.s) { i.im.src = i.t.s; return; } i.im.onerror = () => { i.im.onerror = null; i.im.src = `assets/pool/${i.t.f}.webp`; }; i.im.src = `assets/pool/${i.t.f}.avif`; };
+  const load = (i) => { i.src = true; if (i.t.s) { i.im.src = i.t.s; return; } i.im.onerror = () => { i.im.onerror = null; i.im.src = `assets/pool/${i.t.f}.webp`; }; i.im.src = `assets/pool/${i.t.f}${small ? '-s' : ''}.avif`; };
   const size = () => {
     W = stage.clientWidth; H = stage.clientHeight; const phone = W < 700, D = phone ? Math.min(W * .84, 420) : Math.min(W * .94, H - 52), k = phone ? 'p' : 'd';
     R = D / 2 * Math.sqrt((FAR + 1) ** 2 - 1) / FAR; // the radius that looks D wide from there
-    gap = phone ? 9 : 13;
+    gap = phone ? 9 : 13; small = phone || R * .6 * Math.min(devicePixelRatio || 1, 3) < 330; // panes are small on phones and plain screens: they take the light copies
     if (k !== kind) {
       kind = k; ball.textContent = ''; tiles = []; let at = 0;
       const rows = phone ? 2 : 3, dl = (phone ? 32 : 24) * DEG; // rows above and below the middle one, and how tall a row is

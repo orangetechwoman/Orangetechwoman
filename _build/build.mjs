@@ -38,6 +38,15 @@ const NAME = 'orangetechwoman'; // the name in page titles, search results and l
 const BLUR = JSON.parse(readFileSync(new URL('./blur.json', import.meta.url)));
 const LOGO = JSON.parse(readFileSync(new URL('./logo.json', import.meta.url))); // Orange's logo: the orange with a slice missing + wordmark
 const DIMS = JSON.parse(readFileSync(new URL('./dims.json', import.meta.url))); // real width and height of every picture
+// CSS and JS: link the small fingerprinted copy (assets/m, made by min.mjs) while it is up to date, else the source file
+const MIN = existsSync(new URL('./min.json', import.meta.url)) ? JSON.parse(readFileSync(new URL('./min.json', import.meta.url))).files : {}, stale = new Set();
+const code = (f) => { const m = MIN[f], sha = m && createHash('sha256').update([f, ...m.kids].map((k) => readFileSync(join(OUT, 'assets', k), 'utf8')).join('\0')).digest('hex'); if (m && m.src === sha && existsSync(join(OUT, 'assets/m', m.out))) return `assets/m/${m.out}`; stale.add(f); return `assets/${f}`; };
+// Fonts live on the site itself (assets/fonts, made by fonts.py), so nothing waits for another server. [family, weight, file, style, only these characters]
+const FACE = { base: [['Onest', '300 800', 'onest'], ['DM Mono', '400', 'dm-mono']], anton: [['Anton', '400', 'anton']], days: [['Gochi Hand', '400', 'gochi-hand'], ['Montserrat', '400 700', 'montserrat']], koma: [['Ojuju', '200 800', 'ojuju'], ['Ojuju', '200 800', 'ojuju-naira', '', 'U+20A6']],
+  pako: [['Fraunces', '300 600', 'fraunces'], ['Fraunces', '300 600', 'fraunces-italic', 'italic'], ['Space Mono', '400', 'space-mono'], ['Space Mono', '400', 'space-mono-naira', '', 'U+20A6']],
+  stemma: [['Cormorant Infant', '400', 'cormorant-infant-400-normal'], ['Cormorant Infant', '500', 'cormorant-infant-500-normal'], ['Cormorant Infant', '400', 'cormorant-infant-400-italic', 'italic'], ['Manrope', '300 700', 'manrope'], ['Carattere', '400', 'carattere']] };
+const LAT = 'U+20-7E,U+A0-FF,U+131,U+152-153,U+2013-2014,U+2018-201A,U+201C-201E,U+2020,U+2022,U+2026,U+2039-203A,U+20AC,U+2122,U+2190-2193,U+2212,U+2215';
+const fontCss = (root, sets) => `<style>${sets.flatMap((k) => FACE[k]).map(([n, w, f, st, u]) => `@font-face{font-family:'${n}';font-weight:${w};font-style:${st || 'normal'};font-display:swap;src:url(${root}assets/fonts/${f}.woff2) format('woff2');unicode-range:${u || LAT}}`).join('')}</style>`;
 const EXT = ['.jpg', '.webp', '.png', '.jpeg'];
 const slot = (root, path, label, ar = '3/4', alt = '', first = false, sizes = '(max-width: 1000px) 46vw, 380px') => {
   const ext = EXT.find((e) => existsSync(join(OUT, 'images', path + e))), u = `${root}images/${path}`, lite = existsSync(join(OUT, 'images', `${path}-800.webp`)), big = existsSync(join(OUT, 'images', `${path}-1200.webp`));
@@ -46,12 +55,12 @@ const slot = (root, path, label, ar = '3/4', alt = '', first = false, sizes = '(
 };
 const stamp = (root, path, label, ar, cls = '', alt = '', first = false, sizes) => `<figure class="stamp ${cls}">${slot(root, path, label, ar, alt, first, cls === 'mini' ? '(max-width: 1000px) 46vw, 280px' : sizes)}</figure>`;
 
-// Opening splash (Home): every arrival and refresh, not when coming from another page of the site. ?splash replays it. All timing is in styles.css (.sp), 3.5 s in all.
+// Opening splash (Home): once per visit, not on a refresh or when coming from another page of the site. ?splash replays it. All timing is in styles.css (.sp), 1.7 s in all.
 const C = 'M43.574 21.787A21.787 21.787 0 1 1 0 21.787A21.787 21.787 0 1 1 43.574 21.787Z';
 const SPLASH = `<div class="sp" aria-hidden="true"><svg viewBox="0 0 174 44">
 <g class="sp-o"><g class="sp-b"><path d="${LOGO.mark}"/><path class="sp-f" d="${C}"/><g class="sp-w"><path d="M43.574 21.787A21.787 21.787 0 0 0 34.829 4.334L23.715 19.207C22.92 20.272 23.679 21.787 25.008 21.787Z"/></g></g></g>
 <g class="sp-t"><path d="${LOGO.word}"/></g></svg></div>
-<script>(function(){var h=document.documentElement,s=document.querySelector('.sp');function end(){h.classList.remove('splash');s.remove();removeEventListener('keydown',skip)}function skip(){(s.getAnimations?s.getAnimations({subtree:true}):[]).forEach(function(a){if(/^sp-(out|blur)$/.test(a.animationName)&&a.currentTime<2880)a.currentTime=2880})}
+<script>(function(){var h=document.documentElement,s=document.querySelector('.sp');function end(){h.classList.remove('splash');s.remove();removeEventListener('keydown',skip)}function skip(){(s.getAnimations?s.getAnimations({subtree:true}):[]).forEach(function(a){if(/^sp-(out|blur)$/.test(a.animationName)&&a.currentTime<1440)a.currentTime=1440})}
 if(!h.classList.contains('splash'))return s.remove();s.addEventListener('animationend',function(e){if(e.animationName==='sp-out')end()});s.addEventListener('pointerdown',skip);addEventListener('keydown',skip);
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)setTimeout(end,700)})()</script>\n`;
 
@@ -84,17 +93,17 @@ ${share ? `<meta property="og:url" content="${site.home}/${share.path || `work/$
 <meta name="twitter:description" content="${esc(desc)}">
 <meta name="twitter:image" content="${sp.src}">
 <meta name="theme-color" content="${theme}">
+<meta name="color-scheme" content="dark">
 <link rel="icon" href="/favicon.ico?v=3" sizes="32x32">
 <link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml">
 <link rel="icon" href="/favicon-96.png?v=3" sizes="96x96" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3">
 <link rel="manifest" href="/site.webmanifest?v=3">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&family=DM+Mono${page === 'home' || page === 'play' ? '&family=Anton' : ''}${fonts}&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="${root}assets/styles.css">${css ? `\n<link rel="stylesheet" href="${root}assets/${css}">` : ''}
+${['onest', ...(fonts === 'days' ? ['gochi-hand'] : fonts === 'koma' ? ['ojuju'] : [])].map((f) => `<link rel="preload" as="font" type="font/woff2" href="${root}assets/fonts/${f}.woff2" crossorigin>`).join('\n')}
+${fontCss(root, ['base', ...(page === 'home' || page === 'play' ? ['anton'] : []), ...(fonts ? [fonts] : [])])}
+<link rel="stylesheet" href="${root}${code('styles.css')}">${css ? `\n<link rel="stylesheet" href="${root}${code(css)}">` : ''}${{ home: 'pool.js', play: 'game.js', contact: 'brief.js' }[page] ? `\n<link rel="modulepreload" href="${root}${code({ home: 'pool.js', play: 'game.js', contact: 'brief.js' }[page])}">` : ''}
 <script>${site.lightMode ? "try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}" : ''}document.documentElement.classList.add('js');try{if((performance.getEntriesByType('navigation')[0]||{}).type==='reload'){window.__top=1;history.scrollRestoration='manual';var hand=0,up=function(){if(!hand)scrollTo({top:0,behavior:'instant'})};['wheel','touchstart','keydown','pointerdown'].forEach(function(k){addEventListener(k,function(){hand=1},{passive:true,once:true})});addEventListener('load',function(){up();setTimeout(up,60);setTimeout(up,350)});addEventListener('pagehide',function(){history.scrollRestoration='auto'})}}catch(x){}try{var p=+sessionStorage.getItem('pt'),e=Date.now()-p;sessionStorage.removeItem('pt');if(p&&e<20000&&e>=0){document.documentElement.classList.add('pt');document.documentElement.style.setProperty('--pt',-e+'ms');window.__pt=p}}catch(x){}</script>${page === 'home' ? `
-<script>try{var n=(performance.getEntriesByType('navigation')[0]||{}).type,i=document.referrer.indexOf(location.origin+'/')===0;if(/[?&]splash/.test(location.search)||n==='reload'||(n!=='back_forward'&&!i)){document.documentElement.classList.add('splash');setTimeout(function(){document.documentElement.classList.remove('splash')},9000)}}catch(e){}</script>` : ''}
+<script>try{var n=(performance.getEntriesByType('navigation')[0]||{}).type,i=document.referrer.indexOf(location.origin+'/')===0;var q=/[?&]splash/.test(location.search);if(q||(!sessionStorage.getItem('sp')&&n!=='back_forward'&&!i)){sessionStorage.setItem('sp',1);document.documentElement.classList.add('splash');setTimeout(function(){document.documentElement.classList.remove('splash')},9000)}}catch(e){}</script>` : ''}
 </head>
 <body data-page="${page}">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="lg" viewBox="0 0 174 44"><path id="lgm" fill="#DF4E17" d="${LOGO.mark}"/><path id="lgw" fill="currentColor" d="${LOGO.word}"/></symbol></svg>
@@ -139,8 +148,8 @@ ${logo(root)}
 <ul class="socials">${site.socials.map(([n, u]) => `<li><a href="${u}" target="_blank" rel="noopener">${n}</a></li>`).join('')}<li><a href="${root}${site.cv}">CV</a></li></ul>
 <p>© ${new Date().getFullYear()} ${site.name}</p>
 </div></footer>
-<script src="${root}assets/script.js" defer></script>
-<script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
+<script src="${root}${code('script.js')}" defer></script>
+${root ? '' : ['extras.css', 'brand.css', 'little.css'].map((f) => `<link rel="prefetch" as="style" href="${code(f)}">`).join('') + `<link rel="prefetch" as="script" href="${code('extras.js')}">`}<script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
 </body></html>`;
 }
 
@@ -438,11 +447,11 @@ ${pic(hero, { first: true })}
 <section class="wrap overview"><div class="cards">${p.meta.map(([k, v, url]) => `<div class="mcard"><span class="eyebrow">${esc(k)}</span><b>${who(v, url)}</b></div>`).join('')}</div></section>
 ${peel}${cmp}${s.chapters ? chapters : s.sets ? gallery : juice + (campaigns || W.band || '')}${colours}${s.sets ? '' : gallery}${pips}${team}${band}
 <section class="wrap"><a class="next" href="${next.slug}.html"><span class="eyebrow">Next project</span><span class="row2"><span class="display">${esc(next.name)}</span>${ARROW}</span></a></section>
-</main>` + foot(root).replace('</body>', `<script type="module" src="${root}assets/extras.js"></script>\n</body>`);
+</main>` + foot(root).replace('</body>', `<script type="module" src="${root}${code('extras.js')}"></script>\n</body>`);
 }
 
 // ---------- Brand identity case studies: a brand book instead of the usual page ----------
-const BOOKS = { days: [daysBook, '&family=Gochi+Hand&family=Montserrat:wght@400;500;600'], koma: [komaBook, '&family=Ojuju:wght@200..800'], pako: [pakoBook, '&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Space+Mono'], stemma: [stemmaBook, '&family=Cormorant+Infant:ital,wght@0,400;0,500;1,400&family=Manrope:wght@300;400;600&family=Carattere'] };
+const BOOKS = { days: [daysBook, 'days'], koma: [komaBook, 'koma'], pako: [pakoBook, 'pako'], stemma: [stemmaBook, 'stemma'] };
 function brandBook(p, { s, next, root, cmp, who, team }) {
   const [book, fonts] = BOOKS[p.book];
   const pic = (k, sizes, cls = '') => { const [t, l] = s.caps[k]; const [w, h] = DIMS[`${p.slug}/${k}`] || [4, 5]; return `<figure class="pic ${cls}" style="--g:${(w / h).toFixed(3)}">${slot(root, `${p.slug}/${k}`, `${p.name}: ${t}`, `${w}/${h}`, '', false, sizes).replace('<div class="slot"', `<div class="slot" data-t="${esc(t)}" data-l="${esc(l)}"`)}</figure>`; };
@@ -489,4 +498,5 @@ mkdirSync(join(OUT, 'images', 'about'), { recursive: true });
 // image checklist
 const list = ['# Images to add', '', 'Drop JPG, WebP or PNG files into the folders below using exactly these names (the site tries .jpg, .webp, .png, .jpeg). Export at about 1600px on the long edge. Anything missing shows a labelled placeholder.', '', 'Each project folder needs `cover` plus the numbered gallery images. Images `01` to `03` are also used in the Key decisions rows, and `02` also appears next to the cover on the Home page.', '', ...projects.map((p) => `- **${p.name}**: \`images/${p.slug}/\` → \`cover\`, \`01\` to \`${pad(p.gallery)}\`${p.slug === 'naija-nostalgia' ? ' (cover is also the Home hero poster)' : ''}`)];
 writeFileSync(join(OUT, 'IMAGES.md'), list.join('\n') + '\n');
+if (stale.size) console.log('NOT MINIFIED (run min.mjs):', [...stale].join(', '));
 console.log('built', 6 + projects.length, 'pages');
