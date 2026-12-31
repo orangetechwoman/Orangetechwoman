@@ -3,7 +3,7 @@
 const mod = (a, n) => ((a % n) + n) % n;
 export default function pool(root) {
   const d = document, stage = root.querySelector('.pool-stage'), data = JSON.parse(root.querySelector('script').textContent), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const all = []; for (let r = 0; r < 8; r++) data.forEach((c) => { if (c[r]) all.push(c[r]); });
+  const all = data;
   const disc = d.createElement('div'), ball = d.createElement('div'), shade = d.createElement('div'), DEG = Math.PI / 180, FAR = 3; // FAR: how many radiuses away the eye is
   disc.className = 'ball-disc'; ball.className = 'ball'; shade.className = 'ball-shade'; stage.append(disc, ball, shade);
   let R = 0, gap = 13, W = 0, H = 0, tiles = [], rest = [], kind = '', yaw = 0, pitch = -.12, vy = 0, vp = 0, grow = calm ? 1 : .4, gv = 0, on = false, raf = 0, last = 0, drag = null, dealt = false, sy = scrollY;
@@ -18,9 +18,9 @@ export default function pool(root) {
     const e = i.el.style; e.width = W2 * 2 + 'px'; e.height = L + 'px'; e.margin = `${-L / 2}px 0 0 ${-W2}px`; i.pane.style.clipPath = `path('${path}Z')`;
     e.transform = `rotateY(${i.lon}rad) translate3d(0,${-(ya + yb) / 2}px,${(ra + rb) / 2}px) rotateX(${Math.atan2(ra - rb, yb - ya)}rad)`;
   };
-  const load = (i) => { i.src = true; i.im.onerror = () => { i.im.onerror = null; i.im.src = `assets/pool/${i.t.f}.webp`; }; i.im.src = `assets/pool/${i.t.f}.avif`; };
+  const load = (i) => { i.src = true; if (i.t.s) { i.im.src = i.t.s; return; } i.im.onerror = () => { i.im.onerror = null; i.im.src = `assets/pool/${i.t.f}.webp`; }; i.im.src = `assets/pool/${i.t.f}.avif`; };
   const size = () => {
-    W = stage.clientWidth; H = stage.clientHeight; const phone = W < 700, D = phone ? W * 1.02 : Math.min(W * .94, H * .97), k = phone ? 'p' : 'd';
+    W = stage.clientWidth; H = stage.clientHeight; const phone = W < 700, D = phone ? Math.min(W * .84, 420) : Math.min(W * .94, H - 52), k = phone ? 'p' : 'd';
     R = D / 2 * Math.sqrt((FAR + 1) ** 2 - 1) / FAR; // the radius that looks D wide from there
     gap = phone ? 9 : 13;
     if (k !== kind) {
@@ -76,7 +76,7 @@ export default function pool(root) {
   box.innerHTML = `<img alt="" draggable="false"><div class="lb-c" aria-live="polite"><b></b><span></span><a></a></div><button type="button" class="lb-x" aria-label="Close preview">${ic('M6 6l12 12M18 6 6 18')}</button><button type="button" class="lb-p" aria-label="Previous design">${ic('M15 5l-7 7 7 7')}</button><button type="button" class="lb-n" aria-label="Next design">${ic('M9 5l7 7-7 7')}</button>`;
   d.body.append(box); const pic = box.querySelector('img'), [ti, li, a] = box.querySelector('.lb-c').children;
   const fit = () => { const t = list[now], small = innerWidth <= 760, w = Math.min(innerWidth * (small ? .92 : .8), (innerHeight - (small ? 230 : 64)) * t.r, 1100); pic.style.width = w + 'px'; pic.style.height = w / t.r + 'px'; };
-  const show = (n) => { now = mod(n, list.length); const t = list[now], me = now, set = (e) => { const hi = new Image(); hi.onload = () => { if (me === now) pic.src = hi.src; }; hi.onerror = () => { if (e === 'avif') set('webp'); }; hi.src = `images/${t.p}-800.${e}`; }; ti.textContent = t.t; li.textContent = t.l; a.textContent = `See ${t.n}`; a.href = `work/${t.p.split('/')[0]}.html`; pic.alt = `${t.n}: ${t.t}`; pic.style.background = t.c; fit(); pic.onerror = () => { pic.onerror = null; pic.src = `assets/pool/${t.f}.webp`; }; pic.src = `assets/pool/${t.f}.avif`; set('avif'); };
+  const show = (n) => { now = mod(n, list.length); const t = list[now], me = now, set = (e) => { const hi = new Image(); hi.onload = () => { if (me !== now) return; pic.src = hi.src; if (t.s) { t.r = hi.naturalWidth / hi.naturalHeight; fit(); } }; hi.onerror = () => { if (e === 'avif' && !t.s) set('webp'); }; hi.src = t.s || `images/${t.p}-800.${e}`; }; ti.textContent = t.t; li.textContent = t.l; a.textContent = `See ${t.n}`; a.href = `work/${t.p.split('/')[0]}.html`; pic.alt = `${t.n}: ${t.t}`; pic.style.background = t.c; fit(); pic.onerror = () => { pic.onerror = null; pic.src = `assets/pool/${t.f}.webp`; }; pic.src = t.s || `assets/pool/${t.f}.avif`; set('avif'); };
   const open = (t) => { show(list.indexOf(t)); box.showModal(); d.documentElement.style.overflow = 'hidden'; on = false; };
   box.addEventListener('close', () => { d.documentElement.style.overflow = ''; on = true; go(); }); box.addEventListener('click', (e) => { if (e.target === box) box.close(); });
   box.querySelector('.lb-x').onclick = a.onclick = () => box.close(); box.querySelector('.lb-p').onclick = () => show(now - 1); box.querySelector('.lb-n').onclick = () => show(now + 1);
