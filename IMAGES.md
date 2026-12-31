@@ -4,7 +4,6 @@ Drop JPG, WebP or PNG files into the folders below using exactly these names (th
 
 Each project folder needs `cover` plus the numbered gallery images. Images `01` to `03` are also used in the Key decisions rows, and `02` also appears next to the cover on the Home page.
 
-- `images/about/portrait`
 - **100 Days of Illustration**: `images/100-days-of-illustration/` → `cover`, `01` to `12`
 - **Platter Bistro**: `images/platter-bistro/` → `cover`, `01` to `14`
 - **Shoplamy**: `images/shoplamy/` → `cover`, `01` to `04`
