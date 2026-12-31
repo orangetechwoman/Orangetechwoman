@@ -201,7 +201,7 @@ export const projects = [
     url: 'https://www.behance.net/gallery/258483805/Afrika',
   },
   {
-    slug: 'koma-wa-ooo', bus: true /* Work page shows the danfo driving past */, n: '06', name: 'Koma Wa Ooo', type: 'Brand identity',
+    slug: 'koma-wa-ooo', book: 'koma', bus: true /* Work page shows the danfo driving past */, n: '06', name: 'Koma Wa Ooo', type: 'Brand identity',
     filters: ['Posters', 'Branding'], tags: ['Food & beverage', 'Brand'],
     blurb: 'Hot ofada rice, local but modern. Price-tag posters, stamp borders and a sheet of collectible stickers.',
     title: 'KOMA WA OOO', accent: 'OOO',
@@ -231,7 +231,7 @@ export const projects = [
     url: 'https://www.behance.net/gallery/251012787/Fresh-Cookie-lab-Ads-and-social-media-designs',
   },
   {
-    slug: 'pako', saw: true /* Work page shows the saw trimming the PAKO board (assets/wood.js) */, n: '08', name: 'PAKO', type: 'Brand identity & app',
+    slug: 'pako', book: 'pako', saw: true /* Work page shows the saw trimming the PAKO board (assets/wood.js) */, n: '08', name: 'PAKO', type: 'Brand identity & app',
     filters: ['Branding', 'UI & Web'], tags: ['Branding', 'UI & Web'],
     blurb: 'A Nigerian furniture restoration brand named after the thing it fixes, not the thing it builds.',
     title: 'PAKO, FURNITURE RENEWED.', accent: 'RENEWED.',

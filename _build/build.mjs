@@ -5,6 +5,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { site, projects, about } from './data.mjs';
 import stories from './stories.mjs';
+import { komaBook, pakoBook } from './brandbooks.mjs';
 
 const OUT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -47,7 +48,7 @@ const SPLASH = `<div class="sp" aria-hidden="true"><svg viewBox="0 0 174 44">
 if(!h.classList.contains('splash'))return s.remove();s.addEventListener('animationend',function(e){if(e.animationName==='sp-out')end()});s.addEventListener('pointerdown',skip);addEventListener('keydown',skip);
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)setTimeout(end,700)})()</script>\n`;
 
-function head({ title, desc, root, page }) {
+function head({ title, desc, root, page, fonts = '', css = '', theme = '#0C0A09' }) {
   return `<!doctype html>
 <html lang="en" data-theme="dark">
 <head>
@@ -65,12 +66,12 @@ function head({ title, desc, root, page }) {
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="theorange techwoman logo">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0C0A09">
+<meta name="theme-color" content="${theme}">
 <link rel="icon" href="${FAV}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&family=DM+Mono${page === 'home' || page === 'play' ? '&family=Anton' : ''}&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="${root}assets/styles.css">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&family=DM+Mono${page === 'home' || page === 'play' ? '&family=Anton' : ''}${fonts}&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="${root}assets/styles.css">${css ? `\n<link rel="stylesheet" href="${root}assets/${css}">` : ''}
 <script>${site.lightMode ? "try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}" : ''}document.documentElement.classList.add('js');try{if((performance.getEntriesByType('navigation')[0]||{}).type==='reload'){window.__top=1;history.scrollRestoration='manual';var hand=0,up=function(){if(!hand)scrollTo({top:0,behavior:'instant'})};['wheel','touchstart','keydown','pointerdown'].forEach(function(k){addEventListener(k,function(){hand=1},{passive:true,once:true})});addEventListener('load',function(){up();setTimeout(up,60);setTimeout(up,350)});addEventListener('pagehide',function(){history.scrollRestoration='auto'})}}catch(x){}try{var p=+sessionStorage.getItem('pt'),e=Date.now()-p;sessionStorage.removeItem('pt');if(p&&e<20000&&e>=0){document.documentElement.classList.add('pt');document.documentElement.style.setProperty('--pt',-e+'ms');window.__pt=p}}catch(x){}</script>${page === 'home' ? `
 <script>try{var n=(performance.getEntriesByType('navigation')[0]||{}).type,i=document.referrer.indexOf(location.origin+'/')===0;if(/[?&]splash/.test(location.search)||n==='reload'||(n!=='back_forward'&&!i)){document.documentElement.classList.add('splash');setTimeout(function(){document.documentElement.classList.remove('splash')},9000)}}catch(e){}</script>` : ''}
 </head>
@@ -128,7 +129,7 @@ const sectionHead = (title, count, tag = 'h2') => `<div class="sec-head"><${tag}
 const workDrum = () => `<div class="dk-wrap drum-wrap"><div class="dk-floor"></div><div class="dk-stage"><div class="dk-slab"></div><div class="drum-host"><img src="assets/drum.png" alt="" draggable="false" decoding="async"></div></div></div>`;
 
 // covers used on Home and Work
-  const label = (p) => `<div class="dk-label"><span class="dk-brand"><i></i>theorange<br>techwoman</span><span class="dk-t">${esc(p.name)}</span><span class="dk-n">${p.n}</span></div>`;
+  const label = (p) => `<div class="dk-label"><span class="dk-brand"><i></i>theorange<br>techwoman</span><span class="dk-t">${esc(p.name)}</span></div>`;
   const workFeed = (p) => {
     const tiles = Array.from({ length: p.feed[1] }, (_, i) => `<img src="assets/${p.feed[0]}/${pad(i + 1)}.jpg" alt="" width="480" height="600" loading="lazy" decoding="async" draggable="false">`).join('');
     return `<a class="card-media feed" href="work/${p.slug}.html" draggable="false" aria-label="${esc(p.name)}, view case study"><div class="dk-wrap"><div class="dk-floor"></div><div class="dk-stage"><div class="dk-slab"><div class="dk-face dk-front">${label(p)}<div class="dk-card"><div class="slot"><div class="feed-track"><div class="feed-set">${tiles}</div><div class="feed-set">${tiles}</div></div></div></div><span class="dk-sheen"></span></div><i class="dk-side dk-sl"></i><i class="dk-side dk-sr"></i><i class="dk-side dk-st"></i><i class="dk-side dk-sb"></i></div></div></div></a>`;
@@ -189,7 +190,7 @@ function work() {
   const workSlab = (p) => {
     const own = `images/${p.slug}/cover`, alt = site.standIns[p.slug];
     const src = alt ? `images/100-days-of-illustration/${alt}.jpg` : `${own}.jpg`;
-    return `<div class="dk-wrap"><div class="dk-floor"></div><div class="dk-stage"><div class="dk-slab"><div class="dk-face dk-front">${label(p)}<div class="dk-card"><div class="slot"><img class="loaded" src="${src}"${alt ? ` data-img="${own}"` : ''} alt="" decoding="async" loading="lazy" draggable="false"></div></div><span class="dk-sheen"></span></div><div class="dk-face dk-back">${label(p)}<div class="dk-card"><div class="dk-plate"><i></i><b class="serif">${p.n}</b><span class="display">${esc(p.name)}</span></div></div><span class="dk-sheen"></span></div><i class="dk-side dk-sl"></i><i class="dk-side dk-sr"></i><i class="dk-side dk-st"></i><i class="dk-side dk-sb"></i></div></div></div>`;
+    return `<div class="dk-wrap"><div class="dk-floor"></div><div class="dk-stage"><div class="dk-slab"><div class="dk-face dk-front">${label(p)}<div class="dk-card"><div class="slot"><img class="loaded" src="${src}"${alt ? ` data-img="${own}"` : ''} alt="" decoding="async" loading="lazy" draggable="false"></div></div><span class="dk-sheen"></span></div><div class="dk-face dk-back">${label(p)}<div class="dk-card"><div class="dk-plate"><i></i><span class="display">${esc(p.name)}</span></div></div><span class="dk-sheen"></span></div><i class="dk-side dk-sl"></i><i class="dk-side dk-sr"></i><i class="dk-side dk-st"></i><i class="dk-side dk-sb"></i></div></div></div>`;
   };
   const SPK = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5Z"/><path class="on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="offx" d="m16 9.5 5 5m0-5-5 5"/></svg>';
   // same plate as the others, held at one angle, with a social feed scrolling inside; the set is printed twice so the loop has no seam
@@ -205,11 +206,11 @@ function work() {
   const kit = (p) => p.bus ? 'bus' : p.tv ? 'tv' : p.billboard ? 'board' : p.saw ? 'saw' : p.box ? 'box' : p.drum ? 'drum' : p.disc ? 'gen' : ''; // which sounds in assets/sound.js
   const card = (p) => `<article class="card reveal" data-filters="${esc(p.filters.join('|'))}">
 ${p.bus ? workBus(p) : p.tv ? workTv(p) : p.billboard ? workBoard(p) : p.saw ? workWood(p) : p.box ? workBox(p) : p.feed ? workFeed(p) : `<a class="card-media dk-root"${p.drum ? ' data-ry="-32"' : p.disc ? ' data-ry="150"' : ''} href="work/${p.slug}.html" draggable="false" aria-label="${esc(p.name)}, view case study">${p.disc ? workDisc(p) : p.drum ? workDrum() : workSlab(p)}</a>`}
-<div class="card-text"><span class="num">${p.n}</span>${kit(p) ? `<button class="snd-btn" type="button" data-kit="${kit(p)}" aria-pressed="false" aria-label="Sound for ${esc(p.name)}">${SPK}</button>` : ''}<div><h2 class="display">${esc(p.name)}</h2><p class="eyebrow">${esc(p.type)}</p><p>${esc(p.blurb)}</p>${tags(p.tags, p)}<a class="link" href="work/${p.slug}.html">View case study ${ARROW}</a></div></div></article>`;
+<div class="card-text">${kit(p) ? `<button class="snd-btn" type="button" data-kit="${kit(p)}" aria-pressed="false" aria-label="Sound for ${esc(p.name)}">${SPK}</button>` : ''}<div><h2 class="display">${esc(p.name)}</h2><p class="eyebrow">${esc(p.type)}</p><p>${esc(p.blurb)}</p>${tags(p.tags, p)}<a class="link" href="work/${p.slug}.html">View case study ${ARROW}</a></div></div></article>`;
   return head({ title: `Work — ${site.name}`, desc: 'All work: retro posters, editorial series, brand identity, packaging and product design by Adedoyin Akinsanya.', root, page: 'work' }) + nav(root, 'work') + `
 <main id="main">
 <section class="page-head glow"><div class="wrap">
-<div class="sec-head big-head"><h1 class="serif">All work</h1><p class="tally" id="count"><b>${pad(projects.length)}</b><span>Projects</span></p></div>
+<div class="sec-head big-head"><h1 class="serif">All work</h1></div>
 <div class="filters" role="group" aria-label="Filter projects">${site.filters.map((f, i) => `<button type="button" class="chip" data-filter="${esc(f)}" aria-pressed="${i === 0}">${esc(f)}</button>`).join('')}</div>
 </div></section>
 <section class="wrap work-wrap"><div class="grid" id="grid">${projects.map(card).join('')}</div><p class="empty" id="empty" hidden>Nothing here yet.</p></section>
@@ -314,6 +315,7 @@ function caseStudy(p, i) {
   const stuck = `<section class="wrap refl">${head2('What stuck')}<div class="three">${s.stuck.map((r, k) => `<div><span class="num">${pad(k + 1)}</span><h3>${esc(r[0])}</h3><p>${esc(r[1])}</p></div>`).join('')}</div></section>`;
   const team = p.team ? `<section class="wrap team">${sectionHead('The team', `(${pad(p.team.length)})`)}<ul>${p.team.map(([n, r, url]) => `<li><span class="serif">${who(n, url)}</span><span class="eyebrow">${esc(r)}</span></li>`).join('')}</ul></section>` : '';
   const band = `<section class="wrap"><div class="band"><div><p class="eyebrow">Full project</p><p class="serif">${esc(p.urlLabel)}</p></div><a class="btn btn-tang" href="${p.url}" target="_blank" rel="noopener">Open on Behance ${I.ext}</a></div></section>`;
+  if (p.book) return brandBook(p, { s, next, root, cmp, who, team });
   const hero = s.hero || 'cover';
   return head({ title: `${p.name} — ${site.name}`, desc: s.intro, root, page: 'case' }) + nav(root, 'work') + `
 <main id="main" class="case">
@@ -327,6 +329,15 @@ ${pic(hero, { first: true })}
 ${peel}${cmp}${pins}${juice}${colours}${gallery}${pips}${stuck}${team}${band}
 <section class="wrap"><a class="next" href="${next.slug}.html"><span class="eyebrow">Next project / ${next.n}</span><span class="row2"><span class="display">${esc(next.name)}</span>${ARROW}</span></a></section>
 </main>` + foot(root);
+}
+
+// ---------- Brand identity case studies: a brand book instead of the usual page ----------
+const BOOKS = { koma: [komaBook, '&family=Ojuju:wght@200..800'], pako: [pakoBook, '&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Space+Mono'] };
+function brandBook(p, { s, next, root, cmp, who, team }) {
+  const [book, fonts] = BOOKS[p.book];
+  const pic = (k, sizes, cls = '') => { const [t, l] = s.caps[k]; const [w, h] = DIMS[`${p.slug}/${k}`] || [4, 5]; return `<figure class="pic ${cls}" style="--g:${(w / h).toFixed(3)}">${slot(root, `${p.slug}/${k}`, `${p.name}: ${t}`, `${w}/${h}`, '', false, sizes).replace('<div class="slot"', `<div class="slot" data-t="${esc(t)}" data-l="${esc(l)}"`)}</figure>`; };
+  const ends = `<div class="bk-links r"><a class="bk-btn" href="${p.url}" target="_blank" rel="noopener">See it on Behance ${I.ext}</a><a class="bk-next" href="${next.slug}.html"><span>Next project</span><b>${esc(next.name)} ${ARROW}</b></a></div>`;
+  return head({ title: `${p.name} — ${site.name}`, desc: s.intro, root, page: 'case', fonts, css: 'brand.css' }) + nav(root, 'work') + '\n' + book({ p, pic, esc, ends, cmp: cmp.match(/<div class="cmp"[\s\S]*<\/div>/)?.[0] || '', team: `<ul class="p-team r">${(p.team || []).map(([n, r, url]) => `<li><b>${who(n, url)}</b><span>${esc(r)}</span></li>`).join('')}</ul>` }) + '\n</main>' + foot(root);
 }
 
 function write(file, html) {

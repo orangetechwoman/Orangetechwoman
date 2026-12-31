@@ -101,6 +101,13 @@
     window.addEventListener('resize', function () { if (box.open) size(); });
   })();
 
+  // brand books: tap a colour to copy it, point at one to find it on the Pako chair
+  d.querySelectorAll('.hex').forEach(function (b) {
+    var code = b.querySelector('b'), hex = b.dataset.hex, part = d.querySelector('.chair [data-c="' + hex + '"]'), t;
+    b.addEventListener('click', function () { if (!navigator.clipboard) return; navigator.clipboard.writeText(hex).then(function () { code.textContent = 'Copied'; clearTimeout(t); t = setTimeout(function () { code.textContent = hex; }, 1300); }, function () {}); });
+    if (part) { ['mouseenter', 'focus'].forEach(function (e) { b.addEventListener(e, function () { part.classList.add('on'); }); }); ['mouseleave', 'blur'].forEach(function (e) { b.addEventListener(e, function () { part.classList.remove('on'); }); }); }
+  });
+
   // case studies: drag between two versions of a design, and pins that light up their note
   d.querySelectorAll('.cmp').forEach(function (c) { var r = c.querySelector('input'), set = function () { c.style.setProperty('--x', r.value + '%'); c.classList.toggle('at-l', r.value < 38); c.classList.toggle('at-r', r.value > 62); }; r.addEventListener('input', set); set();
     var to = function (e) { var b = c.getBoundingClientRect(); r.value = Math.max(0, Math.min(100, (e.clientX - b.left) / b.width * 100)); set(); };
@@ -118,7 +125,7 @@
     var SPAN = .46, FAR = .17, RIPPLE = .1, EASE = 6.5; // share of the screen a block needs to settle, how far it travels, how much later the right side starts, how tightly it follows the finger
     var html = d.documentElement, covered = function () { return html.classList.contains('splash') || html.classList.contains('pt'); };
     var painted = !covered() && window.performance && performance.getEntriesByType && performance.getEntriesByType('paint').length > 0;
-    var list = [].slice.call(d.querySelectorAll('.hero-intro, .hero-poster, .sec-head, .page-head .big, .page-head .lede, .filters, .card, .proj-row, .more-link, .fact-tag, .hero-title, .go-play, .about-hero > *, .about-body > *, .deck-sec .eyebrow, .deck-sec .big, .deck, .index li, .contact > *, .case-hero .hero-grid > *, .mcard, .cs-head, .peel-text > p, .slip-wrap, .cmp, .cmp-sec > div > p, .pin-pic, .pin-notes li, .decision > *, .swatch, .sw-note, .pips li, .gal > *, .three > *, .team li, .band, .next'));
+    var list = [].slice.call(d.querySelectorAll('.hero-intro, .hero-poster, .sec-head, .page-head .big, .page-head .lede, .filters, .card, .proj-row, .more-link, .fact-tag, .hero-title, .go-play, .about-hero > *, .about-body > *, .deck-sec .eyebrow, .deck-sec .big, .deck, .index li, .contact > *, .case-hero .hero-grid > *, .mcard, .cs-head, .peel-text > p, .slip-wrap, .cmp, .cmp-sec > div > p, .pin-pic, .pin-notes li, .decision > *, .swatch, .sw-note, .pips li, .gal > *, .three > *, .team li, .band, .next, .book .r, .p-grid .pic'));
     // one rise at a time: skip anything sitting inside a block that already rises
     list = list.filter(function (el) { return !list.some(function (o) { return o !== el && o.contains(el); }); });
     var y0 = window.pageYOffset, h0 = window.innerHeight, first = [], items = [];
@@ -311,7 +318,7 @@
   // work filters
   var grid = d.getElementById('grid');
   if (grid) {
-    var chips = d.querySelectorAll('.chip'), count = d.getElementById('count'), empty = d.getElementById('empty');
+    var chips = d.querySelectorAll('.chip'), empty = d.getElementById('empty');
     var all = grid.querySelectorAll('.card');
     function stagger() { var v = 0; all.forEach(function (c) { c.classList.remove('off'); if (!c.hidden) { if (v % 2) c.classList.add('off'); v++; } }); }
     stagger();
@@ -324,7 +331,6 @@
           card.hidden = !show; if (show) n++;
         });
         stagger();
-        if (count) { count.querySelector('b').textContent = String(n).padStart(2, '0'); count.querySelector('span').textContent = n === 1 ? 'Project' : 'Projects'; count.classList.remove('pop'); void count.offsetWidth; count.classList.add('pop'); }
         if (empty) empty.hidden = n > 0;
       });
     });
