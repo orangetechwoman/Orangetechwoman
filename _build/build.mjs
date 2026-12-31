@@ -316,11 +316,9 @@ const MAKING = [ // label, how it reads in the letter, picture (assets/pool)
   ['Ads & social', 'ads', 'shoplamy-03'], ['Illustration', 'an illustration', '100-days-of-illustration-05'], ['Packaging', 'packaging', 'fresh-cookie-lab-packaging-19'],
   ['Branding', 'branding', 'stemma-events-cover'], ['Posters', 'posters', 'koma-wa-ooo-04'], ['Something odd', 'something odd', null],
 ];
-const BUDGET = [ // naira, dollars, slices of the orange, what the orange says
-  ['Under ₦150k', 'Under $200', 2, 'A small sweet sip.'], ['₦150k – ₦500k', '$200 – $500', 4, 'A full glass.'], ['₦500k – ₦1m', '$500 – $1,000', 6, 'A jug for the table.'],
-  ['₦1m – ₦3m', '$1,000 – $3,000', 8, 'A whole basket.'], ['₦3m and up', '$3,000 and up', 10, 'The entire farm!'], ['Not sure yet', 'Not sure yet', 0, 'No stress, we’ll work it out.'],
+const BUDGET = [ // naira, dollars
+  ['Under ₦150k', 'Under $200'], ['₦150k – ₦500k', '$200 – $500'], ['₦500k – ₦1m', '$500 – $1,000'], ['₦1m – ₦3m', '$1,000 – $3,000'], ['₦3m and up', '$3,000 and up'], ['Not sure yet', 'Not sure yet'],
 ];
-const WHEN = [['Yesterday, abeg', 'yesterday, abeg'], ['This month', 'this month'], ['In 2 to 3 months', 'in 2 to 3 months'], ['No rush', 'whenever, no rush']];
 function contactPage() {
   const root = '';
   const handle = (u) => (/behance/.test(u) ? 'adedoyinzainab1' : 'orangetechwoman');
@@ -335,18 +333,19 @@ function contactPage() {
 <section class="wrap bf">
 <div class="bf-q">
 <div class="bf-f"><label class="bf-h" for="f-msg">Tell me about it</label><textarea id="f-msg" name="message" rows="5" placeholder="The idea, who it’s for, any links I should see" required></textarea></div>
-<fieldset class="bf-b"><legend class="bf-h">How juicy is the budget?</legend>
-<div class="bf-fruit" aria-hidden="true"><svg viewBox="70 70 260 260"><circle cx="200" cy="200" r="122" fill="#FF6500"/><circle cx="200" cy="200" r="111" fill="#fff"/><g fill="#FF8200" stroke="#FF8200" stroke-width="6" stroke-linejoin="round">${FLESH}</g></svg></div>
-<div class="bf-money"><div class="bf-cur" role="group" aria-label="Currency"><button type="button" data-cur="0" aria-pressed="true">₦ Naira</button><button type="button" data-cur="1" aria-pressed="false">$ Dollars</button></div>
-<div class="bf-chips">${BUDGET.map(([n, u, k, q]) => `<label><input type="radio" name="budget" value="${n}" data-n="${n}" data-u="${u}" data-k="${k}" data-q="${q}"><span>${n}</span></label>`).join('')}</div></div>
-<p class="bf-quip serif" aria-live="polite">Pick one and watch the orange.</p></fieldset>
-<fieldset class="bf-f"><legend class="bf-h">When do you need it?</legend><div class="bf-chips">${WHEN.map(([t, say]) => `<label><input type="radio" name="when" value="${t}" data-say="${say}"><span>${t}</span></label>`).join('')}</div></fieldset>
+<fieldset class="bf-f"><legend class="bf-h">Project budget</legend>
+<div class="bf-cur" role="group" aria-label="Currency"><button type="button" data-cur="0" aria-pressed="true">₦ Naira</button><button type="button" data-cur="1" aria-pressed="false">$ Dollars</button></div>
+<div class="bf-chips">${BUDGET.map(([n, u]) => `<label><input type="radio" name="budget" value="${n}" data-n="${n}" data-u="${u}"><span>${n}</span></label>`).join('')}</div></fieldset>
+<div class="bf-f" role="group" aria-labelledby="when-h"><p class="bf-h" id="when-h">When do you need it?</p><input type="hidden" name="when">
+<div class="cal"><div class="cal-top"><button type="button" class="cal-prev" aria-label="Previous month">${ARROW}</button><b aria-live="polite"></b><button type="button" class="cal-next" aria-label="Next month">${ARROW}</button></div>
+<div class="cal-w" aria-hidden="true">${['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((x) => `<span>${x}</span>`).join('')}</div><div class="cal-d"></div>
+<label class="cal-flex"><input type="checkbox"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5.500 12.500 4.200 4.200 8.800-9.400"/></svg></i>My dates are flexible</label></div></div>
 <div class="bf-f"><p class="bf-h">And you are?</p><div class="bf-two"><label><span>Your name or brand</span><input id="f-name" name="name" autocomplete="name" required></label><label><span>Your email</span><input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" required></label></div></div>
 </div>
 <aside class="bf-side"><div class="lt"><div class="lt-stamp" aria-hidden="true"><span><img alt="" width="460" height="575" hidden><svg viewBox="70 70 260 260">${FRUIT}</svg></span></div>
 <div class="lt-txt serif"><p>Hi Orange,</p><p>I’m <button type="button" data-to="f-name" data-b="name">your name</button> and we’re making <button type="button" data-to="making" data-b="making">something loud</button>.</p>
 <p><button type="button" data-to="f-msg" data-b="message">The idea goes here</button></p>
-<p>The budget is <button type="button" data-to="budget" data-b="budget">this much</button> and I need it <button type="button" data-to="when" data-b="when">by then</button>.</p>
+<p>The budget is <button type="button" data-to="budget" data-b="budget">this much</button> and I need it <button type="button" data-to="when" data-b="when">by this date</button>.</p>
 <p>Write me back at <button type="button" data-to="f-email" data-b="email">my email</button>.</p></div></div>
 <button class="btn btn-tang bf-send" type="submit">Send to Orange ${I.plane}</button><p class="note" id="formNote" role="status"></p></aside>
 <div class="bf-done" tabindex="-1" hidden><svg viewBox="70 70 260 260" aria-hidden="true">${FRUIT}</svg><h2 class="serif big"></h2><p class="lede"></p><div class="row"><a class="btn btn-tang bf-copy" href="mailto:${site.email}">Email it to me too ${I.plane}</a><button type="button" class="btn btn-white bf-again">Send another one</button></div></div>

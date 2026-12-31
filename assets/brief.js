@@ -4,7 +4,7 @@ export default function (form) {
   const blank = {}, first = {};
   $$('[data-b]').forEach((b) => { blank[b.dataset.b] = b; first[b.dataset.b] = b.textContent; });
   const stamp = $('.lt-stamp'), stampPic = stamp.querySelector('img'), stampLogo = stamp.querySelector('svg');
-  const fruit = $('.bf-fruit svg'), slices = [...fruit.querySelectorAll('path')], quip = $('.bf-quip'), note = document.getElementById('formNote');
+  const note = document.getElementById('formNote');
   const list = (a) => (a.length < 2 ? a[0] || '' : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]);
   const put = (k, v) => { const b = blank[k]; b.textContent = v || first[k]; b.classList.toggle('on', !!v); };
   const now = (k) => Object.keys(blank).forEach((x) => blank[x].classList.toggle('now', x === k));
@@ -21,16 +21,9 @@ export default function (form) {
   // the last thing picked is the one on the stamp
   ticks.forEach((t) => t.addEventListener('change', () => { if (t.checked) { ticks.splice(ticks.indexOf(t), 1); ticks.push(t); } making(); now('making'); }));
 
-  let spin = 0;
   const budgets = $$('[name=budget]'), curs = $$('[data-cur]');
-  const budget = () => {
-    const b = budgets.find((x) => x.checked), k = b ? +b.dataset.k : 0;
-    slices.forEach((s, i) => { s.style.setProperty('--i', i < k ? i : 0); s.classList.toggle('on', i < k); });
-    if (!b) return;
-    quip.textContent = b.dataset.q;
-    put('budget', b.value === 'Not sure yet' ? 'not decided yet' : b.value.replace(/^Under/, 'under'));
-  };
-  budgets.forEach((b) => b.addEventListener('change', () => { spin += 72; fruit.style.transform = `rotate(${spin}deg)`; budget(); now('budget'); }));
+  const budget = () => { const b = budgets.find((x) => x.checked); put('budget', b && (b.value === 'Not sure yet' ? 'not decided yet' : b.value.replace(/^Under/, 'under'))); };
+  budgets.forEach((b) => b.addEventListener('change', () => { budget(); now('budget'); }));
   const money = (c) => {
     curs.forEach((b) => b.setAttribute('aria-pressed', b.dataset.cur === c));
     budgets.forEach((b) => { b.value = c === '1' ? b.dataset.u : b.dataset.n; b.nextElementSibling.textContent = b.value; });
@@ -40,9 +33,29 @@ export default function (form) {
   let zone = ''; try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) { /* keep naira */ }
   money(zone && zone !== 'Africa/Lagos' ? '1' : '0');
 
-  const whens = $$('[name=when]');
-  const when = () => { const w = whens.find((x) => x.checked); put('when', w && w.dataset.say); };
-  whens.forEach((w) => w.addEventListener('change', () => { when(); now('when'); }));
+  // the calendar: pick the day it is needed, from today on
+  const cal = $('.cal'), days = $('.cal-d'), flex = $('.cal-flex input'), today = new Date(); today.setHours(0, 0, 0, 0);
+  let month = new Date(today.getFullYear(), today.getMonth(), 1), day = null;
+  const say = (x) => x.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+  const when = () => {
+    form.elements.when.value = [day && say(day), flex.checked && 'flexible'].filter(Boolean).join(', ');
+    put('when', day ? `${flex.checked ? 'around' : 'by'} ${say(day)}` : flex.checked && 'on a flexible date');
+  };
+  const paint = () => {
+    cal.querySelector('b').textContent = month.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
+    cal.querySelector('.cal-prev').disabled = month <= today;
+    days.textContent = '';
+    const y = month.getFullYear(), m = month.getMonth(), lead = (month.getDay() + 6) % 7, n = new Date(y, m + 1, 0).getDate();
+    for (let i = 1; i <= n; i++) {
+      const x = new Date(y, m, i), b = document.createElement('button');
+      b.type = 'button'; b.textContent = i; b.disabled = x < today; b.setAttribute('aria-label', say(x)); b.setAttribute('aria-pressed', !!day && +x === +day);
+      if (+x === +today) b.className = 'today'; if (i === 1) b.style.gridColumnStart = lead + 1;
+      b.addEventListener('click', () => { day = day && +x === +day ? null : x; days.querySelectorAll('button').forEach((o) => o.setAttribute('aria-pressed', o === b && !!day)); when(); now('when'); });
+      days.append(b);
+    }
+  };
+  const turn = (k) => { month = new Date(month.getFullYear(), month.getMonth() + k, 1); paint(); };
+  $('.cal-prev').addEventListener('click', () => turn(-1)); $('.cal-next').addEventListener('click', () => turn(1)); flex.addEventListener('change', () => { when(); now('when'); }); paint();
 
   const typed = ['name', 'email', 'message'].map((k) => [k, form.elements[k]]);
   typed.forEach(([k, f]) => {
@@ -53,9 +66,9 @@ export default function (form) {
 
   // tap a gap in the letter to jump to its question
   $$('[data-to]').forEach((b) => b.addEventListener('click', () => {
-    const to = b.dataset.to, el = document.getElementById(to) || (to === 'making' ? $('.mk input') : $(`[name=${to}]`));
+    const to = b.dataset.to, el = document.getElementById(to) || (to === 'making' ? $('.mk input') : to === 'when' ? $('.cal-d button:not(:disabled)') : $(`[name=${to}]`));
     el.focus({ preventScroll: true });
-    (el.closest('.mk, .bf-f, .bf-b') || el).scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    (el.closest('.mk, .bf-f') || el).scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   }));
 
   const mail = document.querySelector('.reach .mail a').textContent.trim();
