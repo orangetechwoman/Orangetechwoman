@@ -180,15 +180,11 @@ ${p.drum ? `<a class="proj-drum dk-root" data-ry="-32" href="work/${p.slug}.html
 <main id="main">
 <section class="hero glow">
 <div class="wrap">
-<div class="hero-grid">
+<div class="hero-solo">
 <div>
 <h1 class="sr-only">${esc(site.name)}, visual designer and vector illustrator</h1>
 <div class="hero-intro"><p>I’m Adedoyin, a vector illustrator and designer, retro sucker in love with colors. <span id="typed">People call me Orange.</span></p>
 <div class="row"><a class="btn btn-tang" href="work.html">View my stuff ${I.arrow}</a><a class="btn btn-light" href="${site.cv}">My CV ${I.dl}</a></div></div>
-</div>
-<div class="hero-poster hero-stack dk-root" data-items='${JSON.stringify(site.heroStack.map(([p, l]) => ({ s: root + heroImg(p), m: root + 'images/' + p + '-480.webp', a: existsSync(join(OUT, 'images', p + '-800.avif')) ? 1 : 0, l })))}' role="img" aria-label="A 3D collectible case slowly spinning to show illustrations, posters and ads from different projects">
-<div class="dk-wrap"><div class="dk-floor"></div><div class="dk-stage" tabindex="0"><div class="dk-slab"><div class="dk-face dk-front"><div class="dk-label"><svg class="dk-logo" viewBox="0 0 174 44" aria-hidden="true"><use href="#lg"/></svg><span class="dk-t">${esc(site.heroStack[0][1])}</span><span class="dk-n">01</span></div><div class="dk-card"><div class="slot"><img class="loaded" src="${root}${heroImg(site.heroStack[0][0])}"${heroSet(site.heroStack[0][0])} alt="${esc(site.heroStack[0][1])}" fetchpriority="high" decoding="async"></div></div><span class="dk-sheen"></span></div><div class="dk-face dk-back"><div class="dk-label"><svg class="dk-logo" viewBox="0 0 174 44" aria-hidden="true"><use href="#lg"/></svg><span class="dk-t">${esc(site.heroStack[1][1])}</span><span class="dk-n">02</span></div><div class="dk-card"><div class="slot"><img class="loaded" src="${root}${heroImg(site.heroStack[1][0])}"${heroSet(site.heroStack[1][0])} alt="${esc(site.heroStack[1][1])}" fetchpriority="low" decoding="async"></div></div><span class="dk-sheen"></span></div><i class="dk-side dk-sl"></i><i class="dk-side dk-sr"></i><i class="dk-side dk-st"></i><i class="dk-side dk-sb"></i></div></div></div>
-<p class="dk-hint">Drag to spin</p>
 </div>
 </div>
 </div>
@@ -198,6 +194,12 @@ ${p.drum ? `<a class="proj-drum dk-root" data-ry="-32" href="work/${p.slug}.html
 <section class="wrap selected"><div class="sec-head big-head"><h2 class="serif">Some work</h2></div>
 ${featured.map(row).join('')}
 <a class="more-link" href="work.html"><span class="serif">More work</span>${ARROW}</a>
+</section>
+<section class="wrap plaque">
+<div class="hero-poster hero-stack dk-root" data-items='${JSON.stringify(site.heroStack.map(([p, l]) => ({ s: root + heroImg(p), m: root + 'images/' + p + '-480.webp', a: existsSync(join(OUT, 'images', p + '-800.avif')) ? 1 : 0, l })))}' role="img" aria-label="A 3D collectible case slowly spinning to show illustrations, posters and ads from different projects">
+<div class="dk-wrap"><div class="dk-floor"></div><div class="dk-stage" tabindex="0"><div class="dk-slab"><div class="dk-face dk-front"><div class="dk-label"><svg class="dk-logo" viewBox="0 0 174 44" aria-hidden="true"><use href="#lg"/></svg><span class="dk-t">${esc(site.heroStack[0][1])}</span><span class="dk-n">01</span></div><div class="dk-card"><div class="slot"><img class="loaded" src="${root}${heroImg(site.heroStack[0][0])}"${heroSet(site.heroStack[0][0])} alt="${esc(site.heroStack[0][1])}" loading="lazy" decoding="async"></div></div><span class="dk-sheen"></span></div><div class="dk-face dk-back"><div class="dk-label"><svg class="dk-logo" viewBox="0 0 174 44" aria-hidden="true"><use href="#lg"/></svg><span class="dk-t">${esc(site.heroStack[1][1])}</span><span class="dk-n">02</span></div><div class="dk-card"><div class="slot"><img class="loaded" src="${root}${heroImg(site.heroStack[1][0])}"${heroSet(site.heroStack[1][0])} alt="${esc(site.heroStack[1][1])}" loading="lazy" decoding="async"></div></div><span class="dk-sheen"></span></div><i class="dk-side dk-sl"></i><i class="dk-side dk-sr"></i><i class="dk-side dk-st"></i><i class="dk-side dk-sb"></i></div></div></div>
+<p class="dk-hint">Drag to spin</p>
+</div>
 </section>
 
 <section class="facts glow" id="facts"><div class="wrap">
