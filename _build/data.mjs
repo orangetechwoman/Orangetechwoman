@@ -154,11 +154,11 @@ export const projects = [
     blurb: 'A modern feminine care brand with a clean, soft and confident identity.',
     title: 'FRESH COOKIE LAB, PACKAGED.', accent: 'PACKAGED.',
     intro: 'A modern feminine care brand that redefines intimate wellness through thoughtful design, confidence and everyday comfort.',
-    meta: [['My role', 'Designer'], ['Fields', 'Branding, graphic design, packaging'], ['Worked with', 'MILLZ (project owner)'], ['Published', 'July 2026']],
+    meta: [['My role', 'Project owner & designer'], ['Fields', 'Branding, graphic design, packaging'], ['Worked with', 'MILLZ', 'https://www.behance.net/kingmillzreact1'], ['Published', 'July 2026']],
     brief: ['The brief', 'Build a clean, approachable and premium identity for a feminine care brand, and carry it onto everyday product packaging.'],
     answer: ['My answer', 'Soft aesthetics and refreshing colour on packaging that feels confident rather than clinical.'],
     galleryTitle: 'The work', gallery: 6, shape: 'port',
-    team: [['MILLZ', 'Project owner'], ['Adedoyin Akinsanya', 'Designer']],
+    team: [['Adedoyin Akinsanya', 'Project owner & designer'], ['MILLZ', 'Collaborator', 'https://www.behance.net/kingmillzreact1']] /* add a link as the third item to make a name clickable */,
     url: 'https://www.behance.net/gallery/252609241/FRESH-COOKIE-LAB-PRODUCTS-PACKAGING',
   },
   {

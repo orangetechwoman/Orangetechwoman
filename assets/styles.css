@@ -530,6 +530,7 @@ main { position: relative; z-index: 1; background: var(--bg); }
 .pin-notes { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; } .pin-notes li { display: flex; gap: 18px; padding: 16px; margin-inline: -16px; border-radius: 18px; transition: background .25s; cursor: default; } .pin-notes li.on { background: var(--bg2); }
 .pin-n { flex: none; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; background: var(--tang); color: #0C0A09; font: 800 .82rem/1 var(--f-sans); }
 .pin-notes h3, .pips li p, .three h3, .swatch h3 { font: 700 1.2rem/1.25 var(--f-sans); letter-spacing: -.025em; } .pin-notes h3 { margin: 3px 0 5px; } .pin-notes p { margin: 0; line-height: 1.55; }
+.who { display: inline-flex; align-items: center; gap: .3em; text-decoration: underline; text-decoration-color: var(--tang); text-decoration-thickness: 2px; text-underline-offset: 5px; } .who .ico { width: .85em; height: .85em; } .team .eyebrow { text-align: right; } .team .who:hover { color: var(--tang); }
 /* the juice */
 .juice .cs-head { margin-bottom: 0; } .juice .decision:last-child { border: 0; } .juice .dmedia .stamp { width: min(100%, 500px); }
 .dlabel { display: flex; align-items: center; gap: 10px; margin: 0; font: 600 .78rem/1 var(--f-sans); letter-spacing: .08em; text-transform: uppercase; } .dlabel span { padding: 6px 8px; background: var(--tang); color: #0C0A09; border-radius: 6px; }

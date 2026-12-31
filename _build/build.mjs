@@ -300,6 +300,7 @@ function caseStudy(p, i) {
   const ar = (k) => (DIMS[`${p.slug}/${k}`] || [4, 5]).join('/');
   // one picture: its caption travels with it, so the preview can show it too
   const pic = (k, o = {}) => { const [t, l] = s.caps?.[k] || [p.name, '']; return stamp(root, `${p.slug}/${k}`, `${p.name}: ${t}`, o.ar || ar(k), o.cls || '', '', o.first).replace('<div class="slot"', `<div class="slot" data-t="${esc(t)}" data-l="${esc(l)}"`); };
+  const who = (n, url) => (url ? `<a class="who" href="${url}" target="_blank" rel="noopener">${esc(n)} ${I.ext}</a>` : esc(n));
   const head2 = (tag, title) => `<div class="cs-head"><p class="cs-tag">${esc(tag)}</p>${title ? `<h2 class="display">${esc(title)}</h2>` : ''}</div>`;
   const slip = ([kind, rows, total, st]) => `<div class="slip-wrap"><div class="slip"><p class="slip-top"><b>${esc(kind)}</b><span>No. ${p.n}</span></p><dl>${rows.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}<div class="slip-sum"><dt>${esc(total[0])}</dt><dd>${esc(total[1])}</dd></div></dl><span class="slip-stamp">${esc(st)}</span><i class="slip-bar" aria-hidden="true"></i></div></div>`;
   const peel = `<section class="wrap peel"><div class="peel-text">${head2('The peel', s.peel[0])}${s.peel[1].map((t) => `<p>${esc(t)}</p>`).join('')}</div>${slip(s.slip)}</section>`;
@@ -311,7 +312,7 @@ function caseStudy(p, i) {
   const gallery = s.order ? `<section class="wrap gallery">${sectionHead(p.galleryTitle, '')}<div class="gal" style="--gd:${s.cols[0]};--gm:${s.cols[1]}">${s.order.map((k) => `<figure>${pic(k, { ar: s.galAr || p.galAr || p.ar || '3/4', cls: 'mini' })}<figcaption>${esc(s.caps[k][0])}</figcaption></figure>`).join('')}</div></section>` : '';
   const pips = `<section class="wrap pips">${head2('The pips', 'Small things you probably missed')}<ul>${s.pips.map((t) => `<li><svg viewBox="0 0 24 32" aria-hidden="true"><path d="M12 1C18 9 22 15 22 21a10 10 0 0 1-20 0C2 15 6 9 12 1Z"/></svg><p>${esc(t)}</p></li>`).join('')}</ul></section>`;
   const stuck = `<section class="wrap refl">${head2('What stuck')}<div class="three">${s.stuck.map((r, k) => `<div><span class="num">${pad(k + 1)}</span><h3>${esc(r[0])}</h3><p>${esc(r[1])}</p></div>`).join('')}</div></section>`;
-  const team = p.team ? `<section class="wrap team">${sectionHead('The team', `(${pad(p.team.length)})`)}<ul>${p.team.map(([n, r]) => `<li><span class="serif">${esc(n)}</span><span class="eyebrow">${esc(r)}</span></li>`).join('')}</ul></section>` : '';
+  const team = p.team ? `<section class="wrap team">${sectionHead('The team', `(${pad(p.team.length)})`)}<ul>${p.team.map(([n, r, url]) => `<li><span class="serif">${who(n, url)}</span><span class="eyebrow">${esc(r)}</span></li>`).join('')}</ul></section>` : '';
   const band = `<section class="wrap"><div class="band"><div><p class="eyebrow">Full project</p><p class="serif">${esc(p.urlLabel)}</p></div><a class="btn btn-tang" href="${p.url}" target="_blank" rel="noopener">Open on Behance ${I.ext}</a></div></section>`;
   const hero = s.hero || 'cover';
   return head({ title: `${p.name} — ${site.name}`, desc: s.intro, root, page: 'case' }) + nav(root, 'work') + `
@@ -322,7 +323,7 @@ function caseStudy(p, i) {
 <div class="row"><a class="btn btn-tang" href="${p.url}" target="_blank" rel="noopener">${p.urlLabel.startsWith('See more') ? 'More on Behance' : 'View on Behance'} ${I.ext}</a></div></div>
 ${pic(hero, { first: true })}
 </div></section>
-<section class="wrap overview"><div class="cards">${p.meta.map(([k, v]) => `<div class="mcard"><span class="eyebrow">${esc(k)}</span><b>${esc(v)}</b></div>`).join('')}</div></section>
+<section class="wrap overview"><div class="cards">${p.meta.map(([k, v, url]) => `<div class="mcard"><span class="eyebrow">${esc(k)}</span><b>${who(v, url)}</b></div>`).join('')}</div></section>
 ${peel}${cmp}${pins}${juice}${colours}${gallery}${pips}${stuck}${team}${band}
 <section class="wrap"><a class="next" href="${next.slug}.html"><span class="eyebrow">Next project / ${next.n}</span><span class="row2"><span class="display">${esc(next.name)}</span>${ARROW}</span></a></section>
 </main>` + foot(root);
