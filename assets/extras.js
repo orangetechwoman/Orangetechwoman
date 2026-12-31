@@ -33,20 +33,6 @@ if (gn) { const STEPS = [[0, 900], [1, 2900], [2, 1750], [3, 1250], [4, 1050], [
   if (calm) gn.dataset.s = 5; else { let vis = false; const run = () => { if (vis && !d.hidden) { if (!timer) go(); } else off(); }; seen(gn, (v) => { vis = v; run(); }); d.addEventListener('visibilitychange', run); }
   b.addEventListener('click', () => { loud = !loud; b.setAttribute('aria-pressed', loud); if (!loud) return hush(); if (audio()) import('./sound.js').then((m) => { kit = m; if (loud && gn.dataset.s === '5' && !stop) stop = m.default(ctx, gn, 'gen'); }); }); }
 
-// AFRIKA: four instruments, eight beats
-const bt = q('.x-beat');
-if (bt) { const pads = [0, 1, 2, 3].map((r) => all(`[data-r="${r}"]`, bt)), names = all('.xa-mask b', bt), play = q('.xa-play', bt); let t = 0, i = 0, kit = null;
-  const hit = (r, at) => { const c = ctx, o = c.master; if (!kit) return;
-    if (r === 0) kit.KITS.drum.hit(c, o, at, [0, 3, 1][i % 3]);
-    if (r === 1) { kit.hiss(c, o, at, { f: 6200, f2: 4200, q: .7, g: .3, a: .012, d: .07 }); kit.hiss(c, o, at + .07, { f: 7400, q: .8, g: .12, a: .006, d: .05 }); }
-    if (r === 2) { kit.tone(c, o, at, { f: i % 2 ? 210 : 98, f2: i % 2 ? 170 : 58, g: .75, a: .002, d: i % 2 ? .13 : .3 }); kit.hiss(c, o, at, { f: 1300, f2: 500, q: .9, g: .3, a: .001, d: .04 }); }
-    if (r === 3) for (let k = 0; k < 5; k++) kit.hiss(c, o, at + k * .016, { f: 3000 + k * 620, q: 5, g: .15, a: .001, d: .022 }); };
-  const step = () => { pads.forEach((p, r) => { p.forEach((x, n) => x.classList.toggle('now', n === i)); if (p[i].getAttribute('aria-pressed') === 'true') hit(r, ctx.currentTime + .02); }); if (i % 2 === 0) { const b = names[(i / 2) % 3]; b.classList.add('hit'); setTimeout(() => b.classList.remove('hit'), 130); } i = (i + 1) % 8; };
-  const stop = () => { clearInterval(t); t = 0; i = 0; play.setAttribute('aria-pressed', 'false'); play.textContent = 'Make noise'; all('.now', bt).forEach((x) => x.classList.remove('now')); };
-  play.addEventListener('click', () => { if (t) return stop(); if (!audio()) return; play.setAttribute('aria-pressed', 'true'); play.textContent = 'Shh'; t = setInterval(step, 235); step(); if (!kit) import('./sound.js').then((m) => { kit = m; }); });
-  bt.addEventListener('click', (e) => { const p = e.target.closest('[data-r]'); if (p) p.setAttribute('aria-pressed', p.getAttribute('aria-pressed') !== 'true'); });
-  seen(bt, (v) => { if (!v && t) stop(); }); d.addEventListener('visibilitychange', () => { if (d.hidden && t) stop(); }); }
-
 // Fresh Cookie Lab ads: a story. Tap right or left; it moves on by itself while you can see it
 const st = q('.x-story');
 if (st) { const s = all('.xs-s', st), bars = all('.xs-bars b', st), bag = q('.xs-bag', st), LEN = 3800; let n = 0, p = 0, vis = false, last = 0;

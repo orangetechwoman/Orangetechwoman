@@ -690,3 +690,5 @@ main { position: relative; z-index: 1; background: var(--bg); }
 [data-page='work'] .page-head { padding-block: 28px clamp(28px, 5vw, 72px); } [data-page='work'] .page-head h1 { margin-bottom: 0; } [data-page='work'] .page-head .sec-head { margin-bottom: 0; padding-bottom: 0; } [data-page='work'] .filters { margin-top: 24px; }
 @media (max-width: 700px) { [data-page='work'] .page-head { padding-block: 14px 22px; } [data-page='work'] .filters { margin-top: 18px; } }
 @media (max-width: 700px) { .proj-cover .stc { width: 120%; } }
+/* a story with nothing beside it: heading left, words right */
+@media (min-width: 1001px) { .peel.solo { grid-template-columns: 1fr; } .peel.solo .peel-text { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); column-gap: clamp(40px, 7vw, 110px); } .peel.solo .cs-head { grid-row: 1 / span 6; margin: 0; } }

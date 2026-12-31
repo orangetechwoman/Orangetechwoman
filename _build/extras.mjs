@@ -44,16 +44,10 @@ const lit = ({ root }) => { const g = (n, c = n) => `<img class="g-${c}" src="${
 <div class="g-m">${g('puff', 'puff')}${g('puff', 'puff b')}${g('puff', 'puff c')}${g('gen')}${g('lid')}</div>${g('stream')}${g('bolt0', 'bolt')}${g('bolt1', 'bolt b')}${g('bub1')}${g('bub2')}
 <button type="button" class="snd-btn" aria-pressed="false" aria-label="Sound for the generator">${SPK}</button></div>`; };
 
-const BEAT = [['Gangan', '10010010'], ['Sekere', '10111011'], ['Djembe', '00100101'], ['Ankle rattles', '01010101']];
-const beat = () => `<div class="xt x-beat"><p class="xa-top"><span>Volume one<br>Sound</span><span>Volume two<br>Masquerade</span></p>
-<p class="xa-mask" aria-hidden="true"><b>Egúngún</b><b>Eyo</b><b>Zangbeto</b></p>
-<div class="xa-seq">${BEAT.map(([n, p], r) => `<div><span>${n}</span><div>${[...p].map((x, i) => `<button type="button" data-r="${r}" data-i="${i}" aria-pressed="${x === '1'}" aria-label="${n}, beat ${i + 1}"></button>`).join('')}</div></div>`).join('')}</div>
-<div class="xa-foot"><button type="button" class="xa-play" aria-pressed="false">Make noise</button><p>10 posters, 2 volumes.<br>Tap the squares, change the beat.</p></div></div>`;
-
 const SLIDES = [['15', 'ads in one pink house', '#F382AD'], ['4', 'products famous enough to get their own ad', '#EC7930'], ['40%', 'off, the biggest discount in the set', '#EE275F'], ['1,000', 'free wipes, waiting for a home', '#BE4A68'], ['₦38,500', 'and the shipping is on them', '#EC7930'], ['0', 'promo codes to remember', '#EE275F'], ['0', 'stars in the reviews. They gave flowers.', '#BE4A68']];
 const story = () => `<div class="xt x-story"><div class="xs-phone"><div class="xs-bars">${SLIDES.map(() => '<i><b></b></i>').join('')}</div><p class="xs-who"><i>fc</i><b>Fresh Cookie Lab</b><span>now</span></p>
 ${SLIDES.map(([n, t, c], i) => `<div class="xs-s${i ? '' : ' on'}" style="--c:${c};--len:${n.length}"${i ? ' aria-hidden="true"' : ''}><svg viewBox="0 0 200 120" aria-hidden="true"><path d="M8 ${70 + (i % 3) * 8}l34-${26 + i * 3}-14 ${30 + i} 40-24M150 ${34 - i}l28-14-10 22 26-12"/></svg><p><b>${n}</b>${t}</p></div>`).join('')}
 <button type="button" class="xs-prev" aria-label="Previous"></button><button type="button" class="xs-next" aria-label="Next"></button>
 <div class="xs-foot"><button type="button" class="xs-cart">Add to cart</button><span class="xs-bag" aria-live="polite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12H4L5 8ZM8.500 10V7a3.500 3.500 0 0 1 7 0v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg><b>0</b></span></div></div></div>`;
 
-export default { '100-days-of-illustration': days, shoplamy: y2k, 'fresh-cookie-lab-packaging': box, 'naija-nostalgia': lit, afrika: beat, 'fresh-cookie-lab-ads': story };
+export default { '100-days-of-illustration': days, shoplamy: y2k, 'fresh-cookie-lab-packaging': box, 'naija-nostalgia': lit, 'fresh-cookie-lab-ads': story };

@@ -311,7 +311,8 @@ function caseStudy(p, i) {
   const who = (n, url) => (url ? `<a class="who" href="${url}" target="_blank" rel="noopener">${esc(n)} ${I.ext}</a>` : esc(n));
   const head2 = (tag, title) => `<div class="cs-head"><p class="cs-tag">${esc(tagOf(tag))}</p>${title ? `<h2 class="display">${esc(title)}</h2>` : ''}</div>`;
   const slip = ([kind, rows, total, st]) => `<div class="slip-wrap"><div class="slip"><p class="slip-top"><b>${esc(kind)}</b><span>No. ${p.n}</span></p><dl>${rows.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}<div class="slip-sum"><dt>${esc(total[0])}</dt><dd>${esc(total[1])}</dd></div></dl><span class="slip-stamp">${esc(st)}</span><i class="slip-bar" aria-hidden="true"></i></div></div>`;
-  const peel = !s.peel ? '' : `<section class="wrap peel"><div class="peel-text">${head2('The peel', s.peel[0])}${s.peel[1].map((t) => `<p>${esc(t)}</p>`).join('')}</div>${s.slip ? slip(s.slip) : (extras[p.slug]?.({ root, esc }) || "")}</section>`;
+  const side = s.peel && (s.slip ? slip(s.slip) : extras[p.slug]?.({ root, esc }) || '');
+  const peel = !s.peel ? '' : `<section class="wrap peel${side ? '' : ' solo'}"><div class="peel-text">${head2('The peel', s.peel[0])}${s.peel[1].map((t) => `<p>${esc(t)}</p>`).join('')}</div>${side}</section>`;
   const cmp = s.compare ? (([a, b, la, lb, t, l, small]) => `<section class="wrap cmp-sec${small ? ' cmp-small' : ''}"><div>${head2('Before / after', t)}<p>${esc(l)}</p></div><div class="cmp" style="--ar:${ar(a)}"><img src="${root}images/${p.slug}/${b}-800.webp" alt="${esc(lb)}" loading="lazy" draggable="false"><img class="cmp-a" src="${root}images/${p.slug}/${a}-800.webp" alt="${esc(la)}" loading="lazy" draggable="false"><span class="cmp-l">${esc(la)}</span><span class="cmp-r">${esc(lb)}</span><i class="cmp-bar"></i><input type="range" min="0" max="100" value="50" aria-label="Slide between ${esc(la)} and ${esc(lb)}"></div></section>`)(s.compare) : '';
   const pins = s.pins ? `<section class="wrap pins">${head2('Under the peel', s.pins[1])}<div class="pins-grid"><div class="pin-pic">${pic(s.pins[0])}${s.pins[2].map(([x, y, t], k) => `<button type="button" class="pin" style="left:${x}%;top:${y}%" data-pin="${k}" aria-label="${k + 1}: ${esc(t)}">${k + 1}</button>`).join('')}</div><ol class="pin-notes">${s.pins[2].map(([, , t, l], k) => `<li data-pin="${k}"><span class="pin-n">${k + 1}</span><div><h3>${esc(t)}</h3><p>${esc(l)}</p></div></li>`).join('')}</ol></div></section>` : '';
   const juice = !s.juice ? '' : `<section class="wrap juice">${head2('The juice')}${s.juice.map(([k, label, t, l, why], n) => `<article class="decision${n % 2 ? ' flip' : ''}${k ? '' : ' no-pic'}">${k ? `<div class="dmedia">${pic(k)}</div>` : ''}<div class="dtext"><p class="dlabel"><span>${pad(n + 1)}</span>${esc(label)}</p><h3 class="display">${esc(t)}</h3><p>${esc(l)}</p><p class="why"><b>Why?</b> ${esc(why)}</p></div></article>`).join('')}</section>`;
@@ -327,7 +328,7 @@ function caseStudy(p, i) {
   const pips = !s.pips ? '' : `<section class="wrap pips">${head2('The pips', 'Small things you probably missed')}<ul>${s.pips.map((t) => `<li><svg viewBox="0 0 24 32" aria-hidden="true"><path d="M12 1C18 9 22 15 22 21a10 10 0 0 1-20 0C2 15 6 9 12 1Z"/></svg><p>${esc(t)}</p></li>`).join('')}</ul></section>`;
   const stuck = !s.stuck ? '' : `<section class="wrap refl">${head2('What stuck')}<div class="three">${s.stuck.map((r, k) => `<div><span class="num">${pad(k + 1)}</span><h3>${esc(r[0])}</h3><p>${esc(r[1])}</p></div>`).join('')}</div></section>`;
   const team = p.team ? `<section class="wrap team">${sectionHead('The team', `(${pad(p.team.length)})`)}<ul>${p.team.map(([n, r, url]) => `<li><span class="serif">${who(n, url)}</span><span class="eyebrow">${esc(r)}</span></li>`).join('')}</ul></section>` : '';
-  const band = `<section class="wrap"><div class="band"><div><p class="eyebrow">Full project</p><p class="serif">${esc(p.urlLabel)}</p></div><a class="btn btn-tang" href="${p.url}" target="_blank" rel="noopener">Open on Behance ${I.ext}</a></div></section>`;
+  const band = p.url === site.behance && p.slug !== '100-days-of-illustration' ? '' : `<section class="wrap"><div class="band"><div><p class="eyebrow">Full project</p><p class="serif">${esc(p.urlLabel)}</p></div><a class="btn btn-tang" href="${p.url}" target="_blank" rel="noopener">Open on Behance ${I.ext}</a></div></section>`;
   if (p.book) return brandBook(p, { s, next, root, cmp, who, team });
   const hero = s.hero || 'cover';
   return head({ title: `${p.name} — ${site.name}`, desc: s.intro, root, page: 'case', css: 'extras.css' }) + nav(root, 'work') + `
@@ -335,7 +336,7 @@ function caseStudy(p, i) {
 <section class="page-head glow case-hero"><div class="wrap hero-grid">
 <div><a class="back" href="../work.html">← Back to work</a><p class="eyebrow acc">Case study ${p.n} / ${pad(projects.length)}</p>
 <h1 class="display case-title">${title}</h1><p class="lede">${esc(s.intro)}</p>
-<div class="row"><a class="btn btn-tang" href="${p.url}" target="_blank" rel="noopener">${p.urlLabel.startsWith('See more') ? 'More on Behance' : 'View on Behance'} ${I.ext}</a></div></div>
+</div>
 ${pic(hero, { first: true })}
 </div></section>
 <section class="wrap overview"><div class="cards">${p.meta.map(([k, v, url]) => `<div class="mcard"><span class="eyebrow">${esc(k)}</span><b>${who(v, url)}</b></div>`).join('')}</div></section>
