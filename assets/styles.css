@@ -591,7 +591,6 @@ main { position: relative; z-index: 1; background: var(--bg); }
 .lb-x { top: 20px; right: 20px; } .lb-p { left: 20px; top: calc(50% - 24px); } .lb-n { right: 20px; top: calc(50% - 24px); }
 @media (max-width: 760px) { .lb-p, .lb-n { top: auto; bottom: 22px; } .lb-p { left: calc(50% - 58px); } .lb-n { right: calc(50% - 58px); } .lb-x { top: 14px; right: 14px; } }
 
-.wrapped-page { min-height: 70vh; }
 
 /* Play page: slice the orange */
 .game { display: grid; justify-items: center; padding-block: clamp(20px, 3vw, 36px) 48px; max-width: 620px; text-align: center; }

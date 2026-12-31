@@ -1,4 +1,5 @@
 // Static site generator: node _build/build.mjs  (writes HTML next to this folder)
+import { wrapped } from './wrapped.mjs';
 import { createHash } from 'node:crypto';
 import { busSvg } from './bus.mjs';
 import { little, scenes } from './little.mjs';
@@ -100,7 +101,7 @@ ${share ? `<meta property="og:url" content="${site.home}/${share.path || `work/$
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3">
 <link rel="manifest" href="/site.webmanifest?v=3">
 ${['onest', ...(fonts === 'days' ? ['gochi-hand'] : fonts === 'koma' ? ['ojuju'] : [])].map((f) => `<link rel="preload" as="font" type="font/woff2" href="${root}assets/fonts/${f}.woff2" crossorigin>`).join('\n')}
-${fontCss(root, ['base', ...(page === 'home' || page === 'play' ? ['anton'] : []), ...(fonts ? [fonts] : [])])}
+${fontCss(root, ['base', ...(['home', 'play', 'wrapped'].includes(page) ? ['anton'] : []), ...(fonts ? [fonts] : [])])}
 <link rel="stylesheet" href="${root}${code('styles.css')}">${css ? `\n<link rel="stylesheet" href="${root}${code(css)}">` : ''}${{ home: 'pool.js', play: 'game.js', contact: 'brief.js' }[page] ? `\n<link rel="modulepreload" href="${root}${code({ home: 'pool.js', play: 'game.js', contact: 'brief.js' }[page])}">` : ''}
 <script>${site.lightMode ? "try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}" : ''}document.documentElement.classList.add('js');try{if((performance.getEntriesByType('navigation')[0]||{}).type==='reload'){window.__top=1;history.scrollRestoration='manual';var hand=0,up=function(){if(!hand)scrollTo({top:0,behavior:'instant'})};['wheel','touchstart','keydown','pointerdown'].forEach(function(k){addEventListener(k,function(){hand=1},{passive:true,once:true})});addEventListener('load',function(){up();setTimeout(up,60);setTimeout(up,350)});addEventListener('pagehide',function(){history.scrollRestoration='auto'})}}catch(x){}try{var p=+sessionStorage.getItem('pt'),e=Date.now()-p;sessionStorage.removeItem('pt');if(p&&e<20000&&e>=0){document.documentElement.classList.add('pt');document.documentElement.style.setProperty('--pt',-e+'ms');window.__pt=p}}catch(x){}</script>${page === 'home' ? `
 <script>try{var n=(performance.getEntriesByType('navigation')[0]||{}).type,i=document.referrer.indexOf(location.origin+'/')===0;var q=/[?&]splash/.test(location.search);if(q||(!sessionStorage.getItem('sp')&&n!=='back_forward'&&!i)){sessionStorage.setItem('sp',1);document.documentElement.classList.add('splash');setTimeout(function(){document.documentElement.classList.remove('splash')},9000)}}catch(e){}</script>` : ''}
@@ -323,9 +324,9 @@ function playPage() {
 
 // ---------- Wrapped (empty for now: put the content inside <main>) ----------
 function wrappedPage() {
-  const root = '';
-  return head({ title: `Orange Wrapped 2026 — ${NAME}`, desc: 'Orange Wrapped 2026 by orangetechwoman.', root, page: 'wrapped' }) + nav(root, 'wrapped') + `
-<main id="main" class="wrapped-page"><h1 class="sr-only">Orange Wrapped 2026</h1></main>` + foot(root);
+  const root = '', files = readdirSync(join(OUT, 'assets/pool')).filter((f) => f.endsWith('-s.avif')).map((f) => f.replace('-s.avif', '')), D = '100-days-of-illustration', skip = new Set([`${D}-52`, `${D}-cover`, 'naija-nostalgia-cover', 'fresh-cookie-lab-ads-07', 'platter-bistro-18', 'shoplamy-03', 'stemma-events-03']); // no picture twice
+  const mine = files.filter((k) => !skip.has(k)), days = mine.filter((k) => k.startsWith(D)).slice(0, 35), rest = mine.filter((k) => !k.startsWith(D)), others = Array.from({ length: 45 }, (_, i) => rest[(i * 17 + 3) % rest.length]);
+  return head({ title: `Orange Wrapped 2026 — ${NAME}`, desc: '20+ clients, 100 days of vectors, one very loud post. My 2026, one sweet at a time.', root, page: 'wrapped', css: 'wrapped.css', theme: '#3C0016', share: { slug: 'wrapped', name: 'Orange Wrapped 2026', path: 'wrapped' } }) + nav(root, 'wrapped') + '\n' + wrapped({ days, others: [...new Set(others)] }) + foot(root, false).replace('</body>', `<script src="${code('wrapped.js')}" defer></script>\n</body>`);
 }
 
 // ---------- Contact ----------
