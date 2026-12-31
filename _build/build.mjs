@@ -8,6 +8,7 @@ import stories from './stories.mjs';
 import extras from './extras.mjs';
 import worlds from './worlds.mjs';
 import { komaBook, pakoBook, stemmaBook } from './brandbooks.mjs';
+import { daysBook } from './days.mjs';
 
 const OUT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -183,7 +184,7 @@ ${featured.map(row).join('')}
 </section>
 
 <section class="facts glow" id="facts"><div class="wrap">
-<p class="fact-tag">Fun facts</p>
+<button type="button" class="fact-tag" aria-label="Fun facts, show the next one">Fun facts</button>
 <h2 class="display hero-title" id="heroTitle">${site.funFacts.map((lines, i) => `<span class="fact${i === 0 ? ' on' : ''}"${i === 0 ? '' : ' aria-hidden="true"'}>${lines.map((l) => `<span class="ln">${esc(l).replace(/\*(.+?)\*/, '<span class="squig">$1</span>')}</span>`).join('')}</span>`).join('')}</h2>
 <a class="go-play" href="play.html"><svg viewBox="72 72 256 256" aria-hidden="true"><defs><g id="pF">${FRUIT}</g><clipPath id="pA"><path d="M200 200L${pt(17, 190)}A190 190 0 1 1 ${pt(-53, 190)}Z"/></clipPath><clipPath id="pB"><path d="M200 204L${pt(-54, 190)}A190 190 0 0 1 ${pt(18, 190)}Z"/></clipPath></defs><g clip-path="url(#pA)"><use href="#pF"/></g><g class="gp-cut"><g clip-path="url(#pB)"><use href="#pF"/></g></g></svg><b>Play orange</b></a>
 </div></section>
@@ -346,11 +347,11 @@ ${peel}${cmp}${s.chapters ? chapters : pins + juice + (W.band || '')}${colours}$
 }
 
 // ---------- Brand identity case studies: a brand book instead of the usual page ----------
-const BOOKS = { koma: [komaBook, '&family=Ojuju:wght@200..800'], pako: [pakoBook, '&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Space+Mono'], stemma: [stemmaBook, '&family=Cormorant+Infant:ital,wght@0,400;0,500;1,400&family=Manrope:wght@300;400;600&family=Carattere'] };
+const BOOKS = { days: [daysBook, '&family=Gochi+Hand&family=Montserrat:wght@400;500;600'], koma: [komaBook, '&family=Ojuju:wght@200..800'], pako: [pakoBook, '&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Space+Mono'], stemma: [stemmaBook, '&family=Cormorant+Infant:ital,wght@0,400;0,500;1,400&family=Manrope:wght@300;400;600&family=Carattere'] };
 function brandBook(p, { s, next, root, cmp, who, team }) {
   const [book, fonts] = BOOKS[p.book];
   const pic = (k, sizes, cls = '') => { const [t, l] = s.caps[k]; const [w, h] = DIMS[`${p.slug}/${k}`] || [4, 5]; return `<figure class="pic ${cls}" style="--g:${(w / h).toFixed(3)}">${slot(root, `${p.slug}/${k}`, `${p.name}: ${t}`, `${w}/${h}`, '', false, sizes).replace('<div class="slot"', `<div class="slot" data-t="${esc(t)}" data-l="${esc(l)}"`)}</figure>`; };
-  const ends = `<div class="bk-links r"><a class="bk-btn" href="${p.url}" target="_blank" rel="noopener">${p.linkText || 'See it on Behance'} ${I.ext}</a><a class="bk-next" href="${next.slug}.html"><span>Next project</span><b>${esc(next.name)} ${ARROW}</b></a></div>`;
+  const ends = `<div class="bk-links r"><a class="bk-btn" href="${p.url}" target="_blank" rel="noopener">${p.linkText || (p.url === site.behance ? 'See more on Behance' : 'See it on Behance')} ${I.ext}</a><a class="bk-next" href="${next.slug}.html"><span>Next project</span><b>${esc(next.name)} ${ARROW}</b></a></div>`;
   return head({ title: `${p.name} — ${site.name}`, desc: s.intro, root, page: 'case', fonts, css: 'brand.css' }) + nav(root, 'work') + '\n' + book({ p, pic, esc, ends, root, bus: busSvg.replace(/href="assets/g, `href="${root}assets`), cmp: cmp.match(/<div class="cmp"[\s\S]*<\/div>/)?.[0] || '', team: `<ul class="p-team r">${(p.team || []).map(([n, r, url]) => `<li><b>${who(n, url)}</b><span>${esc(r)}</span></li>`).join('')}</ul>` }) + '\n</main>' + foot(root);
 }
 

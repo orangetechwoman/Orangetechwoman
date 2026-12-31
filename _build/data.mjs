@@ -96,7 +96,7 @@ const profile = site.behance;
 
 export const projects = [
   {
-    slug: '100-days-of-illustration', tv: { dir: 'days', shows: [
+    slug: '100-days-of-illustration', book: 'days', tv: { dir: 'days', shows: [
       ['cover', [50, 40, 92], [50, 58, 92]],
       ['07', [50, 36, 88], [50, 60, 88]],
       ['01', [52, 36, 90], [55, 56, 90]],
@@ -115,7 +115,7 @@ export const projects = [
     blurb: 'One hundred days of learning vector illustration in Figma, from shaky first shapes to finished posters.',
     title: '100 DAYS OF ILLUSTRATION.', accent: '100 DAYS',
     intro: 'A daily challenge to learn vector illustration from scratch. Instead of waiting until I felt ready, I committed to 100 consecutive days of learning, experimenting and creating with vector tools.',
-    meta: [['My role', 'Illustrator & graphic designer'], ['Duration', '100 days'], ['Tools', 'Figma, Adobe Illustrator'], ['Outcome', '80+ vector illustrations']],
+    meta: [['Duration', '100 days'], ['Outcome', '80+ vector illustrations'], ['Role', 'Illustrator & Graphic Designer'], ['Primary tool', 'Figma'], ['Secondary tool', 'Adobe Illustrator']],
     brief: ['Why 100 days?', 'I was already comfortable with graphic design, but illustration was a skill I had barely explored. I wanted to become more confident creating illustrations from scratch while building the discipline to practise consistently.'],
     answer: ['What I did', 'One piece a day. I started with shapes, cubes, spheres and the Pen Tool, then moved on to people, type-led posters and everyday objects, sharing the sketch beside the final piece.'],
     quote: 'It was not about being ready. It was about showing up every day.',

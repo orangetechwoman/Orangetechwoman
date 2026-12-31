@@ -398,14 +398,17 @@
   if (title) {
     var facts = title.querySelectorAll('.fact'), cur = 0, timer = null;
     var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var tag = d.querySelector('.fact-tag'), bite = function () { if (calm || !tag) return; tag.classList.remove('run'); void tag.offsetWidth; tag.classList.add('run'); }; // the orange fills up until the next fact
     var next = function () {
+      if (timer) bite();
       var a = facts[cur]; cur = (cur + 1) % facts.length; var b = facts[cur];
       a.classList.remove('on'); a.classList.add('out'); a.setAttribute('aria-hidden', 'true');
       b.classList.remove('out'); b.classList.add('on'); b.removeAttribute('aria-hidden');
       setTimeout(function () { a.classList.remove('out'); }, 850);
     };
-    var start = function () { if (!timer && facts.length > 1 && !calm) timer = setInterval(next, 2800); };
+    var start = function () { if (!timer && facts.length > 1 && !calm) { timer = setInterval(next, 2800); bite(); } };
     var stop = function () { clearInterval(timer); timer = null; };
+    if (tag) tag.addEventListener('click', function () { var on = timer; stop(); next(); if (on) start(); });
     // only runs while the section is on screen, so the first line is there when you arrive
     var seen = false, sync = function () { seen && !d.hidden ? start() : stop(); };
     d.addEventListener('visibilitychange', sync);

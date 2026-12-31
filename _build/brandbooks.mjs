@@ -135,7 +135,7 @@ export function stemmaBook({ p, pic, esc, ends, root }) {
   const face = (cls, order, name, sample, use) => `<div class="${cls} pn"><div class="r"><p class="st-tag">${order} typeface</p><p class="nm">${name}</p></div><p class="big r">${sample}</p><p class="abc r" aria-hidden="true">Aa Bb Cc Dd Ee Ff Gg Hh Ii Jj Kk Ll Mm Nn Oo Pp Qq Rr Ss Tt Uu Vv Ww Xx Yy Zz 0123456789</p><p class="use r">${use}</p></div>`;
   return `${defs('stemma')}<main id="main" class="case book stm">
 <section class="st-cover"><div class="st-stage"><h1><span class="sr">Stemma Events, brand identity</span>${both()}</h1><p>Transforming your vision into exceptional experiences</p></div>
-<div class="st-cur l" aria-hidden="true">${cur}</div><div class="st-cur rr" aria-hidden="true">${cur}</div><div class="st-on" aria-hidden="true">${word()}</div>
+<div class="st-cur l" aria-hidden="true">${cur}</div><div class="st-cur rr" aria-hidden="true">${cur}</div>
 <a class="back" href="../work.html">← Back to work</a><p class="st-foot"><span>Brand assets and usage</span><span>Lagos, Abuja, nationwide</span></p></section>
 
 <section class="st-over pn"><h2 class="st-h r">Events,<br>beautifully<br>executed</h2>

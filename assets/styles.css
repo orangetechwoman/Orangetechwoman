@@ -144,7 +144,13 @@ html:not(.pt) .pt-veil > * { animation-play-state: paused; }
 .hero { padding-block: 36px 80px; }
 .hero .hero-grid { align-items: start; }
 .facts { padding-block: clamp(110px, 14vw, 200px); text-align: center; }
-.fact-tag { display: inline-block; margin: 0 0 34px; padding: 10px 16px; background: var(--tang); color: #0C0A09; border: 3px solid #0C0A09; outline: 2px solid var(--tang); box-shadow: 6px 6px 0 2px #DF4E17; font: 700 .8rem/1 var(--f-sans); letter-spacing: .08em; text-transform: uppercase; }
+/* Section label: the bite-out-of-an-orange from the logo, then plain words. No box. --m is the mark's colour, --bite how much of the fruit is there. */
+@property --bite { syntax: '<angle>'; inherits: false; initial-value: 306deg; }
+.cs-tag, .fact-tag { display: inline-flex; align-items: center; gap: .62em; margin: 0; padding: 0; border: 0; background: none; color: #fff; font: 600 clamp(1.05rem, 1.3vw, 1.25rem)/1 var(--f-sans); letter-spacing: -.015em; }
+.cs-tag::before, .fact-tag::before { content: ''; flex: none; width: 1.35em; aspect-ratio: 1; border-radius: 50%; background: conic-gradient(from 90deg, var(--m, var(--tang)) var(--bite), transparent calc(var(--bite) + .8deg)); }
+.fact-tag { margin: 0 0 34px; min-height: 44px; padding: 0 6px; font-size: clamp(1.25rem, 1.7vw, 1.6rem); cursor: pointer; }
+.fact-tag.run::before { animation: bite 2.8s linear; } @keyframes bite { from { --bite: 0deg; } }
+.fact-tag:active::before { scale: .9; } @media (hover: hover) { .fact-tag:hover { color: var(--tang); } }
 .case-hero h1, h1.serif:not(.acc), h2.serif:not(.acc), h3.serif:not(.acc), .hero-title, .hero-hi, .hero-intro p, .logo, .menu a:not(.btn):not([aria-current='page']) { color: var(--hi); }
 .hero-top { display: flex; justify-content: space-between; gap: 16px; padding-block: 16px 36px; flex-wrap: wrap; }
 .hero-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, .8fr); gap: 56px; align-items: center; }
@@ -256,9 +262,9 @@ html:not(.pt) .pt-veil > * { animation-play-state: paused; }
 .big-head h1, .big-head h2 { font-size: clamp(1.8rem, 3.6vw, 3.2rem); }
 .head-r { display: flex; align-items: center; gap: 28px; }
 .count { font: 400 clamp(1.8rem, 4vw, 3.4rem)/1 var(--f-serif); color: var(--acc); }
-.tally { flex: none; display: flex; align-items: center; gap: 14px; margin: 0 8px 8px 0; padding: 10px 18px 10px 16px; background: var(--tang); color: #0C0A09; border: 3px solid #0C0A09; outline: 2px solid var(--tang); box-shadow: 8px 8px 0 2px #DF4E17; }
-.tally b { font: 800 clamp(2rem, 3.6vw, 3.2rem)/.9 var(--f-disp); letter-spacing: -.03em; }
-.tally span { align-self: stretch; display: grid; align-content: center; padding-left: 14px; border-left: 3px solid #0C0A09; font: 700 .72rem/1.25 var(--f-sans); letter-spacing: .08em; text-transform: uppercase; }
+.tally { flex: none; display: flex; align-items: baseline; gap: 10px; margin: 0; color: #fff; }
+.tally b { font: 800 clamp(2.4rem, 4vw, 3.6rem)/.9 var(--f-disp); letter-spacing: -.03em; color: var(--tang); }
+.tally span { font: 500 1rem/1 var(--f-sans); }
 .sec-head .count { font-size: clamp(1rem, 1.6vw, 1.3rem); }
 .proj-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(16px, 4vw, 56px); align-items: center; padding-block: clamp(22px, 2.6vw, 36px); border-top: 1px solid var(--line); }
 .proj-row.flip .proj-text { order: 2; }
@@ -517,7 +523,7 @@ main { position: relative; z-index: 1; background: var(--bg); }
 .mcard { background: var(--bg2); color: #fff; border: 1px solid var(--line); } .mcard:nth-child(4n+1) { background: var(--tang); color: #0C0A09; border-color: transparent; }
 .mcard:nth-child(3) { background: #fff; color: #0C0A09; border-color: transparent; }
 .cs-head { display: grid; gap: 26px; justify-items: start; margin-bottom: clamp(28px, 4vw, 52px); } .cs-head h2 { font-size: clamp(1.9rem, 4.4vw, 4.2rem); max-width: 14em; color: var(--hi); text-wrap: balance; }
-.cs-tag { margin: 0; padding: 8px 13px; background: var(--tang); color: #0C0A09; border: 3px solid #0C0A09; outline: 2px solid var(--tang); box-shadow: 5px 5px 0 2px #DF4E17; font: 700 .72rem/1 var(--f-sans); letter-spacing: .08em; text-transform: uppercase; }
+
 .peel, .cmp-sec, .pins, .juice, .colours, .pips { padding-block: clamp(48px, 7vw, 104px); }
 .peel { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, .8fr); gap: clamp(40px, 7vw, 110px); align-items: center; }
 .peel-text > p { max-width: 34em; margin: 0 0 1.1em; font-size: clamp(1.05rem, 1.4vw, 1.3rem); line-height: 1.65; }
@@ -611,12 +617,12 @@ main { position: relative; z-index: 1; background: var(--bg); }
 .game.over .g-say { opacity: 1; transform: rotate(-4deg); }
 .g-hint { min-height: 3em; max-width: 26em; font: 400 .86rem/1.5 var(--f-serif); }
 .g-btn { margin-top: 10px; } .playing .g-btn { visibility: hidden; }
-.go-play { position: relative; display: inline-flex; align-items: center; min-height: 44px; margin: 34px 0 4px 22px; padding: 0 18px 0 40px; background: #fff; color: #0C0A09; border: 2px solid #0C0A09; outline: 1.5px solid #fff; border-radius: 12px; box-shadow: 4px 4px 0 1.5px #FF6500; transition: transform .16s, box-shadow .16s; }
+.go-play { position: relative; display: inline-flex; align-items: center; min-height: 48px; margin: 34px 0 4px 22px; padding: 0 24px 0 44px; color: #fff; border: 1.5px solid #fff; border-radius: 99px; transition: background .2s, color .2s; }
 .go-play svg { position: absolute; left: -24px; top: 50%; width: 56px; height: 56px; margin-top: -28px; overflow: visible; animation: gp-rock 3.2s ease-in-out infinite; }
 .gp-cut { transform-origin: 200px 200px; animation: gp-cut 3.2s cubic-bezier(.3,1.4,.5,1) infinite; }
 .go-play b { font: 400 1.15rem/1 'Anton', var(--f-disp); text-transform: uppercase; letter-spacing: .015em; white-space: nowrap; }
-.go-play:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 1.5px #FF6500; }
-.go-play:active { transform: translate(4px, 4px); box-shadow: 0 0 0 1.5px #FF6500; }
+.go-play:hover { background: #fff; color: #0C0A09; }
+.go-play:active { scale: .97; }
 /* a slice jumps out of the fruit, then drops back in */
 @keyframes gp-cut { 0%, 30%, 82%, 100% { transform: none; } 42%, 70% { transform: translate(-22px, -64px) rotate(-14deg); } }
 @keyframes gp-rock { 0%, 30%, 100% { transform: rotate(0); } 36% { transform: rotate(9deg) scale(.95); } 46%, 70% { transform: rotate(-3deg); } 84% { transform: rotate(4deg) scale(1.04); } }
@@ -661,7 +667,7 @@ main { position: relative; z-index: 1; background: var(--bg); }
   .menu .btn { margin: 6px 4px 4px; padding: 11px 15px; }
   .menu-btn { display: grid; }
   .big-head { align-items: center; gap: 14px; } .big-head h1 { white-space: nowrap; }
-  .tally { gap: 9px; padding: 8px 11px; margin: 0 7px 0 0; border-width: 2px; box-shadow: 6px 6px 0 2px #DF4E17; } .tally b { font-size: 1.6rem; } .tally span { padding-left: 9px; border-left-width: 2px; font-size: .62rem; }
+
   .menu-btn[aria-expanded='true'] span:first-child { transform: translateY(4px) rotate(45deg); }
   .menu-btn[aria-expanded='true'] span:last-child { transform: translateY(-4px) rotate(-45deg); }
   .site-header .bar { gap: 14px; }
