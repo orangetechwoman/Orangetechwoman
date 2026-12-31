@@ -76,6 +76,7 @@ body[data-page='wrapped'] { background: var(--ink); }
 
 .wz-nav { display: flex; gap: 12px; } .wz-nav button { width: 52px; height: 52px; padding: 0; display: grid; place-items: center; border-radius: 50%; border: 2px solid #fff; color: #fff; transition: opacity .2s, background-color .2s, color .2s; } .wz-nav svg { width: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; } .wz-nav button:disabled { opacity: .3; cursor: default; }
 @media (hover: hover) { .wz-nav button:not(:disabled):hover { background: #fff; color: var(--ink); } }
+.wz-snd { appearance: none; position: absolute; z-index: 4; right: var(--pad); bottom: 26px; place-self: end; width: 46px; height: 46px; padding: 0; display: grid; place-items: center; border: 2px solid #fff; border-radius: 50%; background: none; color: #fff; cursor: pointer; -webkit-tap-highlight-color: transparent; } .wz-snd svg { width: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; } .wz-snd[aria-pressed='true'] .sf, .wz-snd[aria-pressed='false'] .sn { display: none; } html:not(.js) .wz-snd { display: none; }
 .wz-bit { position: absolute; left: 50%; top: 50%; width: 46px; pointer-events: none; z-index: 5; } .wz-bit svg { display: block; width: 100%; }
 
 /* each flavour arrives in its own way */
@@ -114,7 +115,7 @@ body[data-page='wrapped'] { background: var(--ink); }
   .wsite img { border-radius: 3cqw; } .wbtns { margin-top: 3cqh; gap: 8px; flex-wrap: nowrap; } .wb { padding: .9em 1.05em; font-size: min(.95rem, 4.4cqw); white-space: nowrap; } .wsum { gap: 8px; align-content: end; } .wsum div { padding: 1.7cqh 12px; border-radius: 14px; } .wsum dd { font-size: min(8.6cqw, 5.6cqh); }
   .wz-bit { width: 38px; }
 }
-@media (max-width: 760px) and (max-height: 620px) { .wz-nav { display: none; } .wz-sweet { height: 370px; margin-block: calc(var(--e) + 2px); } .wf-december { gap: 14px; padding-block: 22px; } .wf-december .wk { margin-bottom: .4em; } .wsum { gap: 6px; } .wsum div { padding: 7px 12px; } }
+@media (max-width: 760px) and (max-height: 620px) { .wz-nav { display: none; } .wz-snd { right: 12px; bottom: 28px; width: 40px; height: 40px; } .wz-sweet { height: 370px; margin-block: calc(var(--e) + 2px); } .wf-december { gap: 14px; padding-block: 22px; } .wf-december .wk { margin-bottom: .4em; } .wsum { gap: 6px; } .wsum div { padding: 7px 12px; } }
 /* no script: every sweet, one after the other */
 html:not(.js) .wz { display: block; } html:not(.js) .wz-shut, html:not(.js) .wz-dots, html:not(.js) .wz-nav, html:not(.js) .we { display: none; } html:not(.js) .wz-stage, html:not(.js) .wf { visibility: visible !important; } html:not(.js) .wz-sweet { width: auto; height: auto; margin: 0; } html:not(.js) .wz-body { position: static; border-radius: 0; container-type: normal; overflow: visible; } html:not(.js) .wf { position: relative; min-height: 80vh; container-type: size; }
-@media (prefers-reduced-motion: reduce) { .wz, .wz *, .wz *::after { animation: none !important; transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { .wz, .wz *, .wz *::after { animation: none !important; transition: none !important; } .wz-snd { display: none; } }

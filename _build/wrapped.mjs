@@ -70,5 +70,6 @@ export function wrapped({ days, others, zheynar }) {
 <div class="wz-body">${FACES.map(([f, k, html, party], i) => `<section class="wf wf-${k}${i ? '' : ' on'}"${party || i === n - 1 ? ' data-party' : ''} data-i="${i}" style="${st(f)}" aria-roledescription="sweet" aria-label="${i + 1} of ${n}">${html}</section>`).join('\n')}</div></div>
 <div class="wz-nav"><button type="button" data-step="-1" aria-label="Previous sweet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button type="button" data-step="1" aria-label="Next sweet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
 <p class="sr-only" aria-live="polite" data-say></p></div>
+<button type="button" class="wz-snd" aria-label="Sound" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500Z" fill="currentColor"/><path class="sn" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/><path class="sf" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button>
 </main>`;
 }

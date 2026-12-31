@@ -128,3 +128,7 @@
   from = "/work/the-platter.html"
   to = "/work/platter-bistro.html"
   status = 301
+[[headers]]
+  for = "/assets/wrapped/*"
+  [headers.values]
+    Cache-Control = "public, max-age=3600, stale-while-revalidate=604800"
