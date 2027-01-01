@@ -132,7 +132,7 @@ ${logo(root)}
 ${active === 'home' ? WRAPPED : ''}
 <nav id="menu" class="menu" aria-label="Main">
 ${l('work.html', 'Work', 'work')}${l('about.html', 'About', 'about')}${l('contact.html', 'Contact', 'contact')}${l('play.html', 'Play orange', 'play')}
-<a class="btn btn-tang btn-sm" href="${root}${site.cv}">My CV ${I.dl}</a>
+<a class="btn btn-tang btn-sm" href="${root}${site.cv}">My Resume ${I.dl}</a>
 </nav>
 ${site.lightMode ? `<button class="icon-btn" id="theme" type="button" aria-label="Toggle light and dark theme">${SUN}</button>` : ''}
 <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
@@ -146,7 +146,7 @@ function foot(root, loud = true) {
 <div class="row"><a class="btn btn-white" href="mailto:${site.email}">Say hello ${I.plane}</a><a class="btn btn-ghost" href="${site.behance}" target="_blank" rel="noopener">${site.behance.replace('https://www.', '')} ${I.ext}</a></div>
 </div>` : ''}<div class="wrap bar">
 ${logo(root)}
-<ul class="socials">${site.socials.map(([n, u]) => `<li><a href="${u}" target="_blank" rel="noopener">${n}</a></li>`).join('')}<li><a href="${root}${site.cv}">CV</a></li></ul>
+<ul class="socials">${site.socials.map(([n, u]) => `<li><a href="${u}" target="_blank" rel="noopener">${n}</a></li>`).join('')}<li><a href="${root}${site.cv}">Resume</a></li></ul>
 <p>© ${new Date().getFullYear()} ${site.name}</p>
 </div></footer>
 <script src="${root}${code('script.js')}" defer></script>
@@ -208,7 +208,7 @@ ${p.drum ? `<a class="proj-drum dk-root" data-ry="-32" href="work/${p.slug}.html
 <div>
 <h1 class="sr-only">${esc(site.name)}, visual designer and vector illustrator</h1>
 <div class="hero-intro"><p>I’m Adedoyin, a vector illustrator and designer, retro sucker in love with colors. <span id="typed">People call me Orange.</span></p>
-<div class="row"><a class="btn btn-tang" href="work.html">View my stuff ${I.arrow}</a><a class="btn btn-light" href="${site.cv}">My CV ${I.dl}</a></div></div>
+<div class="row"><a class="btn btn-tang" href="work.html">View my stuff ${I.arrow}</a><a class="btn btn-light" href="${site.cv}">My Resume ${I.dl}</a></div></div>
 </div>
 </div>
 </div>
@@ -278,7 +278,7 @@ function aboutPage() {
 <section class="page-head glow"><div class="wrap about-hero">
 <div><h1 class="serif big">${esc(about.heading)}</h1><p class="serif sub">${esc(about.sub)}</p></div>
 </div></section>
-<section class="wrap about-body reveal"><div class="bio">${about.bio.map((p) => `<p>${esc(p)}</p>`).join('')}<p class="avail"><span class="dot"></span>${esc(about.availability)}</p><div class="row"><a class="btn btn-tang" href="${site.cv}">My CV ${I.dl}</a><a class="btn btn-outline" href="contact.html">Get in touch ${I.plane}</a></div></div>
+<section class="wrap about-body reveal"><div class="bio">${about.bio.map((p) => `<p>${esc(p)}</p>`).join('')}<p class="avail"><span class="dot"></span>${esc(about.availability)}</p><div class="row"><a class="btn btn-tang" href="${site.cv}">My Resume ${I.dl}</a><a class="btn btn-outline" href="contact.html">Get in touch ${I.plane}</a></div></div>
 <div><h2 class="eyebrow" style="margin-bottom:14px">Toolbox</h2><ul class="tags big">${about.toolbox.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
 <h2 class="eyebrow edu-h">Education</h2><p class="edu"><b>${esc(about.education[0])}</b><span>${esc(about.education[1])}</span><span>${esc(about.education[2])}</span></p></div></section>
 <section class="deck-sec glow"><div class="wrap">

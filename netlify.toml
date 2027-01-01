@@ -132,3 +132,10 @@
   for = "/assets/wrapped/*"
   [headers.values]
     Cache-Control = "public, max-age=3600, stale-while-revalidate=604800"
+
+# Old links to the CV open the new resume
+[[redirects]]
+  from = "/assets/cv.pdf"
+  to = "/assets/Adedoyin_Akinsanya_Resume.pdf"
+  status = 301
+  force = true

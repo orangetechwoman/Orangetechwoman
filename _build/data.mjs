@@ -7,7 +7,7 @@ export const site = {
   brand: 'theorange techwoman',
   email: 'orangetechwoman@gmail.com',
   location: 'Lagos, Nigeria',
-  cv: 'assets/cv.pdf', // drop your CV here
+  cv: 'assets/Adedoyin_Akinsanya_Resume.pdf', // her resume, exported from Figma
   behance: 'https://www.behance.net/adedoyinzainab1',
   socials: [
     ['Behance', 'https://www.behance.net/adedoyinzainab1'],
