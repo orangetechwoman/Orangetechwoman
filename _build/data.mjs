@@ -194,7 +194,7 @@ export const projects = [
     filters: ['Social', 'Posters'], tags: ['Fintech', 'Social'],
     blurb: 'Social media designs for a fintech app that turns gift cards into cash.',
     title: 'VERSE. CARDS IN, CASH OUT.', accent: 'CASH OUT.', intro: 'Social media designs for a fintech app where people trade gift cards, sell crypto and pay their bills.',
-    meta: [['My role', 'Graphic designer'], ['Year', '2026'], ['Made', 'Launch posts, carousels, daily posts']],
+    meta: [['My role', 'Social media designer'], ['Year', '2026'], ['Made', 'Launch posts, carousels, daily posts']],
     url: null,
   },
   {
