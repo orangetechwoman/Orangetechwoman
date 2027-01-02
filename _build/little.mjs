@@ -12,8 +12,16 @@ const V = [['amazon', 2, 33, 17, -8, 0], ['coin', 13, 55, 18, 10, .16], ['plane'
 export const verseScene = (root) => { const L = (n, at, c = '') => layer(root, 'verse', n, at, c); return `<div class="vc pop" role="img" aria-label="A strip of gift cards goes into a phone and naira notes come out"><b class="vc-g a"></b><b class="vc-g"></b><div class="vc-card">${L('base', [0, 0, 100])}<i class="vc-strip">${L('strip', [0, 2.19, 46.2])}</i><i class="vc-cash">${L('cash', [65.27, 59.25, 30.67])}</i>${V.map(([n, x, y, w, r, d, f]) => `<i class="vc-bit" style="left:${x}%;top:${y}%;width:${w}%;--x:${((54 - x - w / 2) * .82).toFixed(1)}cqw;--y:${((46 - y) * 1.025 - w * .41).toFixed(1)}cqw;--r:${r}deg;--d:${d}s"><img src="${root}assets/verse/${n}.webp" alt=""${lazy(root)} decoding="async" draggable="false"${f ? ' style="transform:scaleX(-1)"' : ''}></i>`).join('')}<i class="vc-hand">${L('hand', [28.2, 21.55, 71.8])}</i></div></div>`; };
 export const scenes = { zaza: zazaScene, ghana: ghanaScene, verse: verseScene };
 
-// the wall at the bottom of the Verse page: a name tile stays still, the others push to a new design one after the other (verse.js). One line per tile: name, where the next one comes from, its five designs. Same plan as the video (film_verse.py, kept outside the site)
-const WALL = [['a', 'down', '37 08 18 16 04'], ['f', 'left', '40 38 30 21 39'], ['d', 'up', '27 36 34 14 17'], ['b', 'right', 'cover 25 29 32 24'], ['c', 'up', '35 31 19 20 10'], ['e', 'down', '01 02 26 23 03'], ['g', 'left', '22 28 33 07 12']];
+// the wall at the bottom of the Verse page: a name tile stays still, the others push to a new design, each one in its own time (verse.js). One line per tile: name, where the next one comes from, its designs, when it changes in a 14 second loop, how long a change takes. Same plan as the video (film_verse.py, kept outside the site)
+const WALL = [
+  ['a', 'down', '37 08 18 16 04', '1.75 5.28 7.29 10.27 12.19', .8],
+  ['f', 'left', '40 38 30 39', '1.53 4.21 7.94 11.87', 1.25],
+  ['d', 'up', '27 36 24 34 14 17', '1.21 3.80 5.90 8.21 10.98 13.00', .65],
+  ['b', 'right', 'cover 25 29 32', '2.10 4.55 8.61 12.50', 1.15],
+  ['c', 'up', '35 31 19 07', '1.89 5.37 8.53 12.72', 1],
+  ['e', 'down', '01 02 26 23 21 03', '0.54 3.42 6.00 8.43 9.85 11.69', .9],
+  ['g', 'left', '22 28 10 33 20 12', '0.64 2.97 4.83 6.96 9.60 11.59', .75],
+];
 const words = (t, l) => `<div class="lp-say"><h2 class="display">${t}</h2><p>${l}</p></div>`;
 export const little = {
   zaza: ({ pic, root, cmp }) => {
@@ -42,6 +50,6 @@ ${words('Then they moved into an app.', 'Zaza says hello. Mofe helps with the si
 <section class="wrap vs-six"><div class="vs-pull pop" role="img" aria-label="Six small apps get pulled into one Verse app">${six.map(([n, t], i) => `<i class="vs-app" style="--n:${i}">${art(n)}<b>${t}</b></i>`).join('')}<i class="vs-one">${art('mark')}</i></div>${words('Six apps? One Verse.', 'Everything you would open six apps for, pulled into one.')}</section>
 <section class="wrap lp-three">${['18', '19', '20'].map((k) => pic(k, { sizes: '(max-width: 700px) 74vw, 420px' })).join('')}</section>
 <section class="wrap vs-days">${words('Something for every day.', 'The everyday posts: a good morning, a nudge, a word search.')}${days.map(([t, ks]) => `<div class="vs-day"><div class="vs-top"><h3 class="display">${t}</h3>${nav(t)}</div>${row(ks, t)}</div>`).join('')}</section>
-<section class="wrap"><div class="vs-wall" data-wall role="img" aria-label="The Verse designs on a wall, changing places one after the other">${WALL.map(([n, d, ks]) => `<div class="vw vw-${n}" data-from="${d}" data-set="${ks}"><div><img src="${root}images/verse/${ks.split(' ')[0]}-${n === 'b' ? 800 : 480}.webp" alt="" loading="lazy" decoding="async" draggable="false"></div></div>`).join('')}<div class="vw vw-n"><svg viewBox="0 0 174 44" aria-hidden="true"><g class="vw-m"><path fill="#DF4E17" d="${logo.mark}"/></g><path fill="#fff" d="${logo.word}"/></svg><p>Designs for Verse, 2026</p></div></div></section>`;
+<section class="wrap"><div class="vs-wall" data-wall role="img" aria-label="The Verse designs on a wall, changing places one after the other">${WALL.map(([n, d, ks, at, dur]) => `<div class="vw vw-${n}" data-from="${d}" data-set="${ks}" data-at="${at}" data-dur="${dur}"><div><img src="${root}images/verse/${ks.split(' ')[0]}-${n === 'b' ? 800 : 480}.webp" alt="" loading="lazy" decoding="async" draggable="false"></div></div>`).join('')}<div class="vw vw-n"><svg viewBox="0 0 174 44" aria-hidden="true"><g class="vw-m"><path fill="#DF4E17" d="${logo.mark}"/></g><path fill="#fff" d="${logo.word}"/></svg><p>Designs for<br>The Verse App, <span>2026</span></p></div></div></section>`;
   },
 };

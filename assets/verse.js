@@ -1,4 +1,4 @@
-// Verse case study: the BVN slides as a stack of cards, the how-to as a story that plays by itself, and arrows for the rows
+// Verse case study: the BVN slides as a stack of cards, the how-to as a story that plays by itself, the wall, and arrows for the rows
 const all = (s, el = document) => [...el.querySelectorAll(s)], still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 all('[data-deck]').forEach((deck) => {
@@ -23,19 +23,23 @@ all('[data-row]').forEach((row) => {
   row.addEventListener('scroll', set, { passive: true }); addEventListener('resize', set); set();
 });
 
-// The wall: every 2.6 seconds each tile pushes its design out with the next one, one tile after the other. Directions turn around each time. Only while it is on screen
+// The wall: each tile pushes its design out with the next one, in its own time (data-at: seconds in a 14 second loop). Directions turn around each time. The clock stops while it is off screen
 all('[data-wall]').forEach((wall) => {
-  const tiles = all('[data-set]', wall).map((el, i) => ({ el, i, set: el.dataset.set.split(' '), now: el.firstElementChild })), mark = wall.querySelector('.vw-m'), far = { up: [0, 100], down: [0, -100], left: [100, 0], right: [-100, 0] }, EASE = 'cubic-bezier(.76, 0, .24, 1)';
+  const LOOP = 14, far = { up: [0, 100], down: [0, -100], left: [100, 0], right: [-100, 0] }, EASE = 'cubic-bezier(.76, 0, .24, 1)', mark = wall.querySelector('.vw-m');
+  const tiles = all('[data-set]', wall).map((el) => ({ el, set: el.dataset.set.split(' '), at: el.dataset.at.split(' ').map(Number), dur: el.dataset.dur * 1000, now: el.firstElementChild, n: 0 }));
   if (still || !('IntersectionObserver' in window) || !tiles[0].el.animate) return;
-  const first = wall.querySelector('img').src, base = first.slice(0, first.lastIndexOf('/') + 1); let n = 0, seen = false, t = 0;
-  const load = (r) => tiles.forEach((x) => { const im = new Image(); im.alt = ''; im.draggable = false; im.src = `${base}${x.set[r]}-${x.el.classList.contains('vw-b') ? 800 : 480}.${document.querySelector('.vw-a img').currentSrc.endsWith('.avif') ? 'avif' : 'webp'}`; x.next = document.createElement('div'); x.next.append(im); x.ready = im.decode().catch(() => {}); });
-  const turn = async () => {
-    if (!seen) return; await Promise.all(tiles.map((x) => x.ready)); if (!seen) return; n = (n + 1) % 5;
-    tiles.forEach((x) => { const [h, v] = far[x.el.dataset.from].map((z) => (n % 2 ? z : -z)), o = { duration: 850, delay: x.i * 110, easing: EASE, fill: 'both' }, old = x.now, neu = x.next; neu.style.transform = `translate(${h}%, ${v}%)`; x.el.append(neu);
-      old.animate([{ transform: 'none' }, { transform: `translate(${-h}%, ${-v}%)` }], o); const a = neu.animate([{ transform: `translate(${h}%, ${v}%)` }, { transform: 'none' }], o); a.onfinish = () => { neu.style.transform = ''; a.cancel(); old.remove(); }; x.now = neu; });
-    mark.animate([{ transform: 'none' }, { transform: 'rotate(360deg)' }], { duration: 1100, delay: 200, easing: EASE });
-    clearTimeout(t); t = setTimeout(() => { load((n + 1) % 5); t = setTimeout(turn, 900); }, 1700);
+  const ref = wall.querySelector('.vw-b img'), first = ref.src, base = first.slice(0, first.lastIndexOf('/') + 1);
+  const load = (x) => { const im = new Image(); im.alt = ''; im.draggable = false; im.src = `${base}${x.set[(x.n + 1) % x.set.length]}-${x.el.classList.contains('vw-b') ? 800 : 480}.${ref.currentSrc.endsWith('.avif') ? 'avif' : 'webp'}`; x.next = document.createElement('div'); x.next.append(im); x.ready = false; im.decode().catch(() => {}).then(() => { x.ready = true; }); };
+  const push = (x) => {
+    const s = x.n % 2 ? -1 : 1, [h, v] = far[x.el.dataset.from].map((z) => z * s), o = { duration: x.dur, easing: EASE, fill: 'both' }, old = x.now, neu = x.next; x.el.append(neu); x.now = neu; x.n += 1; x.busy = true;
+    old.animate([{ transform: 'none' }, { transform: `translate(${-h}%, ${-v}%)` }], o); const a = neu.animate([{ transform: `translate(${h}%, ${v}%)` }, { transform: 'none' }], o); a.onfinish = () => { a.cancel(); old.remove(); x.busy = false; load(x); };
   };
-  let begun = false;
-  new IntersectionObserver((es) => { seen = es[es.length - 1].isIntersecting; if (seen && !begun) { begun = true; load(1); } clearTimeout(t); if (seen) t = setTimeout(turn, 1000); }, { threshold: .3 }).observe(wall);
+  const due = (x) => Math.floor(x.n / x.at.length) * LOOP + x.at[x.n % x.at.length]; let clock = 0, was = 0, raf = 0, spin = 3.1, seen = false;
+  const tick = (now) => {
+    clock += Math.min(now - was, 100) / 1000; was = now;
+    tiles.forEach((x) => { if (x.next && x.ready && !x.busy && clock >= due(x)) push(x); });
+    if (clock >= spin) { spin += 4.667; mark.animate([{ transform: 'none' }, { transform: 'rotate(360deg)' }], { duration: 1100, easing: EASE }); }
+    raf = requestAnimationFrame(tick);
+  };
+  new IntersectionObserver((es) => { seen = es[es.length - 1].isIntersecting; cancelAnimationFrame(raf); if (!seen) return; ref.decode().catch(() => {}).then(() => { if (!seen) return; cancelAnimationFrame(raf); tiles.forEach((x) => { if (!x.next) load(x); }); was = performance.now(); raf = requestAnimationFrame(tick); }); }, { threshold: .3 }).observe(wall);
 });
