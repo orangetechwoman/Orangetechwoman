@@ -22,3 +22,20 @@ all('[data-row]').forEach((row) => {
   nav.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) row.scrollBy({ left: b.dataset.go * row.clientWidth * .6, behavior: still ? 'auto' : 'smooth' }); });
   row.addEventListener('scroll', set, { passive: true }); addEventListener('resize', set); set();
 });
+
+// The wall: every 2.6 seconds each tile pushes its design out with the next one, one tile after the other. Directions turn around each time. Only while it is on screen
+all('[data-wall]').forEach((wall) => {
+  const tiles = all('[data-set]', wall).map((el, i) => ({ el, i, set: el.dataset.set.split(' '), now: el.firstElementChild })), mark = wall.querySelector('.vw-m'), far = { up: [0, 100], down: [0, -100], left: [100, 0], right: [-100, 0] }, EASE = 'cubic-bezier(.76, 0, .24, 1)';
+  if (still || !('IntersectionObserver' in window) || !tiles[0].el.animate) return;
+  const first = wall.querySelector('img').src, base = first.slice(0, first.lastIndexOf('/') + 1); let n = 0, seen = false, t = 0;
+  const load = (r) => tiles.forEach((x) => { const im = new Image(); im.alt = ''; im.draggable = false; im.src = `${base}${x.set[r]}-${x.el.classList.contains('vw-b') ? 800 : 480}.${document.querySelector('.vw-a img').currentSrc.endsWith('.avif') ? 'avif' : 'webp'}`; x.next = document.createElement('div'); x.next.append(im); x.ready = im.decode().catch(() => {}); });
+  const turn = async () => {
+    if (!seen) return; await Promise.all(tiles.map((x) => x.ready)); if (!seen) return; n = (n + 1) % 5;
+    tiles.forEach((x) => { const [h, v] = far[x.el.dataset.from].map((z) => (n % 2 ? z : -z)), o = { duration: 850, delay: x.i * 110, easing: EASE, fill: 'both' }, old = x.now, neu = x.next; neu.style.transform = `translate(${h}%, ${v}%)`; x.el.append(neu);
+      old.animate([{ transform: 'none' }, { transform: `translate(${-h}%, ${-v}%)` }], o); const a = neu.animate([{ transform: `translate(${h}%, ${v}%)` }, { transform: 'none' }], o); a.onfinish = () => { neu.style.transform = ''; a.cancel(); old.remove(); }; x.now = neu; });
+    mark.animate([{ transform: 'none' }, { transform: 'rotate(360deg)' }], { duration: 1100, delay: 200, easing: EASE });
+    clearTimeout(t); t = setTimeout(() => { load((n + 1) % 5); t = setTimeout(turn, 900); }, 1700);
+  };
+  let begun = false;
+  new IntersectionObserver((es) => { seen = es[es.length - 1].isIntersecting; if (seen && !begun) { begun = true; load(1); } clearTimeout(t); if (seen) t = setTimeout(turn, 1000); }, { threshold: .3 }).observe(wall);
+});

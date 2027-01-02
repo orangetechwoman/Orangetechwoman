@@ -433,7 +433,7 @@ ${c.groups ? `<div class="fs-cards">${c.groups.map(group).join('')}</div>` : ''}
 <section class="page-head glow case-hero"><div class="wrap lp-hero"><div><a class="back" href="../work.html">← Back to work</a>
 <h1 class="display case-title">${title}</h1><p class="lede">${esc(s.intro)}</p></div><div class="sc ${p.scene}">${scenes[p.scene](root)}</div></div></section>
 <section class="wrap overview"><div class="cards">${p.meta.map(([k, v]) => `<div class="mcard"><span class="eyebrow">${esc(k)}</span><b>${esc(v)}</b></div>`).join('')}</div></section>
-${little[p.little]({ pic, root, cmp, ar, arrow: ARROW })}
+${little[p.little]({ pic, root, cmp, ar, arrow: ARROW, logo: LOGO })}
 <section class="wrap"><a class="next" href="${next.slug}.html"><span class="eyebrow">Next project</span><span class="row2"><span class="display">${esc(next.name)}</span>${ARROW}</span></a></section>
 </main>` + foot(root).replace('</body>', p.js ? `<script type="module" src="${root}${code(p.js)}"></script>\n</body>` : '</body>');
   const hero = s.hero || 'cover';
