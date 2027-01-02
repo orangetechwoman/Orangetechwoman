@@ -190,6 +190,14 @@ export const projects = [
     url: 'https://www.behance.net/gallery/252609241/FRESH-COOKIE-LAB-PRODUCTS-PACKAGING',
   },
   {
+    slug: 'verse', little: 'verse', scene: 'verse' /* moving cover: gift cards go in, cash comes out (_build/little.mjs, assets/verse) */, js: 'verse.js', n: '13', name: 'Verse', type: 'Social media design',
+    filters: ['Social', 'Posters'], tags: ['Fintech', 'Social'],
+    blurb: 'Social media designs for a fintech app that turns gift cards into cash.',
+    title: 'VERSE. CARDS IN, CASH OUT.', accent: 'CASH OUT.', intro: 'Social media designs for a fintech app where people trade gift cards, sell crypto and pay their bills.',
+    meta: [['My role', 'Graphic designer'], ['Year', '2026'], ['Made', 'Launch posts, carousels, daily posts']],
+    url: null,
+  },
+  {
     slug: 'zaza-and-mofe', little: 'zaza', scene: 'zaza' /* moving cover: hands picking sweets (_build/little.mjs, assets/zaza) */, n: '11', name: 'Zaza and Mofe', type: 'Character illustration',
     filters: ['Illustration', 'UI & Web', 'Social'], tags: ['Illustration', 'Characters'],
     blurb: 'Two characters I made for whimsy, and all the places they went after.',
@@ -320,6 +328,7 @@ export const about = {
   collabs: [
     ['Platter Bistro', 'Graphic designer, promotional posters', 'platter-bistro'],
     ['Fresh Cookie Lab', 'Packaging, ads and social, with MILLZ', 'fresh-cookie-lab-packaging'],
+    ['Verse', 'Social media designs for a fintech app', 'verse'],
     // No case study yet: with null the row shows without a link. Add a project slug here when it exists.
     ['Zheynar', 'Social media manager & designer, makeup and body brand in Dublin', null],
   ],

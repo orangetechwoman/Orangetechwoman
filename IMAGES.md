@@ -8,6 +8,7 @@ Each project folder needs `cover` plus the numbered gallery images. Images `01` 
 - **Platter Bistro**: `images/platter-bistro/` → `cover`, `01` to `14`
 - **Shoplamy**: `images/shoplamy/` → `cover`, `01` to `04`
 - **Fresh Cookie Lab Packaging**: `images/fresh-cookie-lab-packaging/` → `cover`, `01` to `06`
+- **Verse**: `images/verse/` → `cover`, `01` to `undefined`
 - **Zaza and Mofe**: `images/zaza-and-mofe/` → `cover`, `01` to `undefined`
 - **FIFA 2026**: `images/fifa-2026/` → `cover`, `01` to `undefined`
 - **Naija Nostalgia**: `images/naija-nostalgia/` → `cover`, `01` to `04` (cover is also the Home hero poster)

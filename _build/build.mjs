@@ -431,11 +431,11 @@ ${c.groups ? `<div class="fs-cards">${c.groups.map(group).join('')}</div>` : ''}
   if (p.little) return head({ title: `${p.name} — ${NAME}`, desc: s.intro, root, page: 'case', share: p, css: 'little.css' }) + nav(root, 'work') + `
 <main id="main" class="case lp lp-${p.little}">
 <section class="page-head glow case-hero"><div class="wrap lp-hero"><div><a class="back" href="../work.html">← Back to work</a>
-<h1 class="display case-title">${title}</h1><p class="lede">${esc(s.intro)}</p></div><div class="sc">${scenes[p.scene](root)}</div></div></section>
+<h1 class="display case-title">${title}</h1><p class="lede">${esc(s.intro)}</p></div><div class="sc ${p.scene}">${scenes[p.scene](root)}</div></div></section>
 <section class="wrap overview"><div class="cards">${p.meta.map(([k, v]) => `<div class="mcard"><span class="eyebrow">${esc(k)}</span><b>${esc(v)}</b></div>`).join('')}</div></section>
-${little[p.little]({ pic, root, cmp })}
+${little[p.little]({ pic, root, cmp, ar, arrow: ARROW })}
 <section class="wrap"><a class="next" href="${next.slug}.html"><span class="eyebrow">Next project</span><span class="row2"><span class="display">${esc(next.name)}</span>${ARROW}</span></a></section>
-</main>` + foot(root);
+</main>` + foot(root).replace('</body>', p.js ? `<script type="module" src="${root}${code(p.js)}"></script>\n</body>` : '</body>');
   const hero = s.hero || 'cover';
   return head({ title: `${p.name} — ${NAME}`, desc: s.intro, root, page: 'case', share: p, css: 'extras.css' }) + nav(root, 'work') + `
 <main id="main" class="case w-${W.key}">
